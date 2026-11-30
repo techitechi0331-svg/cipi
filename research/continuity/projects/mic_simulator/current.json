@@ -37,13 +37,13 @@
   ],
   "cipi_ref": {
     "branch": "main",
-    "commit_sha": "592dd3c1ce1fdbb15ee719071504a0b2650b25c9",
+    "commit_sha": "1850e4185c5ad769f6c520b38387cb3b24f277f5",
     "freshness_basis": "source_state_digest"
   },
   "conflicts": [],
   "freshness": "FRESH",
-  "generated_at": "2026-11-22T15:30:18+09:00",
-  "generation_id": "25549adc621fe9237098268e",
+  "generated_at": "2026-11-30T09:38:47+09:00",
+  "generation_id": "7c18b3e368f9e49ce5b24db9",
   "human_gates": [
     {
       "blocking": false,
@@ -94,7 +94,7 @@
     {
       "path": "automation/cross_repo/registry.yaml",
       "repository": "techitechi0331-svg/cipi",
-      "sha256": "afde9713ae53d48edeff282173d7a200268730eb2aec3a0c0bd5c9d0c3701ca0",
+      "sha256": "52d05466e7e9a520539854bcd324acd35a87e171879b5514a89a7e9625ce95b0",
       "source_type": "CROSS_REPO_REGISTRY"
     },
     {
@@ -107,7 +107,7 @@
     {
       "path": "research/health/automation-status.json",
       "repository": "techitechi0331-svg/cipi",
-      "sha256": "d65c68cc9b94b1e6d5a1552510a34014af6ae2af9a18e1ac8c3bc74106c01cb8",
+      "sha256": "9d9848a4205bbcfca3c9f854d918f7f312ad8bb56234f4e1c85d86d69b2fc68e",
       "source_type": "AUTOMATION_HEALTH"
     },
     {
@@ -144,7 +144,7 @@
       "source_type": "CIPI_DIRECTORY_INDEX"
     }
   ],
-  "source_state_digest": "3b8c8b0c540a8bf85f7ac1d9564743339af769ff36320ea76451a338baa1cebb",
+  "source_state_digest": "7c841d48391fdef090feca8f5526b28e18f7885908a0b173f588d59791fbc217",
   "unresolved_questions": [
     "After the Cabinet/Speaker output boundary and the independent Mic Simulator contract, validation, and CIPI Integration Candidate have converged, can Virtual Guitar integrate the external Mic Engine through a versioned optional boundary without coupling to its internals or regressing existing guitar behavior?"
   ],

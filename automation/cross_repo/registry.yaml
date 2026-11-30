@@ -110,6 +110,28 @@ repositories:
         auto_retry_transient: false
         allowed_inputs: []
         required_inputs: []
+      fet_law_linux_screen:
+        file: research-fet-law-linux.yml
+        dispatch: true
+        monitor: true
+        runner_class: github-hosted
+        runner_wait_minutes: 15
+        artifact_ingest: metadata_only
+        auto_retry_transient: false
+        max_retries: 0
+        allowed_inputs: []
+        required_inputs: []
+      ratio_detector_linux_screen:
+        file: research-ratio-detector-linux.yml
+        dispatch: true
+        monitor: true
+        runner_class: github-hosted
+        runner_wait_minutes: 15
+        artifact_ingest: metadata_only
+        auto_retry_transient: false
+        max_retries: 0
+        allowed_inputs: []
+        required_inputs: []
       detector_iteration_probe:
         file: windows-detector-iteration-probe.yml
         dispatch: true

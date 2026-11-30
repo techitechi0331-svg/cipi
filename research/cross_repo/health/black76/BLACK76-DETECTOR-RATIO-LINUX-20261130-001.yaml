@@ -1,0 +1,12 @@
+schema_version: '1.0'
+action_id: BLACK76-DETECTOR-RATIO-LINUX-20261130-001
+repo_key: black76
+workflow_key: ratio_detector_linux_screen
+runner_class: github-hosted
+state: COMPLETED
+run_id: 46330370310
+run_status: completed
+run_conclusion: success
+since: '2026-11-30T00:41:07Z'
+wait_threshold_minutes: 15
+blocks_only_dependent_work: true

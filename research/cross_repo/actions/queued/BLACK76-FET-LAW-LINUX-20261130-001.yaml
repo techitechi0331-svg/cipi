@@ -1,0 +1,24 @@
+schema_version: "1.0"
+action_id: BLACK76-FET-LAW-LINUX-20261130-001
+state: QUEUED
+repo_key: black76
+workflow_key: fet_law_linux_screen
+ref: main
+inputs: {}
+priority: 93
+attempts: 0
+max_attempts: 1
+retry_count: 0
+max_retries: 0
+depends_on_jobs: []
+depends_on_actions: []
+reason: >-
+  CIPI 1176_FAMILY_FORMAL review-stage, 80-case no-PC, no-JUCE C++20 comparison of active FET LN divider vs existing nonlinear node surrogate; finite/passive/KCL numerical tests. Hypothesis: the active and nonlinear models are not equivalent across gate and signed signal levels. Reference is a surrogate, not vintage hardware.
+  Fixed 8-minute GitHub-hosted ubuntu-latest budget. No human Windows PC runner,
+  no audio artifact upload, no model fit/production DSP modification,
+  no paid resources or automatic retries. CIPI must verify workflow run ID,
+  result, source SHA and logs before accepting numeric evidence. No automatic
+  product adoption, knowledge promotion, hardware accuracy percentage, or release.
+authority: EXTERNAL_WORKFLOW_EVIDENCE_ONLY
+automatic_product_decision: false
+automatic_knowledge_promotion: false

@@ -1,0 +1,24 @@
+schema_version: "1.0"
+action_id: BLACK76-DETECTOR-RATIO-LINUX-20261130-001
+state: QUEUED
+repo_key: black76
+workflow_key: ratio_detector_linux_screen
+ref: main
+inputs: {}
+priority: 90
+attempts: 0
+max_attempts: 1
+retry_count: 0
+max_retries: 0
+depends_on_jobs: []
+depends_on_actions: []
+reason: >-
+  CIPI 1176_FAMILY_FORMAL review-stage, 35-case no-PC C++20 ratio/detector macro response and +/-20 percent effective source resistance sensitivity. Hypothesis: fitted ratio bias/source-loading has measurable impact across modes. Existing fitted net is not the original Q7-Q10/CR2/CR3 transistor/diode schematic, no hardware-fidelity assertion.
+  Fixed 8-minute GitHub-hosted ubuntu-latest budget. No human Windows PC runner,
+  no audio artifact upload, no model fit/production DSP modification,
+  no paid resources or automatic retries. CIPI must verify workflow run ID,
+  result, source SHA and logs before accepting numeric evidence. No automatic
+  product adoption, knowledge promotion, hardware accuracy percentage, or release.
+authority: EXTERNAL_WORKFLOW_EVIDENCE_ONLY
+automatic_product_decision: false
+automatic_knowledge_promotion: false

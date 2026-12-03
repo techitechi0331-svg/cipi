@@ -1,0 +1,131 @@
+schema_version: '1.0'
+brief_version: '1.0'
+brief_id: VOCAL-ONE-GRAPH-001:gha-47136139889-1:review-brief-v1
+job_id: VOCAL-ONE-GRAPH-001
+run_id: gha-47136139889-1
+source_run: research/runs/VOCAL-ONE-GRAPH-001/gha-47136139889-1
+route: CONTINUE_RESEARCH
+candidate_class: RESEARCH_MORE
+triage_path: research/reviews/VOCAL-ONE-GRAPH-001/gha-47136139889-1-triage.yaml
+triage_id: VOCAL-ONE-GRAPH-001:gha-47136139889-1:triage-v1
+job_path: research/jobs/completed/VOCAL-ONE-GRAPH-001.yaml
+research_question: Does explicit delay compensation recover sample alignment of a
+  parallel path, including variable callback sizes and reset?
+hypothesis: The reference candidate will satisfy all predeclared checks within this
+  bounded pilot.
+counter_hypotheses:
+- Candidate fails at least one fixed quantitative criterion.
+- The pilot has insufficient coverage to justify wider testing.
+acceptance_criteria:
+- All named executable checks pass; reference experiment only.
+rejection_criteria:
+- Any named executable check fails; preserve negative evidence.
+manifest_summary:
+  result: COMPLETED
+  acceptance_met: true
+  rejection_triggered: false
+  triggered_criteria: []
+  source_commit: 68a57f77e80427b9d309711677cb2a31839d5f98
+  worker_version: cipi-research-worker/0.2
+metric_snapshot:
+- path: actual_product_dsp_executed
+  value: false
+- path: actual_vst3_tested
+  value: false
+- path: checks.block_invariance
+  value: true
+- path: checks.complete_matrix
+  value: true
+- path: checks.negative_control
+  value: true
+- path: checks.null_error
+  value: true
+- path: checks.reset
+  value: true
+- path: evidence_boundary
+  value: SYNTHETIC_REFERENCE_ONLY
+- path: lane
+  value: graph
+- path: raw_audio_persisted
+  value: false
+- path: rows[0].baseline_error
+  value: 0.4316081985301404
+- path: rows[0].block
+  value: 16
+- path: rows[0].block_invariant
+  value: true
+- path: rows[0].delay_samples
+  value: 1
+- path: rows[0].null_error
+  value: 0.0
+- path: rows[0].rate
+  value: 44100
+- path: rows[0].reset
+  value: true
+- path: rows[1].baseline_error
+  value: 0.4316081985301404
+- path: rows[1].block
+  value: 64
+- path: rows[1].block_invariant
+  value: true
+- path: rows[1].delay_samples
+  value: 1
+- path: rows[1].null_error
+  value: 0.0
+- path: rows[1].rate
+  value: 44100
+- path: rows[1].reset
+  value: true
+- path: rows[2].baseline_error
+  value: 0.4316081985301404
+- path: rows[2].block
+  value: 257
+- path: rows[2].block_invariant
+  value: true
+- path: rows[2].delay_samples
+  value: 1
+- path: rows[2].null_error
+  value: 0.0
+- path: rows[2].rate
+  value: 44100
+- path: rows[2].reset
+  value: true
+- path: rows[3].baseline_error
+  value: 0.4316081985301404
+knowledge_candidate:
+  claim: Does explicit delay compensation recover sample alignment of a parallel path,
+    including variable callback sizes and reset?
+  evidence_type: HYPOTHESIS
+  scope: Bounded reference pilot; no actual product or perceptual validation.
+  promotion_requested: HYPOTHESIS
+source_proposal:
+  decision_id: VOCAL-ONE-GRAPH-001:gha-47136139889-1:auto
+  decision: ITERATE
+  rationale: The declared acceptance gate passed. Automation records evidence but
+    does not promote knowledge or finalize product decisions.
+  review_gaps: []
+  retained_findings:
+  - The complete accepted run evidence is retained; passing an experiment gate does
+    not itself promote shared knowledge.
+  reusable_findings: []
+  revisit_if: []
+confirmed_review: null
+required_human_gates: []
+downstream_gate_signals:
+- Real vocal level-matched A/B corpus and subjective Human Gate remain pending.
+- Cubase Pro 14 host validation is pending and requires target host access.
+- real_vocal_AB_human_gate
+- Cubase_Pro_14_host_human_gate
+allowed_review_actions:
+- ITERATE
+- ARCHIVE
+required_precision_checks:
+- Evidence integrity and source-run provenance are intact.
+- Acceptance/rejection criteria were declared before interpreting the result.
+- Negative or contradictory evidence has not been omitted.
+- The proposed decision stays inside the measured scope.
+- Reusable findings are separated from product-specific calibration.
+- Human-only listening/Cubase/host gates remain open unless explicitly completed.
+- No product release claim is inferred from a research knowledge decision.
+automatic_final_decision: false
+immutable: true

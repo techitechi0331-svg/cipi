@@ -1,0 +1,449 @@
+{
+  "actual_product_dsp_executed": false,
+  "actual_vst3_tested": false,
+  "checks": {
+    "block_invariance": true,
+    "complete_matrix": true,
+    "negative_control": true,
+    "null_error": true,
+    "reset": true
+  },
+  "evidence_boundary": "SYNTHETIC_REFERENCE_ONLY",
+  "lane": "graph",
+  "raw_audio_persisted": false,
+  "rows": [
+    {
+      "baseline_error": 0.4316081985301404,
+      "block": 16,
+      "block_invariant": true,
+      "delay_samples": 1,
+      "null_error": 0.0,
+      "rate": 44100,
+      "reset": true
+    },
+    {
+      "baseline_error": 0.4316081985301404,
+      "block": 64,
+      "block_invariant": true,
+      "delay_samples": 1,
+      "null_error": 0.0,
+      "rate": 44100,
+      "reset": true
+    },
+    {
+      "baseline_error": 0.4316081985301404,
+      "block": 257,
+      "block_invariant": true,
+      "delay_samples": 1,
+      "null_error": 0.0,
+      "rate": 44100,
+      "reset": true
+    },
+    {
+      "baseline_error": 0.4316081985301404,
+      "block": 1024,
+      "block_invariant": true,
+      "delay_samples": 1,
+      "null_error": 0.0,
+      "rate": 44100,
+      "reset": true
+    },
+    {
+      "baseline_error": 0.4,
+      "block": 16,
+      "block_invariant": true,
+      "delay_samples": 31,
+      "null_error": 0.0,
+      "rate": 44100,
+      "reset": true
+    },
+    {
+      "baseline_error": 0.4,
+      "block": 64,
+      "block_invariant": true,
+      "delay_samples": 31,
+      "null_error": 0.0,
+      "rate": 44100,
+      "reset": true
+    },
+    {
+      "baseline_error": 0.4,
+      "block": 257,
+      "block_invariant": true,
+      "delay_samples": 31,
+      "null_error": 0.0,
+      "rate": 44100,
+      "reset": true
+    },
+    {
+      "baseline_error": 0.4,
+      "block": 1024,
+      "block_invariant": true,
+      "delay_samples": 31,
+      "null_error": 0.0,
+      "rate": 44100,
+      "reset": true
+    },
+    {
+      "baseline_error": 0.4,
+      "block": 16,
+      "block_invariant": true,
+      "delay_samples": 257,
+      "null_error": 0.0,
+      "rate": 44100,
+      "reset": true
+    },
+    {
+      "baseline_error": 0.4,
+      "block": 64,
+      "block_invariant": true,
+      "delay_samples": 257,
+      "null_error": 0.0,
+      "rate": 44100,
+      "reset": true
+    },
+    {
+      "baseline_error": 0.4,
+      "block": 257,
+      "block_invariant": true,
+      "delay_samples": 257,
+      "null_error": 0.0,
+      "rate": 44100,
+      "reset": true
+    },
+    {
+      "baseline_error": 0.4,
+      "block": 1024,
+      "block_invariant": true,
+      "delay_samples": 257,
+      "null_error": 0.0,
+      "rate": 44100,
+      "reset": true
+    },
+    {
+      "baseline_error": 0.4316081985301404,
+      "block": 16,
+      "block_invariant": true,
+      "delay_samples": 1,
+      "null_error": 0.0,
+      "rate": 48000,
+      "reset": true
+    },
+    {
+      "baseline_error": 0.4316081985301404,
+      "block": 64,
+      "block_invariant": true,
+      "delay_samples": 1,
+      "null_error": 0.0,
+      "rate": 48000,
+      "reset": true
+    },
+    {
+      "baseline_error": 0.4316081985301404,
+      "block": 257,
+      "block_invariant": true,
+      "delay_samples": 1,
+      "null_error": 0.0,
+      "rate": 48000,
+      "reset": true
+    },
+    {
+      "baseline_error": 0.4316081985301404,
+      "block": 1024,
+      "block_invariant": true,
+      "delay_samples": 1,
+      "null_error": 0.0,
+      "rate": 48000,
+      "reset": true
+    },
+    {
+      "baseline_error": 0.4,
+      "block": 16,
+      "block_invariant": true,
+      "delay_samples": 31,
+      "null_error": 0.0,
+      "rate": 48000,
+      "reset": true
+    },
+    {
+      "baseline_error": 0.4,
+      "block": 64,
+      "block_invariant": true,
+      "delay_samples": 31,
+      "null_error": 0.0,
+      "rate": 48000,
+      "reset": true
+    },
+    {
+      "baseline_error": 0.4,
+      "block": 257,
+      "block_invariant": true,
+      "delay_samples": 31,
+      "null_error": 0.0,
+      "rate": 48000,
+      "reset": true
+    },
+    {
+      "baseline_error": 0.4,
+      "block": 1024,
+      "block_invariant": true,
+      "delay_samples": 31,
+      "null_error": 0.0,
+      "rate": 48000,
+      "reset": true
+    },
+    {
+      "baseline_error": 0.4,
+      "block": 16,
+      "block_invariant": true,
+      "delay_samples": 257,
+      "null_error": 0.0,
+      "rate": 48000,
+      "reset": true
+    },
+    {
+      "baseline_error": 0.4,
+      "block": 64,
+      "block_invariant": true,
+      "delay_samples": 257,
+      "null_error": 0.0,
+      "rate": 48000,
+      "reset": true
+    },
+    {
+      "baseline_error": 0.4,
+      "block": 257,
+      "block_invariant": true,
+      "delay_samples": 257,
+      "null_error": 0.0,
+      "rate": 48000,
+      "reset": true
+    },
+    {
+      "baseline_error": 0.4,
+      "block": 1024,
+      "block_invariant": true,
+      "delay_samples": 257,
+      "null_error": 0.0,
+      "rate": 48000,
+      "reset": true
+    },
+    {
+      "baseline_error": 0.4316081985301404,
+      "block": 16,
+      "block_invariant": true,
+      "delay_samples": 1,
+      "null_error": 0.0,
+      "rate": 96000,
+      "reset": true
+    },
+    {
+      "baseline_error": 0.4316081985301404,
+      "block": 64,
+      "block_invariant": true,
+      "delay_samples": 1,
+      "null_error": 0.0,
+      "rate": 96000,
+      "reset": true
+    },
+    {
+      "baseline_error": 0.4316081985301404,
+      "block": 257,
+      "block_invariant": true,
+      "delay_samples": 1,
+      "null_error": 0.0,
+      "rate": 96000,
+      "reset": true
+    },
+    {
+      "baseline_error": 0.4316081985301404,
+      "block": 1024,
+      "block_invariant": true,
+      "delay_samples": 1,
+      "null_error": 0.0,
+      "rate": 96000,
+      "reset": true
+    },
+    {
+      "baseline_error": 0.4,
+      "block": 16,
+      "block_invariant": true,
+      "delay_samples": 31,
+      "null_error": 0.0,
+      "rate": 96000,
+      "reset": true
+    },
+    {
+      "baseline_error": 0.4,
+      "block": 64,
+      "block_invariant": true,
+      "delay_samples": 31,
+      "null_error": 0.0,
+      "rate": 96000,
+      "reset": true
+    },
+    {
+      "baseline_error": 0.4,
+      "block": 257,
+      "block_invariant": true,
+      "delay_samples": 31,
+      "null_error": 0.0,
+      "rate": 96000,
+      "reset": true
+    },
+    {
+      "baseline_error": 0.4,
+      "block": 1024,
+      "block_invariant": true,
+      "delay_samples": 31,
+      "null_error": 0.0,
+      "rate": 96000,
+      "reset": true
+    },
+    {
+      "baseline_error": 0.4,
+      "block": 16,
+      "block_invariant": true,
+      "delay_samples": 257,
+      "null_error": 0.0,
+      "rate": 96000,
+      "reset": true
+    },
+    {
+      "baseline_error": 0.4,
+      "block": 64,
+      "block_invariant": true,
+      "delay_samples": 257,
+      "null_error": 0.0,
+      "rate": 96000,
+      "reset": true
+    },
+    {
+      "baseline_error": 0.4,
+      "block": 257,
+      "block_invariant": true,
+      "delay_samples": 257,
+      "null_error": 0.0,
+      "rate": 96000,
+      "reset": true
+    },
+    {
+      "baseline_error": 0.4,
+      "block": 1024,
+      "block_invariant": true,
+      "delay_samples": 257,
+      "null_error": 0.0,
+      "rate": 96000,
+      "reset": true
+    },
+    {
+      "baseline_error": 0.4316081985301404,
+      "block": 16,
+      "block_invariant": true,
+      "delay_samples": 1,
+      "null_error": 0.0,
+      "rate": 192000,
+      "reset": true
+    },
+    {
+      "baseline_error": 0.4316081985301404,
+      "block": 64,
+      "block_invariant": true,
+      "delay_samples": 1,
+      "null_error": 0.0,
+      "rate": 192000,
+      "reset": true
+    },
+    {
+      "baseline_error": 0.4316081985301404,
+      "block": 257,
+      "block_invariant": true,
+      "delay_samples": 1,
+      "null_error": 0.0,
+      "rate": 192000,
+      "reset": true
+    },
+    {
+      "baseline_error": 0.4316081985301404,
+      "block": 1024,
+      "block_invariant": true,
+      "delay_samples": 1,
+      "null_error": 0.0,
+      "rate": 192000,
+      "reset": true
+    },
+    {
+      "baseline_error": 0.4,
+      "block": 16,
+      "block_invariant": true,
+      "delay_samples": 31,
+      "null_error": 0.0,
+      "rate": 192000,
+      "reset": true
+    },
+    {
+      "baseline_error": 0.4,
+      "block": 64,
+      "block_invariant": true,
+      "delay_samples": 31,
+      "null_error": 0.0,
+      "rate": 192000,
+      "reset": true
+    },
+    {
+      "baseline_error": 0.4,
+      "block": 257,
+      "block_invariant": true,
+      "delay_samples": 31,
+      "null_error": 0.0,
+      "rate": 192000,
+      "reset": true
+    },
+    {
+      "baseline_error": 0.4,
+      "block": 1024,
+      "block_invariant": true,
+      "delay_samples": 31,
+      "null_error": 0.0,
+      "rate": 192000,
+      "reset": true
+    },
+    {
+      "baseline_error": 0.4,
+      "block": 16,
+      "block_invariant": true,
+      "delay_samples": 257,
+      "null_error": 0.0,
+      "rate": 192000,
+      "reset": true
+    },
+    {
+      "baseline_error": 0.4,
+      "block": 64,
+      "block_invariant": true,
+      "delay_samples": 257,
+      "null_error": 0.0,
+      "rate": 192000,
+      "reset": true
+    },
+    {
+      "baseline_error": 0.4,
+      "block": 257,
+      "block_invariant": true,
+      "delay_samples": 257,
+      "null_error": 0.0,
+      "rate": 192000,
+      "reset": true
+    },
+    {
+      "baseline_error": 0.4,
+      "block": 1024,
+      "block_invariant": true,
+      "delay_samples": 257,
+      "null_error": 0.0,
+      "rate": 192000,
+      "reset": true
+    }
+  ],
+  "subjective_quality_validated": false
+}

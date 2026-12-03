@@ -1,0 +1,17 @@
+{
+  "baseline": [
+    "uncompensated_parallel"
+  ],
+  "experiment_adapter": "vocal_one_graph_v1",
+  "job_file": "research/jobs/queued/VOCAL-ONE-GRAPH-001.yaml",
+  "metrics": [
+    "complete_matrix",
+    "null_error",
+    "block_invariance",
+    "reset",
+    "negative_control"
+  ],
+  "variants": [
+    "delay_compensated_parallel"
+  ]
+}

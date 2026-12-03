@@ -533,7 +533,7 @@ def generate_job_and_action(
         "action_id": action_id,
         "state": "QUEUED",
         "repo_key": "melon",
-        "workflow_key": "research",
+        "workflow_key": "vocal_one_hosted" if track_id == "VOCAL-ONE-P0-BYPASS-001" and track.get("melon_workflow_key") == "vocal_one_hosted" else "research",
         "ref": "main",
         "inputs": scalar_inputs,
         "priority": job["priority"],
@@ -712,7 +712,7 @@ def _missing_result_watchdog(root: Path) -> tuple[int, int]:
         return missing, created
     for path in sorted(completed.glob("*.yaml")):
         action = load_yaml(path)
-        if action.get("repo_key") != "melon" or action.get("workflow_key") != "research":
+        if action.get("repo_key") != "melon" or action.get("workflow_key") not in {"research", "vocal_one_hosted"}:
             continue
         run_id = action.get("run_id")
         if run_id is None:
@@ -762,7 +762,7 @@ def _queued_bridge_actions(root: Path) -> list[str]:
     for path in sorted(folder.glob("*.yaml")):
         try:
             data = load_yaml(path)
-            if data.get("repo_key") == "melon" and data.get("workflow_key") == "research":
+            if data.get("repo_key") == "melon" and data.get("workflow_key") in {"research", "vocal_one_hosted"}:
                 ids.append(str(data.get("action_id")))
         except Exception:
             pass

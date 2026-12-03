@@ -1,0 +1,21 @@
+{
+  "baseline": [
+    "frozen_static_r2_topk",
+    "local_prominence_topk"
+  ],
+  "experiment_adapter": "vocal_resonance_error_attribution_v1",
+  "job_file": "research/jobs/queued/000-VOCAL-RESONANCE-R14-ERROR-ATTRIBUTION-001.yaml",
+  "metrics": [
+    "represented_injection_generator_hit_rate",
+    "top1_top3_top5_exact_and_action_rate",
+    "nearest_frequency_action_reachability_rate",
+    "ranker_actionable_miss_rate",
+    "strong_effect_ranker_actionable_miss_rate",
+    "singer_cluster_bootstrap_95pct_interval",
+    "singer_split_overlap_count"
+  ],
+  "variants": [
+    "independent_seed_nearest_frequency_reachability_q8_q12_q20",
+    "frozen_ranker_top1_top3_top5_action_coverage"
+  ]
+}

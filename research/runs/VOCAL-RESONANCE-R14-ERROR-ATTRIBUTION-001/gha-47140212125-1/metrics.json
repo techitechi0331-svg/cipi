@@ -1,0 +1,559 @@
+{
+  "action_threshold_db": 1.0,
+  "bootstrap": "1000 singer-cluster resamples per seed, descriptive intervals only",
+  "cut_db": -2.0,
+  "diagnostic_gate": {
+    "accepted": false,
+    "route": "REVISIT_GENERATOR_VS_RANKER_FAILURE_SCOPE"
+  },
+  "experiment": "VOCAL_RESONANCE_R14_ERROR_ATTRIBUTION",
+  "note": "Fresh injection randomness, same fixed singer-disjoint source protocol; not an independent singer cohort. No external clean false-trigger, high-F0/formant listening, runtime, or product DSP validation.",
+  "per_seed": {
+    "20261103": {
+      "by_policy": {
+        "prominence": {
+          "1": {
+            "12": {
+              "action_equivalent_rate": 0.03225806451612903,
+              "exact_hit_rate": 0.06451612903225806,
+              "n_cases": 31,
+              "nearest_actionable_miss_cluster_ci_95": [
+                0.41935483870967744,
+                0.78125
+              ],
+              "nearest_frequency_reachable_rate": 0.6129032258064516,
+              "ranker_actionable_miss_rate": 0.5806451612903226,
+              "strong_n": 16,
+              "strong_ranker_actionable_miss_rate": 0.6875
+            },
+            "20": {
+              "action_equivalent_rate": 0.03225806451612903,
+              "exact_hit_rate": 0.06451612903225806,
+              "n_cases": 31,
+              "nearest_actionable_miss_cluster_ci_95": [
+                0.2903225806451613,
+                0.5625
+              ],
+              "nearest_frequency_reachable_rate": 0.45161290322580644,
+              "ranker_actionable_miss_rate": 0.41935483870967744,
+              "strong_n": 16,
+              "strong_ranker_actionable_miss_rate": 0.5
+            },
+            "8": {
+              "action_equivalent_rate": 0.06451612903225806,
+              "exact_hit_rate": 0.06451612903225806,
+              "n_cases": 31,
+              "nearest_actionable_miss_cluster_ci_95": [
+                0.4375,
+                0.8064516129032258
+              ],
+              "nearest_frequency_reachable_rate": 0.6774193548387096,
+              "ranker_actionable_miss_rate": 0.6129032258064516,
+              "strong_n": 16,
+              "strong_ranker_actionable_miss_rate": 0.6875
+            }
+          },
+          "3": {
+            "12": {
+              "action_equivalent_rate": 0.16129032258064516,
+              "exact_hit_rate": 0.2903225806451613,
+              "n_cases": 31,
+              "nearest_actionable_miss_cluster_ci_95": [
+                0.375,
+                0.5625
+              ],
+              "nearest_frequency_reachable_rate": 0.6129032258064516,
+              "ranker_actionable_miss_rate": 0.45161290322580644,
+              "strong_n": 16,
+              "strong_ranker_actionable_miss_rate": 0.5625
+            },
+            "20": {
+              "action_equivalent_rate": 0.0967741935483871,
+              "exact_hit_rate": 0.2903225806451613,
+              "n_cases": 31,
+              "nearest_actionable_miss_cluster_ci_95": [
+                0.26666666666666666,
+                0.45161290322580644
+              ],
+              "nearest_frequency_reachable_rate": 0.45161290322580644,
+              "ranker_actionable_miss_rate": 0.3548387096774194,
+              "strong_n": 16,
+              "strong_ranker_actionable_miss_rate": 0.4375
+            },
+            "8": {
+              "action_equivalent_rate": 0.1935483870967742,
+              "exact_hit_rate": 0.2903225806451613,
+              "n_cases": 31,
+              "nearest_actionable_miss_cluster_ci_95": [
+                0.4,
+                0.5806451612903226
+              ],
+              "nearest_frequency_reachable_rate": 0.6774193548387096,
+              "ranker_actionable_miss_rate": 0.4838709677419355,
+              "strong_n": 16,
+              "strong_ranker_actionable_miss_rate": 0.5625
+            }
+          },
+          "5": {
+            "12": {
+              "action_equivalent_rate": 0.1935483870967742,
+              "exact_hit_rate": 0.41935483870967744,
+              "n_cases": 31,
+              "nearest_actionable_miss_cluster_ci_95": [
+                0.375,
+                0.46875
+              ],
+              "nearest_frequency_reachable_rate": 0.6129032258064516,
+              "ranker_actionable_miss_rate": 0.41935483870967744,
+              "strong_n": 16,
+              "strong_ranker_actionable_miss_rate": 0.5
+            },
+            "20": {
+              "action_equivalent_rate": 0.12903225806451613,
+              "exact_hit_rate": 0.41935483870967744,
+              "n_cases": 31,
+              "nearest_actionable_miss_cluster_ci_95": [
+                0.26666666666666666,
+                0.375
+              ],
+              "nearest_frequency_reachable_rate": 0.45161290322580644,
+              "ranker_actionable_miss_rate": 0.3225806451612903,
+              "strong_n": 16,
+              "strong_ranker_actionable_miss_rate": 0.375
+            },
+            "8": {
+              "action_equivalent_rate": 0.25806451612903225,
+              "exact_hit_rate": 0.41935483870967744,
+              "n_cases": 31,
+              "nearest_actionable_miss_cluster_ci_95": [
+                0.375,
+                0.46875
+              ],
+              "nearest_frequency_reachable_rate": 0.6774193548387096,
+              "ranker_actionable_miss_rate": 0.41935483870967744,
+              "strong_n": 16,
+              "strong_ranker_actionable_miss_rate": 0.5
+            }
+          }
+        },
+        "static": {
+          "1": {
+            "12": {
+              "action_equivalent_rate": 0.0967741935483871,
+              "exact_hit_rate": 0.12903225806451613,
+              "n_cases": 31,
+              "nearest_actionable_miss_cluster_ci_95": [
+                0.3333333333333333,
+                0.6875
+              ],
+              "nearest_frequency_reachable_rate": 0.6129032258064516,
+              "ranker_actionable_miss_rate": 0.5161290322580645,
+              "strong_n": 16,
+              "strong_ranker_actionable_miss_rate": 0.625
+            },
+            "20": {
+              "action_equivalent_rate": 0.06451612903225806,
+              "exact_hit_rate": 0.12903225806451613,
+              "n_cases": 31,
+              "nearest_actionable_miss_cluster_ci_95": [
+                0.2,
+                0.5625
+              ],
+              "nearest_frequency_reachable_rate": 0.45161290322580644,
+              "ranker_actionable_miss_rate": 0.3870967741935484,
+              "strong_n": 16,
+              "strong_ranker_actionable_miss_rate": 0.5
+            },
+            "8": {
+              "action_equivalent_rate": 0.0967741935483871,
+              "exact_hit_rate": 0.12903225806451613,
+              "n_cases": 31,
+              "nearest_actionable_miss_cluster_ci_95": [
+                0.3333333333333333,
+                0.8125
+              ],
+              "nearest_frequency_reachable_rate": 0.6774193548387096,
+              "ranker_actionable_miss_rate": 0.5806451612903226,
+              "strong_n": 16,
+              "strong_ranker_actionable_miss_rate": 0.6875
+            }
+          },
+          "3": {
+            "12": {
+              "action_equivalent_rate": 0.2903225806451613,
+              "exact_hit_rate": 0.3548387096774194,
+              "n_cases": 31,
+              "nearest_actionable_miss_cluster_ci_95": [
+                0.26666666666666666,
+                0.375
+              ],
+              "nearest_frequency_reachable_rate": 0.6129032258064516,
+              "ranker_actionable_miss_rate": 0.3225806451612903,
+              "strong_n": 16,
+              "strong_ranker_actionable_miss_rate": 0.375
+            },
+            "20": {
+              "action_equivalent_rate": 0.25806451612903225,
+              "exact_hit_rate": 0.3548387096774194,
+              "n_cases": 31,
+              "nearest_actionable_miss_cluster_ci_95": [
+                0.13333333333333333,
+                0.25
+              ],
+              "nearest_frequency_reachable_rate": 0.45161290322580644,
+              "ranker_actionable_miss_rate": 0.1935483870967742,
+              "strong_n": 16,
+              "strong_ranker_actionable_miss_rate": 0.25
+            },
+            "8": {
+              "action_equivalent_rate": 0.3548387096774194,
+              "exact_hit_rate": 0.3548387096774194,
+              "n_cases": 31,
+              "nearest_actionable_miss_cluster_ci_95": [
+                0.2,
+                0.4375
+              ],
+              "nearest_frequency_reachable_rate": 0.6774193548387096,
+              "ranker_actionable_miss_rate": 0.3225806451612903,
+              "strong_n": 16,
+              "strong_ranker_actionable_miss_rate": 0.375
+            }
+          },
+          "5": {
+            "12": {
+              "action_equivalent_rate": 0.3548387096774194,
+              "exact_hit_rate": 0.5161290322580645,
+              "n_cases": 31,
+              "nearest_actionable_miss_cluster_ci_95": [
+                0.16129032258064516,
+                0.34375
+              ],
+              "nearest_frequency_reachable_rate": 0.6129032258064516,
+              "ranker_actionable_miss_rate": 0.25806451612903225,
+              "strong_n": 16,
+              "strong_ranker_actionable_miss_rate": 0.3125
+            },
+            "20": {
+              "action_equivalent_rate": 0.3225806451612903,
+              "exact_hit_rate": 0.5161290322580645,
+              "n_cases": 31,
+              "nearest_actionable_miss_cluster_ci_95": [
+                0.03225806451612903,
+                0.21875
+              ],
+              "nearest_frequency_reachable_rate": 0.45161290322580644,
+              "ranker_actionable_miss_rate": 0.12903225806451613,
+              "strong_n": 16,
+              "strong_ranker_actionable_miss_rate": 0.1875
+            },
+            "8": {
+              "action_equivalent_rate": 0.4838709677419355,
+              "exact_hit_rate": 0.5161290322580645,
+              "n_cases": 31,
+              "nearest_actionable_miss_cluster_ci_95": [
+                0.125,
+                0.3125
+              ],
+              "nearest_frequency_reachable_rate": 0.6774193548387096,
+              "ranker_actionable_miss_rate": 0.1935483870967742,
+              "strong_n": 16,
+              "strong_ranker_actionable_miss_rate": 0.25
+            }
+          }
+        }
+      },
+      "gate_criteria": {
+        "ranker_actionable_miss_gte_0_25": true,
+        "represented_generator_hit_gte_0_80": true,
+        "singer_overlap_zero": true,
+        "strong_ranker_actionable_miss_gte_0_20": true
+      },
+      "note": "Only injection cases represented in the candidate-row frame are counted; this is not full-dataset generator recall.",
+      "represented_generator_hit_cases": 31,
+      "represented_injected_test_cases": 32,
+      "represented_injection_generator_hit_rate": 0.96875,
+      "seed": 20261103,
+      "singer_split_overlap_count": 0
+    },
+    "20261113": {
+      "by_policy": {
+        "prominence": {
+          "1": {
+            "12": {
+              "action_equivalent_rate": 0.0967741935483871,
+              "exact_hit_rate": 0.1935483870967742,
+              "n_cases": 31,
+              "nearest_actionable_miss_cluster_ci_95": [
+                0.3333333333333333,
+                0.5625
+              ],
+              "nearest_frequency_reachable_rate": 0.5483870967741935,
+              "ranker_actionable_miss_rate": 0.45161290322580644,
+              "strong_n": 14,
+              "strong_ranker_actionable_miss_rate": 0.42857142857142855
+            },
+            "20": {
+              "action_equivalent_rate": 0.06451612903225806,
+              "exact_hit_rate": 0.1935483870967742,
+              "n_cases": 31,
+              "nearest_actionable_miss_cluster_ci_95": [
+                0.2,
+                0.4375
+              ],
+              "nearest_frequency_reachable_rate": 0.3870967741935484,
+              "ranker_actionable_miss_rate": 0.3225806451612903,
+              "strong_n": 14,
+              "strong_ranker_actionable_miss_rate": 0.35714285714285715
+            },
+            "8": {
+              "action_equivalent_rate": 0.16129032258064516,
+              "exact_hit_rate": 0.1935483870967742,
+              "n_cases": 31,
+              "nearest_actionable_miss_cluster_ci_95": [
+                0.3448275862068966,
+                0.59375
+              ],
+              "nearest_frequency_reachable_rate": 0.6451612903225806,
+              "ranker_actionable_miss_rate": 0.4838709677419355,
+              "strong_n": 14,
+              "strong_ranker_actionable_miss_rate": 0.42857142857142855
+            }
+          },
+          "3": {
+            "12": {
+              "action_equivalent_rate": 0.22580645161290322,
+              "exact_hit_rate": 0.3548387096774194,
+              "n_cases": 31,
+              "nearest_actionable_miss_cluster_ci_95": [
+                0.26666666666666666,
+                0.375
+              ],
+              "nearest_frequency_reachable_rate": 0.5483870967741935,
+              "ranker_actionable_miss_rate": 0.3225806451612903,
+              "strong_n": 14,
+              "strong_ranker_actionable_miss_rate": 0.2857142857142857
+            },
+            "20": {
+              "action_equivalent_rate": 0.16129032258064516,
+              "exact_hit_rate": 0.3548387096774194,
+              "n_cases": 31,
+              "nearest_actionable_miss_cluster_ci_95": [
+                0.13333333333333333,
+                0.3225806451612903
+              ],
+              "nearest_frequency_reachable_rate": 0.3870967741935484,
+              "ranker_actionable_miss_rate": 0.22580645161290322,
+              "strong_n": 14,
+              "strong_ranker_actionable_miss_rate": 0.21428571428571427
+            },
+            "8": {
+              "action_equivalent_rate": 0.2903225806451613,
+              "exact_hit_rate": 0.3548387096774194,
+              "n_cases": 31,
+              "nearest_actionable_miss_cluster_ci_95": [
+                0.3103448275862069,
+                0.375
+              ],
+              "nearest_frequency_reachable_rate": 0.6451612903225806,
+              "ranker_actionable_miss_rate": 0.3548387096774194,
+              "strong_n": 14,
+              "strong_ranker_actionable_miss_rate": 0.2857142857142857
+            }
+          },
+          "5": {
+            "12": {
+              "action_equivalent_rate": 0.25806451612903225,
+              "exact_hit_rate": 0.5161290322580645,
+              "n_cases": 31,
+              "nearest_actionable_miss_cluster_ci_95": [
+                0.25,
+                0.34375
+              ],
+              "nearest_frequency_reachable_rate": 0.5483870967741935,
+              "ranker_actionable_miss_rate": 0.2903225806451613,
+              "strong_n": 14,
+              "strong_ranker_actionable_miss_rate": 0.2857142857142857
+            },
+            "20": {
+              "action_equivalent_rate": 0.1935483870967742,
+              "exact_hit_rate": 0.5161290322580645,
+              "n_cases": 31,
+              "nearest_actionable_miss_cluster_ci_95": [
+                0.125,
+                0.3125
+              ],
+              "nearest_frequency_reachable_rate": 0.3870967741935484,
+              "ranker_actionable_miss_rate": 0.1935483870967742,
+              "strong_n": 14,
+              "strong_ranker_actionable_miss_rate": 0.21428571428571427
+            },
+            "8": {
+              "action_equivalent_rate": 0.3225806451612903,
+              "exact_hit_rate": 0.5161290322580645,
+              "n_cases": 31,
+              "nearest_actionable_miss_cluster_ci_95": [
+                0.26666666666666666,
+                0.375
+              ],
+              "nearest_frequency_reachable_rate": 0.6451612903225806,
+              "ranker_actionable_miss_rate": 0.3225806451612903,
+              "strong_n": 14,
+              "strong_ranker_actionable_miss_rate": 0.2857142857142857
+            }
+          }
+        },
+        "static": {
+          "1": {
+            "12": {
+              "action_equivalent_rate": 0.0967741935483871,
+              "exact_hit_rate": 0.16129032258064516,
+              "n_cases": 31,
+              "nearest_actionable_miss_cluster_ci_95": [
+                0.3125,
+                0.5806451612903226
+              ],
+              "nearest_frequency_reachable_rate": 0.5483870967741935,
+              "ranker_actionable_miss_rate": 0.45161290322580644,
+              "strong_n": 14,
+              "strong_ranker_actionable_miss_rate": 0.42857142857142855
+            },
+            "20": {
+              "action_equivalent_rate": 0.0967741935483871,
+              "exact_hit_rate": 0.16129032258064516,
+              "n_cases": 31,
+              "nearest_actionable_miss_cluster_ci_95": [
+                0.13333333333333333,
+                0.4375
+              ],
+              "nearest_frequency_reachable_rate": 0.3870967741935484,
+              "ranker_actionable_miss_rate": 0.2903225806451613,
+              "strong_n": 14,
+              "strong_ranker_actionable_miss_rate": 0.2857142857142857
+            },
+            "8": {
+              "action_equivalent_rate": 0.12903225806451613,
+              "exact_hit_rate": 0.16129032258064516,
+              "n_cases": 31,
+              "nearest_actionable_miss_cluster_ci_95": [
+                0.4482758620689655,
+                0.59375
+              ],
+              "nearest_frequency_reachable_rate": 0.6451612903225806,
+              "ranker_actionable_miss_rate": 0.5161290322580645,
+              "strong_n": 14,
+              "strong_ranker_actionable_miss_rate": 0.42857142857142855
+            }
+          },
+          "3": {
+            "12": {
+              "action_equivalent_rate": 0.3225806451612903,
+              "exact_hit_rate": 0.4838709677419355,
+              "n_cases": 31,
+              "nearest_actionable_miss_cluster_ci_95": [
+                0.15625,
+                0.27586206896551724
+              ],
+              "nearest_frequency_reachable_rate": 0.5483870967741935,
+              "ranker_actionable_miss_rate": 0.22580645161290322,
+              "strong_n": 14,
+              "strong_ranker_actionable_miss_rate": 0.14285714285714285
+            },
+            "20": {
+              "action_equivalent_rate": 0.25806451612903225,
+              "exact_hit_rate": 0.4838709677419355,
+              "n_cases": 31,
+              "nearest_actionable_miss_cluster_ci_95": [
+                0.03125,
+                0.21875
+              ],
+              "nearest_frequency_reachable_rate": 0.3870967741935484,
+              "ranker_actionable_miss_rate": 0.12903225806451613,
+              "strong_n": 14,
+              "strong_ranker_actionable_miss_rate": 0.07142857142857142
+            },
+            "8": {
+              "action_equivalent_rate": 0.3870967741935484,
+              "exact_hit_rate": 0.4838709677419355,
+              "n_cases": 31,
+              "nearest_actionable_miss_cluster_ci_95": [
+                0.25,
+                0.27586206896551724
+              ],
+              "nearest_frequency_reachable_rate": 0.6451612903225806,
+              "ranker_actionable_miss_rate": 0.25806451612903225,
+              "strong_n": 14,
+              "strong_ranker_actionable_miss_rate": 0.14285714285714285
+            }
+          },
+          "5": {
+            "12": {
+              "action_equivalent_rate": 0.3225806451612903,
+              "exact_hit_rate": 0.5483870967741935,
+              "n_cases": 31,
+              "nearest_actionable_miss_cluster_ci_95": [
+                0.15625,
+                0.27586206896551724
+              ],
+              "nearest_frequency_reachable_rate": 0.5483870967741935,
+              "ranker_actionable_miss_rate": 0.22580645161290322,
+              "strong_n": 14,
+              "strong_ranker_actionable_miss_rate": 0.14285714285714285
+            },
+            "20": {
+              "action_equivalent_rate": 0.25806451612903225,
+              "exact_hit_rate": 0.5483870967741935,
+              "n_cases": 31,
+              "nearest_actionable_miss_cluster_ci_95": [
+                0.03125,
+                0.21875
+              ],
+              "nearest_frequency_reachable_rate": 0.3870967741935484,
+              "ranker_actionable_miss_rate": 0.12903225806451613,
+              "strong_n": 14,
+              "strong_ranker_actionable_miss_rate": 0.07142857142857142
+            },
+            "8": {
+              "action_equivalent_rate": 0.3870967741935484,
+              "exact_hit_rate": 0.5483870967741935,
+              "n_cases": 31,
+              "nearest_actionable_miss_cluster_ci_95": [
+                0.25,
+                0.27586206896551724
+              ],
+              "nearest_frequency_reachable_rate": 0.6451612903225806,
+              "ranker_actionable_miss_rate": 0.25806451612903225,
+              "strong_n": 14,
+              "strong_ranker_actionable_miss_rate": 0.14285714285714285
+            }
+          }
+        }
+      },
+      "gate_criteria": {
+        "ranker_actionable_miss_gte_0_25": false,
+        "represented_generator_hit_gte_0_80": true,
+        "singer_overlap_zero": true,
+        "strong_ranker_actionable_miss_gte_0_20": false
+      },
+      "note": "Only injection cases represented in the candidate-row frame are counted; this is not full-dataset generator recall.",
+      "represented_generator_hit_cases": 31,
+      "represented_injected_test_cases": 32,
+      "represented_injection_generator_hit_rate": 0.96875,
+      "seed": 20261113,
+      "singer_split_overlap_count": 0
+    }
+  },
+  "q_values": [
+    8.0,
+    12.0,
+    20.0
+  ],
+  "seeds": [
+    20261103,
+    20261113
+  ],
+  "top_k_values": [
+    1,
+    3,
+    5
+  ]
+}

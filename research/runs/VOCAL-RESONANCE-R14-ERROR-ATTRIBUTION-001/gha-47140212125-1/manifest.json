@@ -1,0 +1,24 @@
+{
+  "acceptance_met": false,
+  "checksums_file": "checksums.sha256",
+  "commands": [
+    "python research/experiments/VocalResonance/error_attribution_audit.py --output-dir <temporary>"
+  ],
+  "completed_at": "2026-12-03T15:37:07.477508Z",
+  "environment": {
+    "experiment_adapter": "vocal_resonance_error_attribution_v1",
+    "mode": "allowlisted_adapter",
+    "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.43",
+    "python": "3.12.16"
+  },
+  "job_id": "VOCAL-RESONANCE-R14-ERROR-ATTRIBUTION-001",
+  "random_seed": 20261103,
+  "rejection_triggered": true,
+  "result": "COMPLETED",
+  "run_id": "gha-47140212125-1",
+  "schema_version": "2.0",
+  "source_commit": "ef8f62204f843dc01a40d337b290f2fbb7f1989a",
+  "started_at": "2026-12-03T15:35:12.661565Z",
+  "triggered_criteria": [],
+  "worker_version": "cipi-research-worker/0.2"
+}

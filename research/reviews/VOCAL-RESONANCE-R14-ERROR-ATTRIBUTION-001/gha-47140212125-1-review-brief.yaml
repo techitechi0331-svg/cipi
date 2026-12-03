@@ -1,0 +1,152 @@
+schema_version: '1.0'
+brief_version: '1.0'
+brief_id: VOCAL-RESONANCE-R14-ERROR-ATTRIBUTION-001:gha-47140212125-1:review-brief-v1
+job_id: VOCAL-RESONANCE-R14-ERROR-ATTRIBUTION-001
+run_id: gha-47140212125-1
+source_run: research/runs/VOCAL-RESONANCE-R14-ERROR-ATTRIBUTION-001/gha-47140212125-1
+route: REJECTION_REVIEW
+candidate_class: REJECT_CANDIDATE
+triage_path: research/reviews/VOCAL-RESONANCE-R14-ERROR-ATTRIBUTION-001/gha-47140212125-1-triage.yaml
+triage_id: VOCAL-RESONANCE-R14-ERROR-ATTRIBUTION-001:gha-47140212125-1:triage-v1
+job_path: research/jobs/completed/000-VOCAL-RESONANCE-R14-ERROR-ATTRIBUTION-001.yaml
+research_question: On two NEW controlled-injection seeds, is weak narrow-band action
+  coverage primarily explained by a missed ranker selection even when the frozen candidate
+  generator contains a potentially actionable near-frequency candidate?
+hypothesis: On each new seed, at static Top-5 Q=12 under the same analytical -2 dB
+  cut and >=1 dB action threshold, at least 25 percent of generator-hit cases will
+  have an actionable nearest-frequency candidate but no action-equivalent Top-5 selection;
+  at least 20 percent of strong-effect generator-hit cases will show the same pattern,
+  while >=80 percent of represented injected test cases retain a generator hit.
+counter_hypotheses:
+- Candidate frequency placement is itself too far from the injected target for a narrow
+  cut, even when target membership is flagged as a generator hit.
+- The previous failure is seed-sensitive and does not reproduce with new injection
+  randomness.
+- Top-5 placement failures predominantly affect weak injected effects rather than
+  strong-effect cases.
+acceptance_criteria:
+- 'for each seed: train/valid/test singer overlap count == 0'
+- 'for each seed: represented injection generator-hit rate >= 0.80'
+- 'for each seed at static Top-5 Q=12: actionable nearest-candidate but Top-5 miss
+  rate >= 0.25'
+- 'for each seed at static Top-5 Q=12: strong-effect actionable-miss rate >= 0.20'
+rejection_criteria:
+- any seed fails any acceptance criterion
+manifest_summary:
+  result: COMPLETED
+  acceptance_met: false
+  rejection_triggered: true
+  triggered_criteria: []
+  source_commit: ef8f62204f843dc01a40d337b290f2fbb7f1989a
+  worker_version: cipi-research-worker/0.2
+metric_snapshot:
+- path: action_threshold_db
+  value: 1.0
+- path: bootstrap
+  value: 1000 singer-cluster resamples per seed, descriptive intervals only
+- path: cut_db
+  value: -2.0
+- path: diagnostic_gate.accepted
+  value: false
+- path: diagnostic_gate.route
+  value: REVISIT_GENERATOR_VS_RANKER_FAILURE_SCOPE
+- path: experiment
+  value: VOCAL_RESONANCE_R14_ERROR_ATTRIBUTION
+- path: note
+  value: Fresh injection randomness, same fixed singer-disjoint source protocol; not
+    an independent singer cohort. No external clean false-trigger, high-F0/formant
+    listening, runtime, or product DSP validation.
+- path: per_seed.20261103.by_policy.prominence.1.12.action_equivalent_rate
+  value: 0.03225806451612903
+- path: per_seed.20261103.by_policy.prominence.1.12.exact_hit_rate
+  value: 0.06451612903225806
+- path: per_seed.20261103.by_policy.prominence.1.12.n_cases
+  value: 31
+- path: per_seed.20261103.by_policy.prominence.1.12.nearest_actionable_miss_cluster_ci_95[0]
+  value: 0.41935483870967744
+- path: per_seed.20261103.by_policy.prominence.1.12.nearest_actionable_miss_cluster_ci_95[1]
+  value: 0.78125
+- path: per_seed.20261103.by_policy.prominence.1.12.nearest_frequency_reachable_rate
+  value: 0.6129032258064516
+- path: per_seed.20261103.by_policy.prominence.1.12.ranker_actionable_miss_rate
+  value: 0.5806451612903226
+- path: per_seed.20261103.by_policy.prominence.1.12.strong_n
+  value: 16
+- path: per_seed.20261103.by_policy.prominence.1.12.strong_ranker_actionable_miss_rate
+  value: 0.6875
+- path: per_seed.20261103.by_policy.prominence.1.20.action_equivalent_rate
+  value: 0.03225806451612903
+- path: per_seed.20261103.by_policy.prominence.1.20.exact_hit_rate
+  value: 0.06451612903225806
+- path: per_seed.20261103.by_policy.prominence.1.20.n_cases
+  value: 31
+- path: per_seed.20261103.by_policy.prominence.1.20.nearest_actionable_miss_cluster_ci_95[0]
+  value: 0.2903225806451613
+- path: per_seed.20261103.by_policy.prominence.1.20.nearest_actionable_miss_cluster_ci_95[1]
+  value: 0.5625
+- path: per_seed.20261103.by_policy.prominence.1.20.nearest_frequency_reachable_rate
+  value: 0.45161290322580644
+- path: per_seed.20261103.by_policy.prominence.1.20.ranker_actionable_miss_rate
+  value: 0.41935483870967744
+- path: per_seed.20261103.by_policy.prominence.1.20.strong_n
+  value: 16
+- path: per_seed.20261103.by_policy.prominence.1.20.strong_ranker_actionable_miss_rate
+  value: 0.5
+- path: per_seed.20261103.by_policy.prominence.1.8.action_equivalent_rate
+  value: 0.06451612903225806
+- path: per_seed.20261103.by_policy.prominence.1.8.exact_hit_rate
+  value: 0.06451612903225806
+- path: per_seed.20261103.by_policy.prominence.1.8.n_cases
+  value: 31
+- path: per_seed.20261103.by_policy.prominence.1.8.nearest_actionable_miss_cluster_ci_95[0]
+  value: 0.4375
+- path: per_seed.20261103.by_policy.prominence.1.8.nearest_actionable_miss_cluster_ci_95[1]
+  value: 0.8064516129032258
+- path: per_seed.20261103.by_policy.prominence.1.8.nearest_frequency_reachable_rate
+  value: 0.6774193548387096
+- path: per_seed.20261103.by_policy.prominence.1.8.ranker_actionable_miss_rate
+  value: 0.6129032258064516
+knowledge_candidate:
+  claim: Fresh singer-disjoint injection seeds may reveal whether missed narrow resonance
+    actions are dominated by frequency-candidate reachability versus ranker selection,
+    without implying that suppression is safe.
+  evidence_type: HYPOTHESIS
+  scope: Research-only failure-attribution and uncertainty audit; fixed -2 dB analytical
+    cut, not a DSP implementation. Represented-case generator hit is not full-dataset
+    generator recall. External clean negatives, high-F0/formant preservation, CPU/latency
+    and audio A/B are not revalidated by this diagnostic.
+  promotion_requested: HYPOTHESIS
+source_proposal:
+  decision_id: VOCAL-RESONANCE-R14-ERROR-ATTRIBUTION-001:gha-47140212125-1:auto
+  decision: REJECT
+  rationale: Declared rejection criteria were triggered; detailed rationale requires
+    review.
+  review_gaps:
+  - triggered_criteria_need_adapter_or_review
+  - retained_findings_need_domain_review
+  - reusable_findings_need_domain_review
+  - revisit_conditions_need_domain_review
+  retained_findings:
+  - All run artifacts, measurements, parameters, environment data and checksums are
+    retained as negative evidence.
+  reusable_findings: []
+  revisit_if:
+  - New evidence, a changed model, or a changed baseline materially affects the failed
+    criteria.
+confirmed_review: null
+required_human_gates: []
+downstream_gate_signals: []
+allowed_review_actions:
+- REJECT
+- ITERATE
+- ARCHIVE
+required_precision_checks:
+- Evidence integrity and source-run provenance are intact.
+- Acceptance/rejection criteria were declared before interpreting the result.
+- Negative or contradictory evidence has not been omitted.
+- The proposed decision stays inside the measured scope.
+- Reusable findings are separated from product-specific calibration.
+- Human-only listening/Cubase/host gates remain open unless explicitly completed.
+- No product release claim is inferred from a research knowledge decision.
+automatic_final_decision: false
+immutable: true

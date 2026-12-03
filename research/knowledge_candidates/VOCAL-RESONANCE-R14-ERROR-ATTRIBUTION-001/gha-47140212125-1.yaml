@@ -1,0 +1,10 @@
+claim: Fresh singer-disjoint injection seeds may reveal whether missed narrow resonance
+  actions are dominated by frequency-candidate reachability versus ranker selection,
+  without implying that suppression is safe.
+evidence_type: HYPOTHESIS
+scope: Research-only failure-attribution and uncertainty audit; fixed -2 dB analytical
+  cut, not a DSP implementation. Represented-case generator hit is not full-dataset
+  generator recall. External clean negatives, high-F0/formant preservation, CPU/latency
+  and audio A/B are not revalidated by this diagnostic.
+source_run: research/runs/VOCAL-RESONANCE-R14-ERROR-ATTRIBUTION-001/gha-47140212125-1
+promotion_requested: HYPOTHESIS

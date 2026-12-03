@@ -2,9 +2,9 @@
 
 > Operational status only. This is not a sound-quality score or release decision.
 
-- Next scheduler action: **LOCAL_RESEARCH**
-- Local READY job: **VOCAL-ONE-CONTROL-INTERACTION-001**
-- Claimed evidence branches: **0**
+- Next scheduler action: **EVIDENCE_INTAKE**
+- Local READY job: **VOCAL-ONE-GRAPH-001**
+- Claimed evidence branches: **4**
 - Local blocked / dependency-blocked / human-gate-blocked: **0 / 1 / 1**
 - Cross-Repo enabled: **YES**
 - Cross-Repo blocked reason: **-**

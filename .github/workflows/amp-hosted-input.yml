@@ -1,0 +1,68 @@
+name: Amp hosted electrical foundation
+on:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/amp-hosted-input.yml"
+      - "research/plugins/amp-simulator/hosted-input/**"
+  pull_request:
+    paths:
+      - ".github/workflows/amp-hosted-input.yml"
+      - "research/plugins/amp-simulator/hosted-input/**"
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: amp-hosted-input-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  static:
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: python3 -m py_compile research/plugins/amp-simulator/hosted-input/measure.py
+  electrical:
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    needs: static
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Checkout pinned Amp research foundation
+        uses: actions/checkout@v4
+        with:
+          repository: techitechi0331-svg/Amp_simulator
+          ref: c139c0526157a40e3ba815ff5616311d8c34eaa6
+          token: ${{ secrets.CIPI_CROSS_REPO_TOKEN }}
+          path: amp
+          persist-credentials: false
+      - name: Run existing tests and foundation/reference result bundles
+        working-directory: amp
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "c139c0526157a40e3ba815ff5616311d8c34eaa6"
+          python3 -m unittest discover -s Tests -v
+          python3 -m Research.harness.foundation_check --job-id AMP-HOSTED-FOUNDATION-001 --track-id AMP-SIM-FOUNDATION-001 --output "$RUNNER_TEMP/amp-foundation.json"
+          python3 -m Research.harness.input_network_reference_check --job-id AMP-HOSTED-INPUT-001 --output "$RUNNER_TEMP/amp-reference.json" --csv-output "$RUNNER_TEMP/amp-reference.csv"
+      - name: Verify extended nodal transfer and power-balance matrix
+        run: PYTHONPATH="$GITHUB_WORKSPACE/amp" python3 research/plugins/amp-simulator/hosted-input/measure.py "$RUNNER_TEMP/amp-matrix.json"
+      - name: Record derived evidence without artifacts
+        if: always()
+        run: |
+          echo 'Pinned research foundation c139c0526157a40e3ba815ff5616311d8c34eaa6' >> "$GITHUB_STEP_SUMMARY"
+          for f in "$RUNNER_TEMP/amp-foundation.json" "$RUNNER_TEMP/amp-reference.json" "$RUNNER_TEMP/amp-matrix.json"; do
+            if [ -f "$f" ]; then
+              sha256sum "$f"
+              cat "$f"
+            else
+              echo "Missing evidence: $(basename "$f")"
+            fi
+          done
+          if [ -f "$RUNNER_TEMP/amp-matrix.json" ]; then
+            python3 -c 'import json,sys; d=json.load(open(sys.argv[1])); print({k:d[k] for k in ("scope","scenarios","frequency_points_per_scenario","accepted")})' "$RUNNER_TEMP/amp-matrix.json" >> "$GITHUB_STEP_SUMMARY"
+          fi

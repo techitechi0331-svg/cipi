@@ -709,17 +709,19 @@
   "local": {
     "blocked_count": 0,
     "claimed_branches": [
-      "research-bot/VOCAL-ONE-CONTROL-INTERACTION-001/auto-d3bc84d50bbd",
       "research-bot/UA610-CLOUD-PERIODIC-ALIAS-001/auto-cd80fbc960e4",
       "research-bot/VOCAL-ONE-EQ-ORDER-001/auto-97786a10e810",
-      "research-bot/VOCAL-ONE-AUTOMIX-001/auto-ce7492685650"
+      "research-bot/VOCAL-ONE-AUTOMIX-001/auto-ce7492685650",
+      "research-bot/VOCAL-ONE-GRAPH-001/auto-413bb8e021ed",
+      "research-bot/VOCAL-ONE-CPU-001/auto-afbd1bdd608d"
     ],
-    "claimed_count": 4,
+    "claimed_count": 5,
     "claimed_jobs": [
-      "VOCAL-ONE-CONTROL-INTERACTION-001",
       "UA610-CLOUD-PERIODIC-ALIAS-001",
       "VOCAL-ONE-EQ-ORDER-001",
-      "VOCAL-ONE-AUTOMIX-001"
+      "VOCAL-ONE-AUTOMIX-001",
+      "VOCAL-ONE-GRAPH-001",
+      "VOCAL-ONE-CPU-001"
     ],
     "dependency_blocked_count": 1,
     "human_gate_blocked_count": 1,
@@ -727,16 +729,16 @@
       "VIRTUAL-GUITAR-PICKUP-ELECTRONICS-INTEGRATION-STRAT-001<-FINAL_SUBJECTIVE_PICKUP_TONE,REAL_DI_AB,PRODUCT_ADOPTION_DECISION"
     ],
     "ready_job": {
-      "branch": "research-bot/VOCAL-ONE-GRAPH-001/auto-413bb8e021ed",
-      "job_id": "VOCAL-ONE-GRAPH-001",
+      "branch": "research-bot/VOCAL-ONE-REAL-VOCAL-001/auto-6c435dc6c54d",
+      "job_id": "VOCAL-ONE-REAL-VOCAL-001",
       "kind": "LOCAL_RESEARCH",
-      "priority": 16
+      "priority": 14
     }
   },
   "schema_version": "1.0",
   "selected": {
-    "branch": "research-bot/VOCAL-ONE-CONTROL-INTERACTION-001/auto-d3bc84d50bbd",
-    "job_id": "VOCAL-ONE-CONTROL-INTERACTION-001",
+    "branch": "research-bot/UA610-CLOUD-PERIODIC-ALIAS-001/auto-cd80fbc960e4",
+    "job_id": "UA610-CLOUD-PERIODIC-ALIAS-001",
     "kind": "EVIDENCE_INTAKE",
     "priority": 90
   }

@@ -1,0 +1,95 @@
+{
+  "schema_version": "1.0",
+  "job_id": "VOCAL-ONE-REAL-VOCAL-001",
+  "state": "QUEUED",
+  "priority": 14,
+  "track": {
+    "id": "VOCAL_ONE_FORMAL",
+    "path": "research/plugins/vocal-one"
+  },
+  "research_question": "Does the frozen reference auto gain improve objective sustained-vowel level error on a small licensed real-vocal cohort without peak regression?",
+  "hypothesis": "The reference candidate will satisfy all predeclared checks within this bounded pilot.",
+  "counter_hypotheses": [
+    "Candidate fails at least one fixed quantitative criterion.",
+    "The pilot has insufficient coverage to justify wider testing."
+  ],
+  "baseline": [
+    "fixed_gain"
+  ],
+  "variants": [
+    "bounded_feature_gain"
+  ],
+  "metrics": [
+    "coverage",
+    "finite_audio",
+    "mean_level_error_improvement",
+    "no_case_regression",
+    "peak_safety"
+  ],
+  "acceptance": [
+    "All named executable checks pass; reference experiment only."
+  ],
+  "rejection": [
+    "Any named executable check fails; preserve negative evidence."
+  ],
+  "max_runs": 1,
+  "timeout_minutes": 8,
+  "random_seed": 403,
+  "reproduction_conditions": {
+    "execution_mode": "pinned_public_vocal_subset",
+    "network_required": true,
+    "raw_audio_required": true,
+    "raw_audio_persisted": false,
+    "product_adoption_gates": [
+      "REAL_VOCAL_LEVEL_MATCHED_AB",
+      "CUBASE_PRO_14",
+      "PLUGINVAL",
+      "STEINBERG_VALIDATOR",
+      "PRODUCT_ADOPTION",
+      "FINAL_RELEASE"
+    ],
+    "source_revision": "c48ab544e94e9788fec11be52b365026bb4a017c"
+  },
+  "experiment_adapter": "vocal_one_real_vocal_v1",
+  "allowed_operations": [
+    "deterministic_reference_processing",
+    "derived_json_output",
+    "public_licensed_audio_read_in_memory"
+  ],
+  "prohibited_operations": [
+    "arbitrary_shell",
+    "network_write",
+    "raw_audio_persist",
+    "product_repo_write",
+    "main_push",
+    "confidence_change",
+    "current_stage_change",
+    "product_release"
+  ],
+  "knowledge_candidate": {
+    "claim": "Does the frozen reference auto gain improve objective sustained-vowel level error on a small licensed real-vocal cohort without peak regression?",
+    "evidence_type": "HYPOTHESIS",
+    "scope": "Bounded reference pilot; no actual product or perceptual validation.",
+    "promotion_requested": "HYPOTHESIS"
+  },
+  "rejection_record": {
+    "reason": "Preserve all failed fixed criteria.",
+    "retained_findings": [
+      "All per-case metrics and failed gates."
+    ],
+    "reusable_findings": [
+      "Baseline and candidate share declared test conditions."
+    ],
+    "revisit_if": [
+      "Materially different experiment or candidate justified by negative evidence."
+    ],
+    "scope": "Reference pilot only."
+  },
+  "lineage": {
+    "supersedes": [],
+    "related_jobs": [
+      "VOCAL-ONE-CONTROL-INTERACTION-001"
+    ],
+    "related_decisions": []
+  }
+}

@@ -1,0 +1,117 @@
+{
+  "actual_product_dsp_executed": false,
+  "actual_vst3_tested": false,
+  "attribution": "VocalSet v1.2, Julia Wilkins, Prem Seetharaman, Alison Wahl, Bryan Pardo; CC BY 4.0, https://doi.org/10.5281/zenodo.1442513 ; https://creativecommons.org/licenses/by/4.0/ ; subset mirror mblackman/vocalset-vowel-voicebanks; decoded, cropped and gain-processed for research, derived metrics only.",
+  "checks": {
+    "complete_matrix": true,
+    "coverage": true,
+    "finite": true,
+    "mean_level_error_improvement": true,
+    "no_case_regression": true,
+    "peak_safety": true
+  },
+  "evidence_boundary": "REAL_VOCAL_SUSTAINED_VOWEL_OBJECTIVE_ONLY",
+  "lane": "real_vocal",
+  "no_training_or_parameter_selection": true,
+  "raw_audio_persisted": false,
+  "rows": [
+    {
+      "baseline_error_db": 20.43402963861208,
+      "candidate_error_db": 8.434029638612085,
+      "candidate_peak": 0.10873593678142701,
+      "clip": "f1_long_straight_a.wav",
+      "finite": true,
+      "gain_db": 12,
+      "sample_count": 132300,
+      "sample_rate": 44100,
+      "sha256": "e1ff90d89de7e30a4dd717dd642173e57b083832f38e74eb8033d349c02bc340",
+      "singer": "f1"
+    },
+    {
+      "baseline_error_db": 20.51586131916082,
+      "candidate_error_db": 8.515861319160823,
+      "candidate_peak": 0.09840906010386131,
+      "clip": "f1_long_straight_i.wav",
+      "finite": true,
+      "gain_db": 12,
+      "sample_count": 132300,
+      "sample_rate": 44100,
+      "sha256": "27b9cdb2cc4996f13d46b4d611d7b5c73de1e613b75ea7bb02c7f870769dd40f",
+      "singer": "f1"
+    },
+    {
+      "baseline_error_db": 16.638572799720336,
+      "candidate_error_db": 4.6385727997203325,
+      "candidate_peak": 0.13801566947899563,
+      "clip": "f9_long_straight_a.wav",
+      "finite": true,
+      "gain_db": 12,
+      "sample_count": 132300,
+      "sample_rate": 44100,
+      "sha256": "e6d393abeb0d6473b5b425b0b5c7b2d4f47647ea2d7772d811f34088329d6f03",
+      "singer": "f9"
+    },
+    {
+      "baseline_error_db": 22.158428456875356,
+      "candidate_error_db": 10.158428456875356,
+      "candidate_peak": 0.06499857673526642,
+      "clip": "f9_long_straight_i.wav",
+      "finite": true,
+      "gain_db": 12,
+      "sample_count": 132300,
+      "sample_rate": 44100,
+      "sha256": "791237895763d807ca662a960f1d4bf8139eee1c699f9066fb7fc0707f08b96f",
+      "singer": "f9"
+    },
+    {
+      "baseline_error_db": 25.836726919476348,
+      "candidate_error_db": 13.836726919476341,
+      "candidate_peak": 0.07289560007693431,
+      "clip": "m1_long_straight_a.wav",
+      "finite": true,
+      "gain_db": 12,
+      "sample_count": 132300,
+      "sample_rate": 44100,
+      "sha256": "27abc074bca36086b1abc0093e920bc750e30ac37a52bd22ae9de1e89620dd72",
+      "singer": "m1"
+    },
+    {
+      "baseline_error_db": 27.075434804188163,
+      "candidate_error_db": 15.075434804188163,
+      "candidate_peak": 0.03802720470680073,
+      "clip": "m1_long_straight_i.wav",
+      "finite": true,
+      "gain_db": 12,
+      "sample_count": 132300,
+      "sample_rate": 44100,
+      "sha256": "d2ea9c62b30bc542991d3c9ed1b32e3c08a451614c7672fa0b8f4cbac3f15f52",
+      "singer": "m1"
+    },
+    {
+      "baseline_error_db": 4.11959128167177,
+      "candidate_error_db": 0.0,
+      "candidate_peak": 0.2783376882821885,
+      "clip": "m9_long_straight_a.wav",
+      "finite": true,
+      "gain_db": 4.11959128167177,
+      "sample_count": 132300,
+      "sample_rate": 44100,
+      "sha256": "93aef9fb38d3ab55f9d2b367a23aa9309de349e0c83f9eaff9b5b1b15e25f91a",
+      "singer": "m9"
+    },
+    {
+      "baseline_error_db": 11.273726201054622,
+      "candidate_error_db": 0.0,
+      "candidate_peak": 0.3326712038077409,
+      "clip": "m9_long_straight_i.wav",
+      "finite": true,
+      "gain_db": 11.273726201054622,
+      "sample_count": 132300,
+      "sample_rate": 44100,
+      "sha256": "bc20893f488f78bbb62fe36521c9ca8c0cf5443fe9e582a2c43bc368b15ba925",
+      "singer": "m9"
+    }
+  ],
+  "source_revision": "c48ab544e94e9788fec11be52b365026bb4a017c",
+  "subjective_quality_validated": false
+}

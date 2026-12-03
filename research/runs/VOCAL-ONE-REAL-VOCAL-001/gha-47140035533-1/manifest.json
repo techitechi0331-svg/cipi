@@ -1,0 +1,24 @@
+{
+  "acceptance_met": true,
+  "checksums_file": "checksums.sha256",
+  "commands": [
+    "allowlisted vocal_one_real_vocal_v1"
+  ],
+  "completed_at": "2026-12-03T15:34:06.211469Z",
+  "environment": {
+    "experiment_adapter": "vocal_one_real_vocal_v1",
+    "mode": "allowlisted_adapter",
+    "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.43",
+    "python": "3.12.16"
+  },
+  "job_id": "VOCAL-ONE-REAL-VOCAL-001",
+  "random_seed": 403,
+  "rejection_triggered": false,
+  "result": "COMPLETED",
+  "run_id": "gha-47140035533-1",
+  "schema_version": "2.0",
+  "source_commit": "57c39201ed8804b45554e3a8a5829fe095691837",
+  "started_at": "2026-12-03T15:34:02.920716Z",
+  "triggered_criteria": [],
+  "worker_version": "cipi-research-worker/0.2"
+}

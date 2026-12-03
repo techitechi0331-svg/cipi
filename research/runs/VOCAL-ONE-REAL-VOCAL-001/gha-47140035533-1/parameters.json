@@ -1,0 +1,17 @@
+{
+  "baseline": [
+    "fixed_gain"
+  ],
+  "experiment_adapter": "vocal_one_real_vocal_v1",
+  "job_file": "research/jobs/queued/VOCAL-ONE-REAL-VOCAL-001.yaml",
+  "metrics": [
+    "coverage",
+    "finite_audio",
+    "mean_level_error_improvement",
+    "no_case_regression",
+    "peak_safety"
+  ],
+  "variants": [
+    "bounded_feature_gain"
+  ]
+}

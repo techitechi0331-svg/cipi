@@ -1,0 +1,73 @@
+name: Virtual Guitar hosted core regression
+on:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/virtual-guitar-hosted-core.yml"
+      - "research/plugins/virtual-guitar/hosted-core/**"
+  pull_request:
+    paths:
+      - ".github/workflows/virtual-guitar-hosted-core.yml"
+      - "research/plugins/virtual-guitar/hosted-core/**"
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: virtual-guitar-hosted-core-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  static:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 2
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: test -s research/plugins/virtual-guitar/hosted-core/raw_matrix.cpp
+  actual-core:
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    needs: static
+    runs-on: ubuntu-22.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Checkout pinned physical guitar
+        uses: actions/checkout@v4
+        with:
+          repository: techitechi0331-svg/virtual-guitar
+          ref: bd26a0556fb501228b4551f61f6a8e760a14455b
+          token: ${{ secrets.CIPI_CROSS_REPO_TOKEN }}
+          path: guitar
+          persist-credentials: false
+      - name: Configure and build existing portable core and measurement
+        run: |
+          set -euo pipefail
+          test "$(git -C guitar rev-parse HEAD)" = "bd26a0556fb501228b4551f61f6a8e760a14455b"
+          cmake -S guitar -B "$RUNNER_TEMP/vg-build" -DCMAKE_BUILD_TYPE=Release -DCMAKE_CXX_FLAGS_RELEASE="-O2 -UNDEBUG" -DVG_BUILD_VST3=OFF
+          cmake --build "$RUNNER_TEMP/vg-build" --parallel 2
+          g++ -std=c++20 -O2 -I guitar/Source research/plugins/virtual-guitar/hosted-core/raw_matrix.cpp guitar/Source/PhysicalModel/Audio/PhysicalRealismString.cpp -o "$RUNNER_TEMP/vg-raw-matrix"
+      - name: Run existing eight core regressions
+        run: ctest --test-dir "$RUNNER_TEMP/vg-build" --output-on-failure --timeout 60
+      - name: Execute 84 raw string cases
+        if: always() && !cancelled()
+        run: |
+          set -euo pipefail
+          "$RUNNER_TEMP/vg-raw-matrix" > "$RUNNER_TEMP/vg-raw.csv"
+      - name: Check coverage and publish derived evidence
+        if: always() && !cancelled()
+        run: |
+          set -euo pipefail
+          echo 'Pinned product bd26a0556fb501228b4551f61f6a8e760a14455b; raw string only' >> "$GITHUB_STEP_SUMMARY"
+          test -f "$RUNNER_TEMP/vg-raw.csv"
+          sha256sum "$RUNNER_TEMP/vg-raw.csv" | tee -a "$GITHUB_STEP_SUMMARY"
+          cat "$RUNNER_TEMP/vg-raw.csv" | tee -a "$GITHUB_STEP_SUMMARY"
+          python3 - <<'PY'
+          import csv,math,os,pathlib
+          p=pathlib.Path(os.environ["RUNNER_TEMP"])/"vg-raw.csv"
+          rows=list(csv.DictReader(p.open()))
+          expected={(r,n,e) for r in (44100,48000,96000,192000) for n in (40,45,50,55,59,64,86) for e in (.15,.5,.9)}
+          assert len(rows)==84 and {(int(r["rate"]),int(r["midi"]),float(r["energy"])) for r in rows}==expected
+          assert all(all(math.isfinite(float(v)) for v in r.values()) and r["pass"]=="1" for r in rows)
+          PY

@@ -78,7 +78,8 @@ def main():
     result = dict(status=status, evidence_kind="ACTUAL_JUCE_DSP_EXECUTION" if status == "PASS"
                   else "ATTEMPT_NO_VALIDATED_AUDIO", platform=platform.platform(),
                   python=sys.version.split()[0], source=str(src), juce=str(juce),
-                  juce_commit=juce_head, product_commit=product_head,\n                  steps=steps, error=error)
+                  juce_commit=juce_head, product_commit=product_head,
+                  steps=steps, error=error)
     if status == "PASS":
         data = (out/"measured.csv").read_bytes()
         result["measured_csv_sha256"] = hashlib.sha256(data).hexdigest()

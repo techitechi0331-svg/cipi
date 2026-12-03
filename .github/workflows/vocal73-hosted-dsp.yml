@@ -4,6 +4,7 @@ on:
     branches: [main]
     paths:
       - ".github/workflows/vocal73-hosted-dsp.yml"
+      - "research/plugins/vocal73pre/juce-headless-r42/**"
   workflow_dispatch:
 permissions:
   contents: read
@@ -20,6 +21,8 @@ jobs:
         uses: actions/checkout@v4
         with:
           persist-credentials: false
+      - name: Validate measurement scripts before setup
+        run: python3 -m py_compile research/plugins/vocal73pre/juce-headless-r42/{run_headless,check_csv}.py
       - name: Checkout pinned product source
         uses: actions/checkout@v4
         with:

@@ -1,0 +1,270 @@
+{
+  "actual_product_dsp_executed": false,
+  "boundary": "SYNTHETIC_DB_ENVELOPE_ONLY",
+  "checks": {
+    "all_peaks_below_minus_6_db": true,
+    "complete_matrix": true,
+    "mean_body_mae_improvement_at_least_0_25_db": true,
+    "no_case_body_mae_regression_over_0_5_db": true,
+    "slew_and_silence_guard": true
+  },
+  "host_or_cpu_measured": false,
+  "real_audio_measured": false,
+  "rows": [
+    {
+      "baseline": {
+        "body_mae_db": 1.7276698582888184,
+        "max_gain_slew_db_per_second": 23.761592031893695,
+        "peak_output_db": -19.33400425858914,
+        "silence_gain_motion_db": 0.0
+      },
+      "candidate": {
+        "body_mae_db": 0.575696672450893,
+        "max_gain_slew_db_per_second": 24.00000000000002,
+        "peak_output_db": -18.001306755048834,
+        "silence_gain_motion_db": 0.0
+      },
+      "case": "constant",
+      "mae_improvement_db": 1.1519731858379254,
+      "tick_ms": 5.0
+    },
+    {
+      "baseline": {
+        "body_mae_db": 1.7219266844771146,
+        "max_gain_slew_db_per_second": 23.526336508606093,
+        "peak_output_db": -19.33400425858914,
+        "silence_gain_motion_db": 0.0
+      },
+      "candidate": {
+        "body_mae_db": 0.5682727995561625,
+        "max_gain_slew_db_per_second": 24.00000000000002,
+        "peak_output_db": -18.00130666676346,
+        "silence_gain_motion_db": 0.0
+      },
+      "case": "constant",
+      "mae_improvement_db": 1.153653884920952,
+      "tick_ms": 10.0
+    },
+    {
+      "baseline": {
+        "body_mae_db": 1.710566909715777,
+        "max_gain_slew_db_per_second": 23.065096084009273,
+        "peak_output_db": -19.33400425858914,
+        "silence_gain_motion_db": 0.0
+      },
+      "candidate": {
+        "body_mae_db": 0.5535800279099894,
+        "max_gain_slew_db_per_second": 24.0,
+        "peak_output_db": -18.001306327503585,
+        "silence_gain_motion_db": 0.0
+      },
+      "case": "constant",
+      "mae_improvement_db": 1.1569868818057876,
+      "tick_ms": 20.0
+    },
+    {
+      "baseline": {
+        "body_mae_db": 3.0833930851582396,
+        "max_gain_slew_db_per_second": 24.00000000000002,
+        "peak_output_db": -13.47290747006906,
+        "silence_gain_motion_db": 0.0
+      },
+      "candidate": {
+        "body_mae_db": 2.362581520058758,
+        "max_gain_slew_db_per_second": 24.00000000000002,
+        "peak_output_db": -13.47290747006906,
+        "silence_gain_motion_db": 0.0
+      },
+      "case": "steps",
+      "mae_improvement_db": 0.7208115650994817,
+      "tick_ms": 5.0
+    },
+    {
+      "baseline": {
+        "body_mae_db": 3.0636191349464137,
+        "max_gain_slew_db_per_second": 24.00000000000002,
+        "peak_output_db": -13.51290747006906,
+        "silence_gain_motion_db": 0.0
+      },
+      "candidate": {
+        "body_mae_db": 2.3439459208531295,
+        "max_gain_slew_db_per_second": 24.00000000000002,
+        "peak_output_db": -13.51290747006906,
+        "silence_gain_motion_db": 0.0
+      },
+      "case": "steps",
+      "mae_improvement_db": 0.7196732140932842,
+      "tick_ms": 10.0
+    },
+    {
+      "baseline": {
+        "body_mae_db": 3.0241647077416642,
+        "max_gain_slew_db_per_second": 24.00000000000002,
+        "peak_output_db": -13.592829903481267,
+        "silence_gain_motion_db": 0.0
+      },
+      "candidate": {
+        "body_mae_db": 2.3065915628391913,
+        "max_gain_slew_db_per_second": 24.00000000000002,
+        "peak_output_db": -13.592829903481267,
+        "silence_gain_motion_db": 0.0
+      },
+      "case": "steps",
+      "mae_improvement_db": 0.7175731449024729,
+      "tick_ms": 20.0
+    },
+    {
+      "baseline": {
+        "body_mae_db": 2.553358368292387,
+        "max_gain_slew_db_per_second": 24.00000000000002,
+        "peak_output_db": -15.567272978304057,
+        "silence_gain_motion_db": 0.0
+      },
+      "candidate": {
+        "body_mae_db": 1.8797810422008583,
+        "max_gain_slew_db_per_second": 24.00000000000002,
+        "peak_output_db": -14.884147307383497,
+        "silence_gain_motion_db": 0.0
+      },
+      "case": "phrases",
+      "mae_improvement_db": 0.6735773260915288,
+      "tick_ms": 5.0
+    },
+    {
+      "baseline": {
+        "body_mae_db": 2.535749250708722,
+        "max_gain_slew_db_per_second": 24.00000000000002,
+        "peak_output_db": -15.607259875592607,
+        "silence_gain_motion_db": 0.0
+      },
+      "candidate": {
+        "body_mae_db": 1.8625113537424929,
+        "max_gain_slew_db_per_second": 24.00000000000002,
+        "peak_output_db": -14.924121485506728,
+        "silence_gain_motion_db": 0.0
+      },
+      "case": "phrases",
+      "mae_improvement_db": 0.6732378969662289,
+      "tick_ms": 10.0
+    },
+    {
+      "baseline": {
+        "body_mae_db": 2.498949865345633,
+        "max_gain_slew_db_per_second": 24.00000000000002,
+        "peak_output_db": -15.67960753075426,
+        "silence_gain_motion_db": 0.0
+      },
+      "candidate": {
+        "body_mae_db": 1.8321630810990444,
+        "max_gain_slew_db_per_second": 24.00000000000002,
+        "peak_output_db": -14.996498989913785,
+        "silence_gain_motion_db": 0.0
+      },
+      "case": "phrases",
+      "mae_improvement_db": 0.6667867842465887,
+      "tick_ms": 20.0
+    },
+    {
+      "baseline": {
+        "body_mae_db": 2.269753295072897,
+        "max_gain_slew_db_per_second": 24.00000000000002,
+        "peak_output_db": -17.306011288187236,
+        "silence_gain_motion_db": 0.0
+      },
+      "candidate": {
+        "body_mae_db": 1.3973399181870843,
+        "max_gain_slew_db_per_second": 24.00000000000002,
+        "peak_output_db": -16.236808944849567,
+        "silence_gain_motion_db": 0.0
+      },
+      "case": "modulated",
+      "mae_improvement_db": 0.8724133768858127,
+      "tick_ms": 5.0
+    },
+    {
+      "baseline": {
+        "body_mae_db": 2.248996877245606,
+        "max_gain_slew_db_per_second": 24.00000000000002,
+        "peak_output_db": -17.346202199236817,
+        "silence_gain_motion_db": 0.0
+      },
+      "candidate": {
+        "body_mae_db": 1.3823923302726144,
+        "max_gain_slew_db_per_second": 24.00000000000002,
+        "peak_output_db": -16.271722466826674,
+        "silence_gain_motion_db": 0.0
+      },
+      "case": "modulated",
+      "mae_improvement_db": 0.8666045469729915,
+      "tick_ms": 10.0
+    },
+    {
+      "baseline": {
+        "body_mae_db": 2.2086773598133695,
+        "max_gain_slew_db_per_second": 24.00000000000002,
+        "peak_output_db": -17.385555823224053,
+        "silence_gain_motion_db": 0.0
+      },
+      "candidate": {
+        "body_mae_db": 1.3554634432567971,
+        "max_gain_slew_db_per_second": 24.00000000000002,
+        "peak_output_db": -16.308739205817094,
+        "silence_gain_motion_db": 0.0
+      },
+      "case": "modulated",
+      "mae_improvement_db": 0.8532139165565724,
+      "tick_ms": 20.0
+    },
+    {
+      "baseline": {
+        "body_mae_db": 1.634421468529565,
+        "max_gain_slew_db_per_second": 24.00000000000002,
+        "peak_output_db": -12.400823096604121,
+        "silence_gain_motion_db": 0.0
+      },
+      "candidate": {
+        "body_mae_db": 0.4025319441468787,
+        "max_gain_slew_db_per_second": 24.00000000000002,
+        "peak_output_db": -11.067492752246944,
+        "silence_gain_motion_db": 0.0
+      },
+      "case": "short_peaks",
+      "mae_improvement_db": 1.2318895243826864,
+      "tick_ms": 5.0
+    },
+    {
+      "baseline": {
+        "body_mae_db": 1.630413140926591,
+        "max_gain_slew_db_per_second": 24.00000000000002,
+        "peak_output_db": -12.44082309660412,
+        "silence_gain_motion_db": 0.0
+      },
+      "candidate": {
+        "body_mae_db": 0.3976478372786145,
+        "max_gain_slew_db_per_second": 24.00000000000002,
+        "peak_output_db": -11.107492751831922,
+        "silence_gain_motion_db": 0.0
+      },
+      "case": "short_peaks",
+      "mae_improvement_db": 1.2327653036479764,
+      "tick_ms": 10.0
+    },
+    {
+      "baseline": {
+        "body_mae_db": 1.6224766399273143,
+        "max_gain_slew_db_per_second": 24.00000000000002,
+        "peak_output_db": -12.520823096604119,
+        "silence_gain_motion_db": 0.0
+      },
+      "candidate": {
+        "body_mae_db": 0.3879745685251512,
+        "max_gain_slew_db_per_second": 24.00000000000002,
+        "peak_output_db": -11.187492750237094,
+        "silence_gain_motion_db": 0.0
+      },
+      "case": "short_peaks",
+      "mae_improvement_db": 1.234502071402163,
+      "tick_ms": 20.0
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "baseline": [
+    "independent_rider_then_static_compressor"
+  ],
+  "experiment_adapter": "vocal_one_control_interaction_v1",
+  "job_file": "research/jobs/queued/VOCAL-ONE-CONTROL-INTERACTION-001.yaml",
+  "metrics": [
+    "body_mae_db",
+    "peak_output_db",
+    "max_gain_slew_db_per_second",
+    "silence_gain_motion_db"
+  ],
+  "variants": [
+    "compressor_aware_rider_then_same_static_compressor"
+  ]
+}

@@ -1,0 +1,2 @@
+# P1.4 aligned master bypass candidate
+Previous P1.3 hosted run 47162071146 passed. Pin private candidate fbf5b37e23791f033c64d5feef2d0db0b5a86a17. Internal graph bypass uses total-latency aligned dry history, retains live wet processing, stereo-linked 10 ms ramp, reversal and reset handling; avoid overflow in crossfade arithmetic. Add 180 synthetic regression combinations while retaining existing tests. Host native bypass/PDC and real-audio transition quality are not established. No product main merge or release; no private source disclosure. Hosted verification pending.

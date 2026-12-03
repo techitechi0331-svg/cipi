@@ -1,0 +1,100 @@
+name: Surface hosted real vocal recovery
+on:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/surface-hosted-real-vocal.yml"
+      - "research/plugins/vocal-surface/hosted-real-vocal/**"
+  pull_request:
+    paths:
+      - ".github/workflows/surface-hosted-real-vocal.yml"
+      - "research/plugins/vocal-surface/hosted-real-vocal/**"
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: surface-hosted-real-vocal-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  static:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 2
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: python3 -m py_compile research/plugins/vocal-surface/hosted-real-vocal/measure.py
+  actual-dsp:
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    needs: static
+    runs-on: ubuntu-22.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Checkout pinned Surface baseline
+        uses: actions/checkout@v4
+        with:
+          repository: techitechi0331-svg/VocalSurfaceProcessor
+          ref: b89a1de4cd856b02ca9e0716b6775c576421d99d
+          token: ${{ secrets.CIPI_CROSS_REPO_TOKEN }}
+          path: surface-base
+          persist-credentials: false
+      - name: Checkout pinned unadopted Candidate A
+        uses: actions/checkout@v4
+        with:
+          repository: techitechi0331-svg/VocalSurfaceProcessor
+          ref: 978ad58137318b6fcc7af28a0d76a8b54e2880f1
+          token: ${{ secrets.CIPI_CROSS_REPO_TOKEN }}
+          path: surface-candidate
+          persist-credentials: false
+      - name: Checkout previously validated probe branch
+        uses: actions/checkout@v4
+        with:
+          repository: techitechi0331-svg/VocalSurfaceProcessor
+          ref: 04dbf459a71413aabcd78fcfbe92165028f52fb3
+          token: ${{ secrets.CIPI_CROSS_REPO_TOKEN }}
+          path: surface-probe
+          persist-credentials: false
+      - name: Checkout pinned JUCE
+        uses: actions/checkout@v4
+        with:
+          repository: juce-framework/JUCE
+          ref: '9.0.2'
+          path: JUCE
+          persist-credentials: false
+      - name: Verify all source revisions
+        run: |
+          set -euo pipefail
+          test "$(git -C surface-base rev-parse HEAD)" = "b89a1de4cd856b02ca9e0716b6775c576421d99d"
+          test "$(git -C surface-candidate rev-parse HEAD)" = "978ad58137318b6fcc7af28a0d76a8b54e2880f1"
+          test "$(git -C surface-probe rev-parse HEAD)" = "04dbf459a71413aabcd78fcfbe92165028f52fb3"
+          test "$(git -C JUCE rev-parse HEAD)" = "72782788ce18c2d4d760b28e0921d6ffc6431102"
+      - name: Install Linux JUCE dependencies
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends libasound2-dev libjack-jackd2-dev libfreetype6-dev libfontconfig1-dev libx11-dev libxrandr-dev libxinerama-dev libxcursor-dev libxext-dev libgl1-mesa-dev libglu1-mesa-dev pkg-config
+      - name: Build both actual DSP probes
+        run: |
+          cmake --version
+          c++ --version
+          cmake -S research/plugins/vocal-surface/hosted-real-vocal -B "$RUNNER_TEMP/surface-build" -DCMAKE_BUILD_TYPE=Release -DJUCE_SOURCE="$GITHUB_WORKSPACE/JUCE" -DBASELINE_SOURCE="$GITHUB_WORKSPACE/surface-base" -DCANDIDATE_SOURCE="$GITHUB_WORKSPACE/surface-candidate" -DPROBE_SOURCE="$GITHUB_WORKSPACE/surface-probe/Tests/RealVocalProbe.cpp"
+          cmake --build "$RUNNER_TEMP/surface-build" --target surface_baseline surface_candidate --parallel 2
+      - name: Run pinned real-vocal comparative measurement
+        run: |
+          set -euo pipefail
+          base="$(find "$RUNNER_TEMP/surface-build" -type f -name surface_baseline -executable -print -quit)"
+          cand="$(find "$RUNNER_TEMP/surface-build" -type f -name surface_candidate -executable -print -quit)"
+          test -n "$base" && test -n "$cand"
+          python3 research/plugins/vocal-surface/hosted-real-vocal/measure.py "$base" "$cand" "$RUNNER_TEMP/surface-evidence.json"
+      - name: Report derived evidence without artifact upload
+        if: always()
+        run: |
+          echo 'Baseline b89a1de4cd856b02ca9e0716b6775c576421d99d; candidate 978ad58137318b6fcc7af28a0d76a8b54e2880f1; probe 04dbf459a71413aabcd78fcfbe92165028f52fb3; JUCE 72782788ce18c2d4d760b28e0921d6ffc6431102' >> "$GITHUB_STEP_SUMMARY"
+          if [ -f "$RUNNER_TEMP/surface-evidence.json" ]; then
+            sha256sum "$RUNNER_TEMP/surface-evidence.json" | tee -a "$GITHUB_STEP_SUMMARY"
+            cat "$RUNNER_TEMP/surface-evidence.json" | tee -a "$GITHUB_STEP_SUMMARY"
+          else
+            echo 'No measurement evidence: inspect earlier failed stage.' | tee -a "$GITHUB_STEP_SUMMARY"
+          fi

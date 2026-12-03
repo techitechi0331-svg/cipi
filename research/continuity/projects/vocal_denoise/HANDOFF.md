@@ -2,8 +2,8 @@
 
 - Authority: **CONTEXT_RECONSTRUCTION_ONLY**
 - Freshness: **FRESH**
-- CIPI source commit: e28ea7f5125eb951fc09ddca27b5366adb9eb6a6
-- Source-state digest: 5907c403f716a85b8b21522b4f99dd064397f4d86804299fb549bd38827eeab5
+- CIPI source commit: 57c39201ed8804b45554e3a8a5829fe095691837
+- Source-state digest: c049fb5fb9eeacb5d19a6cdb0abe4e6d797768d1a79100918cfed85bab0f7ccb
 - Product: techitechi0331-svg/Vocal_Denoise@main
 - Product commit: 04dbeb8cae4810e3ef6ff80422ed162e986274bb
 

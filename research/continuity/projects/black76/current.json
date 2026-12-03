@@ -3,13 +3,13 @@
   "blocked": [],
   "cipi_ref": {
     "branch": "main",
-    "commit_sha": "e28ea7f5125eb951fc09ddca27b5366adb9eb6a6",
+    "commit_sha": "57c39201ed8804b45554e3a8a5829fe095691837",
     "freshness_basis": "source_state_digest"
   },
   "conflicts": [],
   "freshness": "FRESH",
-  "generated_at": "2026-12-04T00:13:43+09:00",
-  "generation_id": "b8b0f6ea738213dc5d60d898",
+  "generated_at": "2026-12-04T00:33:42+09:00",
+  "generation_id": "08961d40e1608f7a4597a609",
   "human_gates": [],
   "latest_decision_refs": [
     {
@@ -208,7 +208,7 @@
       "kind": "directory_index",
       "path": "research/decisions",
       "repository": "techitechi0331-svg/cipi",
-      "sha256": "857b7e9567ce2daf2de8b43b4ded8745c7cde1544b82504ca5db6cba0c632f2c",
+      "sha256": "cf9a9c39be5dfde47a37b3176acee964e0e46ac4008c28950ce1d65be222e341",
       "source_type": "CIPI_DIRECTORY_INDEX"
     },
     {
@@ -250,7 +250,7 @@
     {
       "path": "research/health/automation-status.json",
       "repository": "techitechi0331-svg/cipi",
-      "sha256": "c5ac3dc72e894688a54f377e6b3b32aef17feafc0d2869f1827926539b8325cf",
+      "sha256": "88a4260ca26983ad0b13e3db88acb1b000c464b76b09da0d59a1c51e53a0795f",
       "source_type": "AUTOMATION_HEALTH"
     },
     {
@@ -263,7 +263,7 @@
       "kind": "directory_index",
       "path": "research/jobs/completed",
       "repository": "techitechi0331-svg/cipi",
-      "sha256": "4372baca839b81ee638ff081b9cf9bdc551295e04989999c05214428a95db0d5",
+      "sha256": "3e732b8b0cb0fad3c64b1a82bc67d825394c0726a4ada0f38621265ac21b44b1",
       "source_type": "CIPI_DIRECTORY_INDEX"
     },
     {
@@ -300,14 +300,14 @@
       "kind": "directory_index",
       "path": "research/jobs/queued",
       "repository": "techitechi0331-svg/cipi",
-      "sha256": "d2fafb4161cc3c0f5e00d4835608377135a7289a9de84c87a13b027f1bf5ba76",
+      "sha256": "95a78fd6ce6fba0cf22d31338b33dade77eb086644510c12cc32314c351d56ad",
       "source_type": "CIPI_DIRECTORY_INDEX"
     },
     {
       "kind": "directory_index",
       "path": "research/reviews",
       "repository": "techitechi0331-svg/cipi",
-      "sha256": "504e8c684c34070291ece4f31a5285c877f990a71c59bb6795730ae19241ede1",
+      "sha256": "1154deed5aa23c221f6b2b3890e7e6809db11434904400bde958c008135a1d1c",
       "source_type": "CIPI_DIRECTORY_INDEX"
     },
     {
@@ -359,7 +359,7 @@
       "source_type": "REVIEW"
     }
   ],
-  "source_state_digest": "3136ed7a9e30e7870863740927d9709908f94802cf09858bc6c2f52473c6b4f8",
+  "source_state_digest": "cca52b2c21ba8f4bbffe4e3b15134ba2278b8e8224b820ac9ad980aece5ad273",
   "unresolved_questions": [],
   "work": {
     "blocked_count": 0,

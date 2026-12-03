@@ -2,19 +2,19 @@
 
 - Authority: **CONTEXT_RECONSTRUCTION_ONLY**
 - Freshness: **FRESH**
-- CIPI source commit: e28ea7f5125eb951fc09ddca27b5366adb9eb6a6
-- Source-state digest: feb3ac6cc97bac3f13e4d359945cc1e98628f2b5d69fc3edd8f3c60272199ff5
+- CIPI source commit: 57c39201ed8804b45554e3a8a5829fe095691837
+- Source-state digest: 8683b3e2aa0c4d2357d22c390ae593d2051e1929a34a3c4a4b647a67ffea512d
 - Product: techitechi0331-svg/Vocal_resonance@main
 - Product commit: 3dd511529d47846fdb04f251e472c04e33a0302f
 
 ## Current position
-- Phase: **IDLE**
-- Resume mode: **IDLE**
-- Can autonomously resume: **false**
-- Recommended action: NO_READY_WORK
+- Phase: **AUTO_READY**
+- Resume mode: **AUTO_READY**
+- Can autonomously resume: **true**
+- Recommended action: VOCAL-RESONANCE-R14-ERROR-ATTRIBUTION-001
 
 ## READY
-- none
+- VOCAL-RESONANCE-R14-ERROR-ATTRIBUTION-001 — READY
 
 ## BLOCKED
 - none
@@ -38,6 +38,7 @@
 - VOCAL-RESONANCE-R9-TRANSFER-CONSISTENCY-001
 
 ## Important decision refs
+- research/decisions/VOCAL-RESONANCE-R13-ACTION-EQUIV-001/gha-44724301511-1-review.yaml
 - research/decisions/VOCAL-RESONANCE-R13-ACTION-EQUIV-001/gha-44724301511-1-auto.yaml
 - research/decisions/VOCAL-RESONANCE-R12-RAW-PATCH-001/gha-36200636072-1-review.yaml
 - research/decisions/VOCAL-RESONANCE-R12-RAW-PATCH-001/gha-36200636072-1-auto.yaml
@@ -45,10 +46,9 @@
 - research/decisions/VOCAL-RESONANCE-R10-CLEAN-PRIOR-001/gha-36177223221-1-auto.yaml
 - research/decisions/VOCAL-RESONANCE-R9-TRANSFER-CONSISTENCY-001/gha-36172028692-1-auto.yaml
 - research/decisions/VOCAL-RESONANCE-R8-LOCAL-PATCH-001/gha-36155951333-1-auto.yaml
-- research/decisions/VOCAL-RESONANCE-R7-IDENTIFIABILITY-001/gha-36145023810-1-auto.yaml
 
 ## Unresolved questions
-- none
+- On two NEW controlled-injection seeds, is weak narrow-band action coverage primarily explained by a missed ranker selection even when the frozen candidate generator contains a potentially actionable near-frequency candidate?
 
 ## Re-entry rule
 Validate schema, source-state digest, product ref, Human Gates, and READY/BLOCKED state before acting.

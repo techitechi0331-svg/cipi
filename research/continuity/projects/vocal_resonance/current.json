@@ -3,15 +3,25 @@
   "blocked": [],
   "cipi_ref": {
     "branch": "main",
-    "commit_sha": "e28ea7f5125eb951fc09ddca27b5366adb9eb6a6",
+    "commit_sha": "57c39201ed8804b45554e3a8a5829fe095691837",
     "freshness_basis": "source_state_digest"
   },
   "conflicts": [],
   "freshness": "FRESH",
-  "generated_at": "2026-12-04T00:13:43+09:00",
-  "generation_id": "b1dafb236d2232916fbf66e6",
+  "generated_at": "2026-12-04T00:33:42+09:00",
+  "generation_id": "49d73e9e5050f83c78a56a96",
   "human_gates": [],
   "latest_decision_refs": [
+    {
+      "authority": "ASSISTANT_REVIEW",
+      "created_at": "2026-11-22",
+      "decision": "REJECT",
+      "decision_id": "VOCAL-RESONANCE-R13-ACTION-EQUIV-001:gha-44724301511-1:review-01",
+      "event_type": "REVIEW",
+      "job_id": "VOCAL-RESONANCE-R13-ACTION-EQUIV-001",
+      "path": "research/decisions/VOCAL-RESONANCE-R13-ACTION-EQUIV-001/gha-44724301511-1-review.yaml",
+      "review_status": "CONFIRMED"
+    },
     {
       "authority": "AUTOMATION",
       "created_at": "2026-11-20T11:04:33.596540Z",
@@ -163,7 +173,7 @@
       "review_status": "PENDING"
     }
   ],
-  "phase": "IDLE",
+  "phase": "AUTO_READY",
   "product_ref": {
     "commit_sha": "3dd511529d47846fdb04f251e472c04e33a0302f",
     "ref": "main",
@@ -171,8 +181,35 @@
     "verification": "VERIFIED"
   },
   "project_id": "vocal_resonance",
-  "ready": [],
+  "ready": [
+    {
+      "classification": "READY",
+      "current_human_gates": [],
+      "declared_human_gates": [],
+      "depends_on_jobs": [
+        "VOCAL-RESONANCE-R13-ACTION-EQUIV-001"
+      ],
+      "job_id": "VOCAL-RESONANCE-R14-ERROR-ATTRIBUTION-001",
+      "path": "research/jobs/queued/000-VOCAL-RESONANCE-R14-ERROR-ATTRIBUTION-001.yaml",
+      "priority": null,
+      "research_question": "On two NEW controlled-injection seeds, is weak narrow-band action coverage primarily explained by a missed ranker selection even when the frozen candidate generator contains a potentially actionable near-frequency candidate?",
+      "resolved_human_gates": [],
+      "state": "QUEUED",
+      "unresolved_dependencies": [],
+      "unresolved_human_gates": []
+    }
+  ],
   "rejected_refs": [
+    {
+      "authority": "ASSISTANT_REVIEW",
+      "created_at": "2026-11-22",
+      "decision": "REJECT",
+      "decision_id": "VOCAL-RESONANCE-R13-ACTION-EQUIV-001:gha-44724301511-1:review-01",
+      "event_type": "REVIEW",
+      "job_id": "VOCAL-RESONANCE-R13-ACTION-EQUIV-001",
+      "path": "research/decisions/VOCAL-RESONANCE-R13-ACTION-EQUIV-001/gha-44724301511-1-review.yaml",
+      "review_status": "CONFIRMED"
+    },
     {
       "authority": "ASSISTANT_REVIEW",
       "created_at": "2026-09-26",
@@ -185,13 +222,13 @@
     }
   ],
   "research": {
-    "decision_ref_count": 15,
+    "decision_ref_count": 16,
     "review_ref_count": 19,
     "track_lifecycle": {}
   },
   "resume_contract": {
     "blocked_dependencies": [],
-    "can_autonomously_resume": false,
+    "can_autonomously_resume": true,
     "can_resume": true,
     "human_gates": [],
     "must_not_repeat": [
@@ -209,8 +246,9 @@
       "VOCAL-RESONANCE-R8-LOCAL-PATCH-001",
       "VOCAL-RESONANCE-R9-TRANSFER-CONSISTENCY-001"
     ],
-    "recommended_action": "NO_READY_WORK",
+    "recommended_action": "VOCAL-RESONANCE-R14-ERROR-ATTRIBUTION-001",
     "required_context": [
+      "research/decisions/VOCAL-RESONANCE-R13-ACTION-EQUIV-001/gha-44724301511-1-review.yaml",
       "research/decisions/VOCAL-RESONANCE-R13-ACTION-EQUIV-001/gha-44724301511-1-auto.yaml",
       "research/decisions/VOCAL-RESONANCE-R12-RAW-PATCH-001/gha-36200636072-1-review.yaml",
       "research/decisions/VOCAL-RESONANCE-R12-RAW-PATCH-001/gha-36200636072-1-auto.yaml",
@@ -218,7 +256,6 @@
       "research/decisions/VOCAL-RESONANCE-R10-CLEAN-PRIOR-001/gha-36177223221-1-auto.yaml",
       "research/decisions/VOCAL-RESONANCE-R9-TRANSFER-CONSISTENCY-001/gha-36172028692-1-auto.yaml",
       "research/decisions/VOCAL-RESONANCE-R8-LOCAL-PATCH-001/gha-36155951333-1-auto.yaml",
-      "research/decisions/VOCAL-RESONANCE-R7-IDENTIFIABILITY-001/gha-36145023810-1-auto.yaml",
       "research/reviews/VOCAL-RESONANCE-R13-ACTION-EQUIV-001/gha-44724301511-1-triage.yaml",
       "research/reviews/VOCAL-RESONANCE-R12-RAW-PATCH-001/gha-36200636072-1-triage.yaml",
       "research/reviews/VOCAL-RESONANCE-R11-SELF-COUNTERFACTUAL-001/gha-36179619006-1-triage.yaml",
@@ -228,7 +265,7 @@
       "research/reviews/VOCAL-RESONANCE-R7-IDENTIFIABILITY-001/gha-36145023810-1-triage.yaml",
       "research/reviews/VOCAL-RESONANCE-R6-RUN-VETO-001/gha-36142911813-1-triage.yaml"
     ],
-    "resume_mode": "IDLE"
+    "resume_mode": "AUTO_READY"
   },
   "review_refs": [
     {
@@ -396,7 +433,7 @@
       "kind": "directory_index",
       "path": "research/decisions",
       "repository": "techitechi0331-svg/cipi",
-      "sha256": "857b7e9567ce2daf2de8b43b4ded8745c7cde1544b82504ca5db6cba0c632f2c",
+      "sha256": "cf9a9c39be5dfde47a37b3176acee964e0e46ac4008c28950ce1d65be222e341",
       "source_type": "CIPI_DIRECTORY_INDEX"
     },
     {
@@ -427,6 +464,12 @@
       "path": "research/decisions/VOCAL-RESONANCE-R13-ACTION-EQUIV-001/gha-44724301511-1-auto.yaml",
       "repository": "techitechi0331-svg/cipi",
       "sha256": "ab7d74e212ec853145bbc6ab451312d4016eacefe4911cd63d10133cbd24804a",
+      "source_type": "DECISION"
+    },
+    {
+      "path": "research/decisions/VOCAL-RESONANCE-R13-ACTION-EQUIV-001/gha-44724301511-1-review.yaml",
+      "repository": "techitechi0331-svg/cipi",
+      "sha256": "ae81bc4ef8248872ae66e0e6decf6338dc3b67fd2202e16f573a95c0ad323a4d",
       "source_type": "DECISION"
     },
     {
@@ -492,7 +535,7 @@
     {
       "path": "research/health/automation-status.json",
       "repository": "techitechi0331-svg/cipi",
-      "sha256": "c5ac3dc72e894688a54f377e6b3b32aef17feafc0d2869f1827926539b8325cf",
+      "sha256": "88a4260ca26983ad0b13e3db88acb1b000c464b76b09da0d59a1c51e53a0795f",
       "source_type": "AUTOMATION_HEALTH"
     },
     {
@@ -505,7 +548,7 @@
       "kind": "directory_index",
       "path": "research/jobs/completed",
       "repository": "techitechi0331-svg/cipi",
-      "sha256": "4372baca839b81ee638ff081b9cf9bdc551295e04989999c05214428a95db0d5",
+      "sha256": "3e732b8b0cb0fad3c64b1a82bc67d825394c0726a4ada0f38621265ac21b44b1",
       "source_type": "CIPI_DIRECTORY_INDEX"
     },
     {
@@ -530,7 +573,7 @@
       "path": "research/jobs/completed/000-VOCAL-RESONANCE-R13-ACTION-EQUIV-001.yaml",
       "repository": "techitechi0331-svg/cipi",
       "sha256": "56e7313d3f9d5576f4206c1dbb0856191a965143e727874a993c39a9c24a80e5",
-      "source_type": "RESEARCH_JOB_COMPLETED"
+      "source_type": "RESEARCH_JOB_DEPENDENCY"
     },
     {
       "path": "research/jobs/completed/000-VOCAL-RESONANCE-R4-CLEAN-REAUDIT-002.yaml",
@@ -590,14 +633,20 @@
       "kind": "directory_index",
       "path": "research/jobs/queued",
       "repository": "techitechi0331-svg/cipi",
-      "sha256": "d2fafb4161cc3c0f5e00d4835608377135a7289a9de84c87a13b027f1bf5ba76",
+      "sha256": "95a78fd6ce6fba0cf22d31338b33dade77eb086644510c12cc32314c351d56ad",
       "source_type": "CIPI_DIRECTORY_INDEX"
+    },
+    {
+      "path": "research/jobs/queued/000-VOCAL-RESONANCE-R14-ERROR-ATTRIBUTION-001.yaml",
+      "repository": "techitechi0331-svg/cipi",
+      "sha256": "a680a67d05b9acd4fc1720982e88fa60c5cf1838e0063bb69d1590552de730ae",
+      "source_type": "RESEARCH_JOB"
     },
     {
       "kind": "directory_index",
       "path": "research/reviews",
       "repository": "techitechi0331-svg/cipi",
-      "sha256": "504e8c684c34070291ece4f31a5285c877f990a71c59bb6795730ae19241ede1",
+      "sha256": "1154deed5aa23c221f6b2b3890e7e6809db11434904400bde958c008135a1d1c",
       "source_type": "CIPI_DIRECTORY_INDEX"
     },
     {
@@ -715,12 +764,14 @@
       "source_type": "REVIEW"
     }
   ],
-  "source_state_digest": "feb3ac6cc97bac3f13e4d359945cc1e98628f2b5d69fc3edd8f3c60272199ff5",
-  "unresolved_questions": [],
+  "source_state_digest": "8683b3e2aa0c4d2357d22c390ae593d2051e1929a34a3c4a4b647a67ffea512d",
+  "unresolved_questions": [
+    "On two NEW controlled-injection seeds, is weak narrow-band action coverage primarily explained by a missed ranker selection even when the frozen candidate generator contains a potentially actionable near-frequency candidate?"
+  ],
   "work": {
     "blocked_count": 0,
     "human_gate_count": 0,
-    "queued_job_count": 0,
-    "ready_count": 0
+    "queued_job_count": 1,
+    "ready_count": 1
   }
 }

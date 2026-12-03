@@ -3,13 +3,13 @@
   "blocked": [],
   "cipi_ref": {
     "branch": "main",
-    "commit_sha": "e28ea7f5125eb951fc09ddca27b5366adb9eb6a6",
+    "commit_sha": "57c39201ed8804b45554e3a8a5829fe095691837",
     "freshness_basis": "source_state_digest"
   },
   "conflicts": [],
   "freshness": "STALE",
-  "generated_at": "2026-12-04T00:13:43+09:00",
-  "generation_id": "3beebf1fcae3a6e4fa1cd01b",
+  "generated_at": "2026-12-04T00:33:42+09:00",
+  "generation_id": "40b4d2c1fbad3f33ac173666",
   "human_gates": [
     {
       "blocking": true,
@@ -21,6 +21,16 @@
     }
   ],
   "latest_decision_refs": [
+    {
+      "authority": "AUTOMATION",
+      "created_at": "2026-12-03T15:08:15.922141Z",
+      "decision": "ITERATE",
+      "decision_id": "VOCAL-ONE-CONTROL-INTERACTION-001:gha-47134866424-1:auto",
+      "event_type": "AUTOMATED_PROPOSAL",
+      "job_id": "VOCAL-ONE-CONTROL-INTERACTION-001",
+      "path": "research/decisions/VOCAL-ONE-CONTROL-INTERACTION-001/gha-47134866424-1-auto.yaml",
+      "review_status": "PENDING"
+    },
     {
       "authority": "ASSISTANT_REVIEW",
       "created_at": "2026-09-25T08:20:00+09:00",
@@ -41,20 +51,6 @@
   },
   "project_id": "vocal_one",
   "ready": [
-    {
-      "classification": "READY",
-      "current_human_gates": [],
-      "declared_human_gates": [],
-      "depends_on_jobs": [],
-      "job_id": "VOCAL-ONE-CONTROL-INTERACTION-001",
-      "path": "research/jobs/queued/VOCAL-ONE-CONTROL-INTERACTION-001.yaml",
-      "priority": 20,
-      "research_question": "Can a compressor-aware rider target improve body-level tracking without extra safety regressions versus an independent rider in a synthetic cascade?",
-      "resolved_human_gates": [],
-      "state": "QUEUED",
-      "unresolved_dependencies": [],
-      "unresolved_human_gates": []
-    },
     {
       "classification": "READY",
       "current_human_gates": [],
@@ -128,8 +124,8 @@
   ],
   "rejected_refs": [],
   "research": {
-    "decision_ref_count": 1,
-    "review_ref_count": 0,
+    "decision_ref_count": 2,
+    "review_ref_count": 2,
     "track_lifecycle": {
       "VOCAL-ONE-P0-BYPASS-001": {
         "reason": "HUMAN_GATE",
@@ -145,14 +141,36 @@
     "human_gates": [
       "VOCAL-ONE-P0-BYPASS-001"
     ],
-    "must_not_repeat": [],
+    "must_not_repeat": [
+      "VOCAL-ONE-CONTROL-INTERACTION-001"
+    ],
     "recommended_action": "REFRESH_PRODUCT_REF",
     "required_context": [
-      "research/decisions/MICRODOUBLE-V03-PRODUCT-GATE-001/gha-36071901483-1-review.yaml"
+      "research/decisions/VOCAL-ONE-CONTROL-INTERACTION-001/gha-47134866424-1-auto.yaml",
+      "research/decisions/MICRODOUBLE-V03-PRODUCT-GATE-001/gha-36071901483-1-review.yaml",
+      "research/reviews/VOCAL-ONE-CONTROL-INTERACTION-001/gha-47134866424-1-triage.yaml",
+      "research/reviews/VOCAL-ONE-CONTROL-INTERACTION-001/gha-47134866424-1-review-brief.yaml"
     ],
     "resume_mode": "REFRESH_REQUIRED"
   },
-  "review_refs": [],
+  "review_refs": [
+    {
+      "created_at": "2026-12-03T15:08:15.922141Z",
+      "final_decision_made": false,
+      "job_id": "VOCAL-ONE-CONTROL-INTERACTION-001",
+      "path": "research/reviews/VOCAL-ONE-CONTROL-INTERACTION-001/gha-47134866424-1-triage.yaml",
+      "route": "CONTINUE_RESEARCH",
+      "triage_id": "VOCAL-ONE-CONTROL-INTERACTION-001:gha-47134866424-1:triage-v1"
+    },
+    {
+      "created_at": null,
+      "final_decision_made": null,
+      "job_id": "VOCAL-ONE-CONTROL-INTERACTION-001",
+      "path": "research/reviews/VOCAL-ONE-CONTROL-INTERACTION-001/gha-47134866424-1-review-brief.yaml",
+      "route": "CONTINUE_RESEARCH",
+      "triage_id": "VOCAL-ONE-CONTROL-INTERACTION-001:gha-47134866424-1:triage-v1"
+    }
+  ],
   "schema_version": "1.0",
   "source_manifest": [
     {
@@ -165,7 +183,7 @@
       "kind": "directory_index",
       "path": "research/decisions",
       "repository": "techitechi0331-svg/cipi",
-      "sha256": "857b7e9567ce2daf2de8b43b4ded8745c7cde1544b82504ca5db6cba0c632f2c",
+      "sha256": "cf9a9c39be5dfde47a37b3176acee964e0e46ac4008c28950ce1d65be222e341",
       "source_type": "CIPI_DIRECTORY_INDEX"
     },
     {
@@ -175,9 +193,15 @@
       "source_type": "DECISION"
     },
     {
+      "path": "research/decisions/VOCAL-ONE-CONTROL-INTERACTION-001/gha-47134866424-1-auto.yaml",
+      "repository": "techitechi0331-svg/cipi",
+      "sha256": "dffad94c03a9c14940939d0732ea02c63b1865ea3a7be33ea838674f7d177ad9",
+      "source_type": "DECISION"
+    },
+    {
       "path": "research/health/automation-status.json",
       "repository": "techitechi0331-svg/cipi",
-      "sha256": "c5ac3dc72e894688a54f377e6b3b32aef17feafc0d2869f1827926539b8325cf",
+      "sha256": "88a4260ca26983ad0b13e3db88acb1b000c464b76b09da0d59a1c51e53a0795f",
       "source_type": "AUTOMATION_HEALTH"
     },
     {
@@ -190,26 +214,26 @@
       "kind": "directory_index",
       "path": "research/jobs/completed",
       "repository": "techitechi0331-svg/cipi",
-      "sha256": "4372baca839b81ee638ff081b9cf9bdc551295e04989999c05214428a95db0d5",
+      "sha256": "3e732b8b0cb0fad3c64b1a82bc67d825394c0726a4ada0f38621265ac21b44b1",
       "source_type": "CIPI_DIRECTORY_INDEX"
+    },
+    {
+      "path": "research/jobs/completed/VOCAL-ONE-CONTROL-INTERACTION-001.yaml",
+      "repository": "techitechi0331-svg/cipi",
+      "sha256": "53a46ca8bf73f7bcc242f7f9ecff055e8fd1ea1c255f12cba70f7306a7b59048",
+      "source_type": "RESEARCH_JOB_COMPLETED"
     },
     {
       "kind": "directory_index",
       "path": "research/jobs/queued",
       "repository": "techitechi0331-svg/cipi",
-      "sha256": "d2fafb4161cc3c0f5e00d4835608377135a7289a9de84c87a13b027f1bf5ba76",
+      "sha256": "95a78fd6ce6fba0cf22d31338b33dade77eb086644510c12cc32314c351d56ad",
       "source_type": "CIPI_DIRECTORY_INDEX"
     },
     {
       "path": "research/jobs/queued/VOCAL-ONE-AUTOMIX-001.yaml",
       "repository": "techitechi0331-svg/cipi",
       "sha256": "ce7492685650a756b2fbcbe0e9560453b3dd0ba6f9b5ba6f416eb7deb61b5f4e",
-      "source_type": "RESEARCH_JOB"
-    },
-    {
-      "path": "research/jobs/queued/VOCAL-ONE-CONTROL-INTERACTION-001.yaml",
-      "repository": "techitechi0331-svg/cipi",
-      "sha256": "d3bc84d50bbd39e97e0bd90bd47b948970b3922c71f5c6d78666732696f08493",
       "source_type": "RESEARCH_JOB"
     },
     {
@@ -240,13 +264,24 @@
       "kind": "directory_index",
       "path": "research/reviews",
       "repository": "techitechi0331-svg/cipi",
-      "sha256": "504e8c684c34070291ece4f31a5285c877f990a71c59bb6795730ae19241ede1",
+      "sha256": "1154deed5aa23c221f6b2b3890e7e6809db11434904400bde958c008135a1d1c",
       "source_type": "CIPI_DIRECTORY_INDEX"
+    },
+    {
+      "path": "research/reviews/VOCAL-ONE-CONTROL-INTERACTION-001/gha-47134866424-1-review-brief.yaml",
+      "repository": "techitechi0331-svg/cipi",
+      "sha256": "859832ab37b19f329c97666384b69a6e31efda21b1d0ae69b026ed35fae80deb",
+      "source_type": "REVIEW"
+    },
+    {
+      "path": "research/reviews/VOCAL-ONE-CONTROL-INTERACTION-001/gha-47134866424-1-triage.yaml",
+      "repository": "techitechi0331-svg/cipi",
+      "sha256": "8e11dd8757315d0a8901a8a836c1553846a72b383a860ad8664698398829bbaa",
+      "source_type": "REVIEW"
     }
   ],
-  "source_state_digest": "e62c710d791ee6b97cc86896c23dc3f6848bb806d0b65f243d29d9b1b0060013",
+  "source_state_digest": "44721b20335eaab7f9c6867f2e2d9fc05d8ba2ecfb29890431cc01d3804f9894",
   "unresolved_questions": [
-    "Can a compressor-aware rider target improve body-level tracking without extra safety regressions versus an independent rider in a synthetic cascade?",
     "Does source-informed corrective EQ before compression reduce injected rumble and compressor disturbance versus compression-first?",
     "Can bounded feature-driven gain and compression improve synthetic vocal level stability compared with a fixed manual baseline without clipping?",
     "Does explicit delay compensation recover sample alignment of a parallel path, including variable callback sizes and reset?",
@@ -256,7 +291,7 @@
   "work": {
     "blocked_count": 0,
     "human_gate_count": 1,
-    "queued_job_count": 6,
-    "ready_count": 6
+    "queued_job_count": 5,
+    "ready_count": 5
   }
 }

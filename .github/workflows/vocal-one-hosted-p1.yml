@@ -1,0 +1,50 @@
+name: Vocal ONE hosted P1 foundation
+on:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/vocal-one-hosted-p1.yml"
+  pull_request:
+    paths:
+      - ".github/workflows/vocal-one-hosted-p1.yml"
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: vocal-one-hosted-p1-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  portable:
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    runs-on: ubuntu-22.04
+    timeout-minutes: 10
+    steps:
+      - name: Checkout pinned private research candidate
+        uses: actions/checkout@v4
+        with:
+          repository: techitechi0331-svg/Vocal-ONE
+          ref: fdabae383d359a8c945772e626b9bd444a643a6a
+          token: ${{ secrets.CIPI_CROSS_REPO_TOKEN }}
+          path: vocal-one
+          persist-credentials: false
+      - name: Verify pin and run portable tests without source disclosure
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git -C vocal-one rev-parse HEAD)" = "fdabae383d359a8c945772e626b9bd444a643a6a"
+          d="$RUNNER_TEMP/vocal-one-p1"
+          mkdir -p "$d"
+          trap 'rm -rf -- "$d"' EXIT
+          if ! cmake -S vocal-one -B "$d/build" -DCMAKE_BUILD_TYPE=Release -DVOCAL_ONE_BUILD_PLUGIN=OFF >"$d/config.log" 2>&1; then
+            echo "Portable configuration failed (private diagnostics withheld)"; exit 1
+          fi
+          if ! cmake --build "$d/build" --parallel 2 >"$d/build.log" 2>&1; then
+            echo "Portable compilation failed (private diagnostics withheld)"; exit 1
+          fi
+          for test in vocal_one_core_tests vocal_one_mix_foundation_tests; do
+            if ! ctest --test-dir "$d/build" -R "^$test$" --no-tests=error >"$d/test.log" 2>&1; then
+              echo "$test: FAIL (private diagnostics withheld)"; exit 1
+            fi
+            echo "$test: PASS" | tee -a "$GITHUB_STEP_SUMMARY"
+          done
+          echo "P1 portable candidate only; no VST3 or product adoption." >> "$GITHUB_STEP_SUMMARY"

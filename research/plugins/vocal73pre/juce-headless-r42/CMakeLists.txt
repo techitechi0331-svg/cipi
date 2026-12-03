@@ -19,5 +19,6 @@ target_sources(vocal73_headless PRIVATE
   "${VOCAL73_SOURCE_DIR}/Source/Vocal73DSP.h")
 target_include_directories(vocal73_headless PRIVATE "${VOCAL73_SOURCE_DIR}/Source")
 target_compile_definitions(vocal73_headless PRIVATE JUCE_WEB_BROWSER=0 JUCE_USE_CURL=0)
-target_link_libraries(vocal73_headless PRIVATE juce::juce_audio_utils juce::juce_dsp
+# The measurement executable uses audio buffers and DSP, not audio-device or GUI modules.
+target_link_libraries(vocal73_headless PRIVATE juce::juce_dsp
   juce::juce_recommended_config_flags)

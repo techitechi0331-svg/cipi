@@ -1,0 +1,83 @@
+name: Denoise hosted bounded ML pilot
+on:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/denoise-hosted-pilot.yml"
+      - "research/plugins/vocal-denoise/hosted-pilot/**"
+  pull_request:
+    paths:
+      - ".github/workflows/denoise-hosted-pilot.yml"
+      - "research/plugins/vocal-denoise/hosted-pilot/**"
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: denoise-hosted-pilot-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  static:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 2
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: python3 -m py_compile research/plugins/vocal-denoise/hosted-pilot/prepare.py research/plugins/vocal-denoise/hosted-pilot/verify.py
+  cpu-pilot:
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    needs: static
+    runs-on: ubuntu-22.04
+    timeout-minutes: 15
+    env:
+      OMP_NUM_THREADS: "2"
+      MKL_NUM_THREADS: "2"
+      CUDA_VISIBLE_DEVICES: ""
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Checkout pinned Denoise training and evaluation
+        uses: actions/checkout@v4
+        with:
+          repository: techitechi0331-svg/Vocal_Denoise
+          ref: 04dbeb8cae4810e3ef6ff80422ed162e986274bb
+          token: ${{ secrets.CIPI_CROSS_REPO_TOKEN }}
+          path: denoise
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Verify source and existing license gate
+        working-directory: denoise
+        run: |
+          test "$(git rev-parse HEAD)" = "04dbeb8cae4810e3ef6ff80422ed162e986274bb"
+          python tools/validate_dataset_registry.py configs/datasets/registry.json --require-training-allowed
+      - name: Install pinned CPU PyTorch
+        run: python -m pip install --disable-pip-version-check --no-cache-dir torch==2.6.0 --index-url https://download.pytorch.org/whl/cpu
+      - name: Prepare fixed singer-disjoint VocalSet subset
+        run: python research/plugins/vocal-denoise/hosted-pilot/prepare.py "$RUNNER_TEMP/denoise-data" "$RUNNER_TEMP/denoise-manifest.json"
+      - name: Train existing v0.8 code for 100 fixed CPU steps
+        working-directory: denoise
+        run: python -m ml.train_tiny --dataset-root "$RUNNER_TEMP/denoise-data" --manifest "$RUNNER_TEMP/denoise-manifest.json" --output-dir "$RUNNER_TEMP/denoise-result" --seed 2026120401 --max-steps 100
+      - name: Evaluate existing model on disjoint validation and test singers
+        working-directory: denoise
+        run: python -m ml.evaluate_tiny --dataset-root "$RUNNER_TEMP/denoise-data" --manifest "$RUNNER_TEMP/denoise-manifest.json" --model "$RUNNER_TEMP/denoise-result/tiny_model.pt" --output "$RUNNER_TEMP/denoise-result/evaluation.json" --seed 2026120402 --max-files 4
+      - name: Verify complete evidence (not a quality gate)
+        run: python research/plugins/vocal-denoise/hosted-pilot/verify.py "$RUNNER_TEMP/denoise-result"
+      - name: Record derived evidence without quota-dependent artifacts
+        if: always()
+        run: |
+          echo 'Pinned product 04dbeb8cae4810e3ef6ff80422ed162e986274bb; source c48ab544e94e9788fec11be52b365026bb4a017c; new CPU pilot, not prior candidate recovery' >> "$GITHUB_STEP_SUMMARY"
+          for f in "$RUNNER_TEMP/denoise-manifest.json" "$RUNNER_TEMP/denoise-result/train_metrics.json" "$RUNNER_TEMP/denoise-result/evaluation.json"; do
+            if [ -f "$f" ]; then
+              sha256sum "$f" | tee -a "$GITHUB_STEP_SUMMARY"
+              cat "$f" | tee -a "$GITHUB_STEP_SUMMARY"
+            else
+              echo "Missing evidence: $(basename "$f")" | tee -a "$GITHUB_STEP_SUMMARY"
+            fi
+          done
+      - name: Remove temporary vocals and unselected checkpoint
+        if: always()
+        run: |
+          rm -rf -- "$RUNNER_TEMP/denoise-data" "$RUNNER_TEMP/denoise-result"

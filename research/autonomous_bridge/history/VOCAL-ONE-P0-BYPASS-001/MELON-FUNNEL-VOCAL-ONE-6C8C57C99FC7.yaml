@@ -1,0 +1,42 @@
+schema_version: '1.0'
+processed_run_id: melon-funnel-vocal-one-6c8c57c99fc7
+processed_artifact_hash: 2d8666b0bbb7606b1d40afddc7f1d263aba0996d2ec3fd4dd748d23cd0414237
+source_artifact: /home/runner/work/cipi/cipi/research/cross_repo/artifacts/melon/47119192777/15727571144/files/melon-funnel-vocal-one-6c8c57c99fc7/macro_result.json
+track_id: VOCAL-ONE-P0-BYPASS-001
+job_id: VOCAL-ONE-P0-BYPASS-001-R1-623430BE-ZH001
+parent_job_id: null
+parent_run_id: null
+root_research_id: VOCAL_ONE_FORMAL
+hypothesis_id: HYP-VOCAL-ONE-P0-BYPASS-MATHEMATICAL-SAFETY
+experiment_id: EXP-VOCAL-ONE-P0-BYPASS-R1
+loop_depth: 1
+route: HUMAN_GATE
+evidence_class: MEASURED
+confidence: 0.8999999999999999
+novelty: 1.0
+improvement_signal: 0.6
+regression_status: NO_REGRESSION_SIGNAL_FROM_RESEARCH_GATES
+experiment_cost:
+  candidates: 5
+  deep_validation_count: 0
+  runtime_seconds: 0.0
+  stage2_measurement_runs: 0
+measured_candidates: 5
+stop_reason: MAX_CANDIDATES
+bundle_hash: 7a3e7a7a352d4b50579851be284079aec4df69d275e20159da1d1c7008438d90
+efficiency_policy: {}
+efficiency_summary: {}
+time_metrics:
+  queue_wait_seconds: null
+  runner_job_seconds: null
+  checkout_seconds: null
+  environment_setup_seconds: null
+  preflight_seconds: null
+  research_compute_seconds: 0.0
+  macro_export_seconds: null
+  artifact_upload_seconds: null
+  total_wall_seconds: null
+research_quality_metrics: {}
+automatic_product_decision: false
+automatic_knowledge_promotion: false
+immutable: true

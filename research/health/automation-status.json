@@ -31,9 +31,7 @@
       "VOCAL73-1073-IDENTIFIABILITY-001"
     ],
     "active_research_tracks_semantics": "LEGACY_ENABLED_TRACKS_DO_NOT_USE_FOR_LIFECYCLE",
-    "active_tracks": [
-      "VOCAL-ONE-P0-BYPASS-001"
-    ],
+    "active_tracks": [],
     "authority": "OPERATIONAL_SCHEDULING_ONLY",
     "automatic_knowledge_promotion": false,
     "automatic_product_decision": false,
@@ -260,11 +258,11 @@
         "runtime_seconds": 0.0
       },
       "VOCAL-ONE-P0-BYPASS-001": {
-        "candidates": 0,
+        "candidates": 5,
         "candidates_limit": 18,
-        "loop_depth": 0,
+        "loop_depth": 1,
         "loop_depth_limit": 3,
-        "runs": 0,
+        "runs": 1,
         "runs_limit": 3,
         "runtime_limit_seconds": 240.0,
         "runtime_seconds": 0.0
@@ -314,7 +312,7 @@
       "VOCAL-DENOISE-PRESERVATION-001": 2,
       "VOCAL-DENOISE-ROBUSTNESS-001": 2,
       "VOCAL-DOUBLER-MONO-WIDTH-001": 0,
-      "VOCAL-ONE-P0-BYPASS-001": 0,
+      "VOCAL-ONE-P0-BYPASS-001": 1,
       "VOCAL-RIDER-REALVOCAL-001": 0,
       "VOCAL73-1073-IDENTIFIABILITY-001": 0
     },
@@ -354,11 +352,12 @@
       "VIRTUAL-GUITAR-PHYSICAL-AUDIO-001",
       "VIRTUAL-GUITAR-PHYSICAL-REALISM-003",
       "VIRTUAL-GUITAR-PHYSICAL-REALISM-004",
-      "VL2A-CIRCUIT-HA100X-SHORTLIST-002"
+      "VL2A-CIRCUIT-HA100X-SHORTLIST-002",
+      "VOCAL-ONE-P0-BYPASS-001"
     ],
-    "human_gates": 7,
+    "human_gates": 8,
     "invalid_results": 0,
-    "melon_runs": 45,
+    "melon_runs": 46,
     "next_scheduler_action": "NO_READY_WORK",
     "no_improvement_count": 5,
     "queued_actions": [],
@@ -403,13 +402,13 @@
       "duplicate_research_rate": 0.0,
       "early_convergence_rate": null,
       "falsification_rate": 0.0,
-      "human_gate_rate": 0.28,
+      "human_gate_rate": 0.32,
       "new_information_per_compute_second": 0.023709110926984547,
       "new_information_per_run": 0.7414643826508541,
       "pareto_front_turnover": null,
       "ranking_stability": null,
       "replication_consistency": null,
-      "research_compute_to_runner_wall_ratio": 0.036105795839753034,
+      "research_compute_to_runner_wall_ratio": 0.03607337241821638,
       "semantic_duplicate_rate": 0.0
     },
     "result_missing": 0,
@@ -444,13 +443,13 @@
       "artifact_upload_seconds": null,
       "checkout_seconds": null,
       "environment_setup_seconds": null,
-      "known_runner_samples": 40,
+      "known_runner_samples": 41,
       "macro_export_seconds": null,
       "preflight_seconds": null,
       "queue_wait_seconds": 1106.0,
       "research_compute_seconds": 562.3838759999933,
-      "runner_job_seconds": 15576.0,
-      "total_wall_seconds": 16682.0
+      "runner_job_seconds": 15590.0,
+      "total_wall_seconds": 16696.0
     },
     "track_lifecycle": {
       "MELON-BRIDGE-CLEAN-PROOF-002": {
@@ -612,10 +611,9 @@
         "state": "FAILED"
       },
       "VOCAL-ONE-P0-BYPASS-001": {
-        "job_id": "VOCAL-ONE-P0-BYPASS-001-R1-623430BE-ZH001",
-        "reason": "EXTERNAL_ACTION_DISPATCHED",
-        "scheduler_eligible": true,
-        "state": "WAITING_EXTERNAL"
+        "reason": "HUMAN_GATE",
+        "scheduler_eligible": false,
+        "state": "HUMAN_GATE"
       },
       "VOCAL-RIDER-REALVOCAL-001": {
         "job_id": "VOCAL-RIDER-REALVOCAL-001-R1-25067F33",
@@ -654,7 +652,8 @@
       "VOCAL-DENOISE-DATASET-001": "DUPLICATE_ONLY",
       "VOCAL-DENOISE-LOSS-001": "DUPLICATE_ONLY",
       "VOCAL-DENOISE-PRESERVATION-001": "DUPLICATE_ONLY",
-      "VOCAL-DENOISE-ROBUSTNESS-001": "DUPLICATE_ONLY"
+      "VOCAL-DENOISE-ROBUSTNESS-001": "DUPLICATE_ONLY",
+      "VOCAL-ONE-P0-BYPASS-001": "HUMAN_GATE"
     },
     "virtual_guitar_efficiency_policy": {
       "policy_id": "VIRTUAL-GUITAR-EFFICIENCY-V2.3",
@@ -683,8 +682,8 @@
     "health_alerts": [],
     "ready_action": null,
     "states": {
-      "completed": 77,
-      "dispatched": 1,
+      "completed": 78,
+      "dispatched": 0,
       "failed": 29,
       "quarantined": 0,
       "queued": 2
@@ -721,9 +720,7 @@
   },
   "schema_version": "1.0",
   "selected": {
-    "action_id": null,
-    "kind": "CROSS_REPO",
-    "priority": 80,
-    "reason": "reconcile_dispatched_action"
+    "kind": "IDLE",
+    "priority": -999
   }
 }

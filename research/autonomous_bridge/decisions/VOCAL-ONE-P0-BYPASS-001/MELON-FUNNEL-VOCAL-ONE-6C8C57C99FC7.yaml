@@ -1,0 +1,28 @@
+schema_version: '1.0'
+decision_id: VOCAL-ONE-P0-BYPASS-001:melon-funnel-vocal-one-6c8c57c99fc7:continuation
+track_id: VOCAL-ONE-P0-BYPASS-001
+run_id: melon-funnel-vocal-one-6c8c57c99fc7
+job_id: VOCAL-ONE-P0-BYPASS-001-R1-623430BE-ZH001
+loop_depth: 1
+decision: STOP
+stop_reason: HUMAN_GATE
+continuation_fingerprint: null
+accepted_candidate_id: null
+selected_architecture: null
+rejections: []
+proposal_count: 0
+duplicate_suppressions: 0
+human_gate_proposals: 0
+processed_artifact_hash: 2d8666b0bbb7606b1d40afddc7f1d263aba0996d2ec3fd4dd748d23cd0414237
+efficiency_policy:
+  policy_id: VOCAL-ONE-P0-BYPASS-EFFICIENCY-V1
+  policy_version: '1.0'
+  state: ACTIVE
+  max_memory_mb: 1024
+  candidate_timeout_seconds: 10
+  full_regression_required: false
+efficiency_summary: {}
+authority: CIPI_CONTINUATION_EVALUATION
+automatic_product_decision: false
+automatic_knowledge_promotion: false
+immutable: true

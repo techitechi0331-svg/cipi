@@ -1,0 +1,17 @@
+{
+  "baseline": [
+    "fixed_gain_and_compression"
+  ],
+  "experiment_adapter": "vocal_one_automix_v1",
+  "job_file": "research/jobs/queued/VOCAL-ONE-AUTOMIX-001.yaml",
+  "metrics": [
+    "complete_matrix",
+    "finite",
+    "mean_level_error_improvement",
+    "no_case_regression",
+    "peak_safety"
+  ],
+  "variants": [
+    "feature_driven_bounded_gain"
+  ]
+}

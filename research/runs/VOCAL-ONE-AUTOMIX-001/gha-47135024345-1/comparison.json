@@ -1,0 +1,377 @@
+{
+  "lane": "automix",
+  "checks": {
+    "complete_matrix": true,
+    "finite": true,
+    "mean_level_error_improvement": true,
+    "no_case_regression": true,
+    "peak_safety": true
+  },
+  "rows": [
+    {
+      "rate": 44100,
+      "f0": 110,
+      "input_amplitude": 0.025,
+      "gain_db": 12,
+      "baseline_error_db": 13.051499783199056,
+      "candidate_error_db": 1.0514997831990627,
+      "candidate_peak": 0.09952676738423563,
+      "finite": true
+    },
+    {
+      "rate": 44100,
+      "f0": 110,
+      "input_amplitude": 0.12,
+      "gain_db": -0.5733249643126861,
+      "baseline_error_db": 0.35080225314661817,
+      "candidate_error_db": 0.0,
+      "candidate_peak": 0.11233494774818154,
+      "finite": true
+    },
+    {
+      "rate": 44100,
+      "f0": 110,
+      "input_amplitude": 0.5,
+      "gain_db": -12,
+      "baseline_error_db": 5.363760082634126,
+      "candidate_error_db": 0.5405898239805325,
+      "candidate_peak": 0.12559428970691044,
+      "finite": true
+    },
+    {
+      "rate": 44100,
+      "f0": 220,
+      "input_amplitude": 0.025,
+      "gain_db": 12,
+      "baseline_error_db": 13.051499783199056,
+      "candidate_error_db": 1.0514997831990627,
+      "candidate_peak": 0.09952676738423563,
+      "finite": true
+    },
+    {
+      "rate": 44100,
+      "f0": 220,
+      "input_amplitude": 0.12,
+      "gain_db": -0.5733249643126861,
+      "baseline_error_db": 0.3511669309561256,
+      "candidate_error_db": 0.0,
+      "candidate_peak": 0.11233494774818154,
+      "finite": true
+    },
+    {
+      "rate": 44100,
+      "f0": 220,
+      "input_amplitude": 0.5,
+      "gain_db": -12,
+      "baseline_error_db": 5.365471056377089,
+      "candidate_error_db": 0.5409481426207421,
+      "candidate_peak": 0.12559428970691044,
+      "finite": true
+    },
+    {
+      "rate": 44100,
+      "f0": 440,
+      "input_amplitude": 0.025,
+      "gain_db": 12,
+      "baseline_error_db": 13.051499783199056,
+      "candidate_error_db": 1.0514997831990627,
+      "candidate_peak": 0.09952676738423563,
+      "finite": true
+    },
+    {
+      "rate": 44100,
+      "f0": 440,
+      "input_amplitude": 0.12,
+      "gain_db": -0.5733249643126861,
+      "baseline_error_db": 0.35126583809808665,
+      "candidate_error_db": 0.0,
+      "candidate_peak": 0.11233494774818154,
+      "finite": true
+    },
+    {
+      "rate": 44100,
+      "f0": 440,
+      "input_amplitude": 0.5,
+      "gain_db": -12,
+      "baseline_error_db": 5.367259780045956,
+      "candidate_error_db": 0.5410601016286023,
+      "candidate_peak": 0.12559428970691044,
+      "finite": true
+    },
+    {
+      "rate": 48000,
+      "f0": 110,
+      "input_amplitude": 0.025,
+      "gain_db": 12,
+      "baseline_error_db": 13.051499783199056,
+      "candidate_error_db": 1.0514997831990627,
+      "candidate_peak": 0.09952679263837431,
+      "finite": true
+    },
+    {
+      "rate": 48000,
+      "f0": 110,
+      "input_amplitude": 0.12,
+      "gain_db": -0.5733249643126861,
+      "baseline_error_db": 0.3508290857577059,
+      "candidate_error_db": 0.0,
+      "candidate_peak": 0.11233497625229578,
+      "finite": true
+    },
+    {
+      "rate": 48000,
+      "f0": 110,
+      "input_amplitude": 0.5,
+      "gain_db": -12,
+      "baseline_error_db": 5.363941553865558,
+      "candidate_error_db": 0.5406200464666462,
+      "candidate_peak": 0.125594321575479,
+      "finite": true
+    },
+    {
+      "rate": 48000,
+      "f0": 220,
+      "input_amplitude": 0.025,
+      "gain_db": 12,
+      "baseline_error_db": 13.051499783199056,
+      "candidate_error_db": 1.0514997831990627,
+      "candidate_peak": 0.09952679263837431,
+      "finite": true
+    },
+    {
+      "rate": 48000,
+      "f0": 220,
+      "input_amplitude": 0.12,
+      "gain_db": -0.5733249643126861,
+      "baseline_error_db": 0.3511834207816378,
+      "candidate_error_db": 0.0,
+      "candidate_peak": 0.11233497625229578,
+      "finite": true
+    },
+    {
+      "rate": 48000,
+      "f0": 220,
+      "input_amplitude": 0.5,
+      "gain_db": -12,
+      "baseline_error_db": 5.365655309216173,
+      "candidate_error_db": 0.5409704430158975,
+      "candidate_peak": 0.125594321575479,
+      "finite": true
+    },
+    {
+      "rate": 48000,
+      "f0": 440,
+      "input_amplitude": 0.025,
+      "gain_db": 12,
+      "baseline_error_db": 13.051499783199056,
+      "candidate_error_db": 1.0514997831990627,
+      "candidate_peak": 0.09952679263837431,
+      "finite": true
+    },
+    {
+      "rate": 48000,
+      "f0": 440,
+      "input_amplitude": 0.12,
+      "gain_db": -0.5733249643126861,
+      "baseline_error_db": 0.3512764123248395,
+      "candidate_error_db": 0.0,
+      "candidate_peak": 0.11233497625229578,
+      "finite": true
+    },
+    {
+      "rate": 48000,
+      "f0": 440,
+      "input_amplitude": 0.5,
+      "gain_db": -12,
+      "baseline_error_db": 5.36743749794546,
+      "candidate_error_db": 0.5410676035307134,
+      "candidate_peak": 0.125594321575479,
+      "finite": true
+    },
+    {
+      "rate": 96000,
+      "f0": 110,
+      "input_amplitude": 0.025,
+      "gain_db": 12,
+      "baseline_error_db": 13.051499783199056,
+      "candidate_error_db": 1.0514997831990627,
+      "candidate_peak": 0.09952679263837431,
+      "finite": true
+    },
+    {
+      "rate": 96000,
+      "f0": 110,
+      "input_amplitude": 0.12,
+      "gain_db": -0.5733249643126861,
+      "baseline_error_db": 0.3509705056972834,
+      "candidate_error_db": 0.0,
+      "candidate_peak": 0.11233497625229578,
+      "finite": true
+    },
+    {
+      "rate": 96000,
+      "f0": 110,
+      "input_amplitude": 0.5,
+      "gain_db": -12,
+      "baseline_error_db": 5.3649059897967355,
+      "candidate_error_db": 0.5407825677015836,
+      "candidate_peak": 0.125594321575479,
+      "finite": true
+    },
+    {
+      "rate": 96000,
+      "f0": 220,
+      "input_amplitude": 0.025,
+      "gain_db": 12,
+      "baseline_error_db": 13.051499783199056,
+      "candidate_error_db": 1.0514997831990627,
+      "candidate_peak": 0.09952679263837431,
+      "finite": true
+    },
+    {
+      "rate": 96000,
+      "f0": 220,
+      "input_amplitude": 0.12,
+      "gain_db": -0.5733249643126861,
+      "baseline_error_db": 0.35131948182259976,
+      "candidate_error_db": 0.0,
+      "candidate_peak": 0.11233497625229578,
+      "finite": true
+    },
+    {
+      "rate": 96000,
+      "f0": 220,
+      "input_amplitude": 0.5,
+      "gain_db": -12,
+      "baseline_error_db": 5.3666980636185535,
+      "candidate_error_db": 0.5411260527660069,
+      "candidate_peak": 0.125594321575479,
+      "finite": true
+    },
+    {
+      "rate": 96000,
+      "f0": 440,
+      "input_amplitude": 0.025,
+      "gain_db": 12,
+      "baseline_error_db": 13.051499783199056,
+      "candidate_error_db": 1.0514997831990627,
+      "candidate_peak": 0.09952679263837431,
+      "finite": true
+    },
+    {
+      "rate": 96000,
+      "f0": 440,
+      "input_amplitude": 0.12,
+      "gain_db": -0.5733249643126861,
+      "baseline_error_db": 0.3514126770696073,
+      "candidate_error_db": 0.0,
+      "candidate_peak": 0.11233497625229578,
+      "finite": true
+    },
+    {
+      "rate": 96000,
+      "f0": 440,
+      "input_amplitude": 0.5,
+      "gain_db": -12,
+      "baseline_error_db": 5.368367211138818,
+      "candidate_error_db": 0.5412217541364868,
+      "candidate_peak": 0.125594321575479,
+      "finite": true
+    },
+    {
+      "rate": 192000,
+      "f0": 110,
+      "input_amplitude": 0.025,
+      "gain_db": 12,
+      "baseline_error_db": 13.051499783199056,
+      "candidate_error_db": 1.0514997831990627,
+      "candidate_peak": 0.09952679263837431,
+      "finite": true
+    },
+    {
+      "rate": 192000,
+      "f0": 110,
+      "input_amplitude": 0.12,
+      "gain_db": -0.5733249643126861,
+      "baseline_error_db": 0.3510404989431777,
+      "candidate_error_db": 0.0,
+      "candidate_peak": 0.11233497625229578,
+      "finite": true
+    },
+    {
+      "rate": 192000,
+      "f0": 110,
+      "input_amplitude": 0.5,
+      "gain_db": -12,
+      "baseline_error_db": 5.3653899179847215,
+      "candidate_error_db": 0.5408631394497263,
+      "candidate_peak": 0.125594321575479,
+      "finite": true
+    },
+    {
+      "rate": 192000,
+      "f0": 220,
+      "input_amplitude": 0.025,
+      "gain_db": 12,
+      "baseline_error_db": 13.051499783199056,
+      "candidate_error_db": 1.0514997831990627,
+      "candidate_peak": 0.09952679263837431,
+      "finite": true
+    },
+    {
+      "rate": 192000,
+      "f0": 220,
+      "input_amplitude": 0.12,
+      "gain_db": -0.5733249643126861,
+      "baseline_error_db": 0.35139022200294434,
+      "candidate_error_db": 0.0,
+      "candidate_peak": 0.11233497625229578,
+      "finite": true
+    },
+    {
+      "rate": 192000,
+      "f0": 220,
+      "input_amplitude": 0.5,
+      "gain_db": -12,
+      "baseline_error_db": 5.367221635798888,
+      "candidate_error_db": 0.5412074432183935,
+      "candidate_peak": 0.125594321575479,
+      "finite": true
+    },
+    {
+      "rate": 192000,
+      "f0": 440,
+      "input_amplitude": 0.025,
+      "gain_db": 12,
+      "baseline_error_db": 13.051499783199056,
+      "candidate_error_db": 1.0514997831990627,
+      "candidate_peak": 0.09952679263837431,
+      "finite": true
+    },
+    {
+      "rate": 192000,
+      "f0": 440,
+      "input_amplitude": 0.12,
+      "gain_db": -0.5733249643126861,
+      "baseline_error_db": 0.35147274544372564,
+      "candidate_error_db": 0.0,
+      "candidate_peak": 0.11233497625229578,
+      "finite": true
+    },
+    {
+      "rate": 192000,
+      "f0": 440,
+      "input_amplitude": 0.5,
+      "gain_db": -12,
+      "baseline_error_db": 5.368840859772565,
+      "candidate_error_db": 0.5412913277920985,
+      "candidate_peak": 0.125594321575479,
+      "finite": true
+    }
+  ],
+  "actual_product_dsp_executed": false,
+  "actual_vst3_tested": false,
+  "subjective_quality_validated": false,
+  "raw_audio_persisted": false,
+  "evidence_boundary": "SYNTHETIC_REFERENCE_ONLY"
+}

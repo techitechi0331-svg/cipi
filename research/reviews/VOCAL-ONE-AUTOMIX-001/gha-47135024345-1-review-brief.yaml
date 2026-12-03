@@ -1,0 +1,131 @@
+schema_version: '1.0'
+brief_version: '1.0'
+brief_id: VOCAL-ONE-AUTOMIX-001:gha-47135024345-1:review-brief-v1
+job_id: VOCAL-ONE-AUTOMIX-001
+run_id: gha-47135024345-1
+source_run: research/runs/VOCAL-ONE-AUTOMIX-001/gha-47135024345-1
+route: CONTINUE_RESEARCH
+candidate_class: RESEARCH_MORE
+triage_path: research/reviews/VOCAL-ONE-AUTOMIX-001/gha-47135024345-1-triage.yaml
+triage_id: VOCAL-ONE-AUTOMIX-001:gha-47135024345-1:triage-v1
+job_path: research/jobs/completed/VOCAL-ONE-AUTOMIX-001.yaml
+research_question: Can bounded feature-driven gain and compression improve synthetic
+  vocal level stability compared with a fixed manual baseline without clipping?
+hypothesis: The reference candidate will satisfy all predeclared checks within this
+  bounded pilot.
+counter_hypotheses:
+- Candidate fails at least one fixed quantitative criterion.
+- The pilot has insufficient coverage to justify wider testing.
+acceptance_criteria:
+- All named executable checks pass; reference experiment only.
+rejection_criteria:
+- Any named executable check fails; preserve negative evidence.
+manifest_summary:
+  result: COMPLETED
+  acceptance_met: true
+  rejection_triggered: false
+  triggered_criteria: []
+  source_commit: 1940a9b78e1457de44d3e065984b457db0fb530c
+  worker_version: cipi-research-worker/0.2
+metric_snapshot:
+- path: actual_product_dsp_executed
+  value: false
+- path: actual_vst3_tested
+  value: false
+- path: checks.complete_matrix
+  value: true
+- path: checks.finite
+  value: true
+- path: checks.mean_level_error_improvement
+  value: true
+- path: checks.no_case_regression
+  value: true
+- path: checks.peak_safety
+  value: true
+- path: evidence_boundary
+  value: SYNTHETIC_REFERENCE_ONLY
+- path: lane
+  value: automix
+- path: raw_audio_persisted
+  value: false
+- path: rows[0].baseline_error_db
+  value: 13.051499783199056
+- path: rows[0].candidate_error_db
+  value: 1.0514997831990627
+- path: rows[0].candidate_peak
+  value: 0.09952676738423563
+- path: rows[0].f0
+  value: 110
+- path: rows[0].finite
+  value: true
+- path: rows[0].gain_db
+  value: 12
+- path: rows[0].input_amplitude
+  value: 0.025
+- path: rows[0].rate
+  value: 44100
+- path: rows[1].baseline_error_db
+  value: 0.35080225314661817
+- path: rows[1].candidate_error_db
+  value: 0.0
+- path: rows[1].candidate_peak
+  value: 0.11233494774818154
+- path: rows[1].f0
+  value: 110
+- path: rows[1].finite
+  value: true
+- path: rows[1].gain_db
+  value: -0.5733249643126861
+- path: rows[1].input_amplitude
+  value: 0.12
+- path: rows[1].rate
+  value: 44100
+- path: rows[2].baseline_error_db
+  value: 5.363760082634126
+- path: rows[2].candidate_error_db
+  value: 0.5405898239805325
+- path: rows[2].candidate_peak
+  value: 0.12559428970691044
+- path: rows[2].f0
+  value: 110
+- path: rows[2].finite
+  value: true
+- path: rows[2].gain_db
+  value: -12
+knowledge_candidate:
+  claim: Can bounded feature-driven gain and compression improve synthetic vocal level
+    stability compared with a fixed manual baseline without clipping?
+  evidence_type: HYPOTHESIS
+  scope: Bounded reference pilot; no actual product or perceptual validation.
+  promotion_requested: HYPOTHESIS
+source_proposal:
+  decision_id: VOCAL-ONE-AUTOMIX-001:gha-47135024345-1:auto
+  decision: ITERATE
+  rationale: The declared acceptance gate passed. Automation records evidence but
+    does not promote knowledge or finalize product decisions.
+  review_gaps: []
+  retained_findings:
+  - The complete accepted run evidence is retained; passing an experiment gate does
+    not itself promote shared knowledge.
+  reusable_findings: []
+  revisit_if: []
+confirmed_review: null
+required_human_gates: []
+downstream_gate_signals:
+- Real vocal level-matched A/B corpus and subjective Human Gate remain pending.
+- Cubase Pro 14 host validation is pending and requires target host access.
+- real_vocal_AB_human_gate
+- Cubase_Pro_14_host_human_gate
+allowed_review_actions:
+- ITERATE
+- ARCHIVE
+required_precision_checks:
+- Evidence integrity and source-run provenance are intact.
+- Acceptance/rejection criteria were declared before interpreting the result.
+- Negative or contradictory evidence has not been omitted.
+- The proposed decision stays inside the measured scope.
+- Reusable findings are separated from product-specific calibration.
+- Human-only listening/Cubase/host gates remain open unless explicitly completed.
+- No product release claim is inferred from a research knowledge decision.
+automatic_final_decision: false
+immutable: true

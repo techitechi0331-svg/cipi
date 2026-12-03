@@ -7,13 +7,13 @@
 #include <string>
 #include "Vocal73DSP.h"
 
-struct Result { double rms = 0, peak = 0; bool finite = true; int latency = 0; };
-static Result measure(double sr, int bs, int channels, bool analog, int hpf, float color,
+struct MeasurementResult { double rms = 0, peak = 0; bool finite = true; int latency = 0; };
+static MeasurementResult measure(double sr, int bs, int channels, bool analog, int hpf, float color,
                       double freq, double seconds)
 {
     Vocal73DSP dsp;
     dsp.prepare(sr, bs, channels);
-    Result result;
+    MeasurementResult result;
     result.latency = dsp.getLatencySamples();
     const int total = static_cast<int>(sr * seconds);
     double sumsq = 0;

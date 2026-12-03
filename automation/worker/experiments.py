@@ -14,6 +14,11 @@ import tempfile
 from typing import Any
 
 ADAPTERS = {
+    "vocal_one_real_vocal_v1",
+    "vocal_one_cpu_v1",
+    "vocal_one_graph_v1",
+    "vocal_one_automix_v1",
+    "vocal_one_eq_order_v1",
     "vocal_one_control_interaction_v1",
     "virtual_guitar_pickup_electrical_foundation_v1",
     "virtual_guitar_string_fret_identity_target_v1",
@@ -4711,6 +4716,21 @@ def run_adapter(name: str, repo_root: Path, timeout_seconds: int) -> dict[str, A
     if name == "vocal_one_control_interaction_v1":
         from vocal_one_control import measure
         return measure(timeout_seconds)
+    if name == "vocal_one_eq_order_v1":
+        from vocal_one_reference import measure
+        return measure("eq_order", timeout_seconds)
+    if name == "vocal_one_automix_v1":
+        from vocal_one_reference import measure
+        return measure("automix", timeout_seconds)
+    if name == "vocal_one_graph_v1":
+        from vocal_one_reference import measure
+        return measure("graph", timeout_seconds)
+    if name == "vocal_one_cpu_v1":
+        from vocal_one_reference import measure
+        return measure("cpu", timeout_seconds)
+    if name == "vocal_one_real_vocal_v1":
+        from vocal_one_reference import measure
+        return measure("real_vocal", timeout_seconds)
     if name == "black76_real_vocal_snapshot_gate_v1":
         return _black76_real_vocal_snapshot_gate(repo_root, timeout_seconds)
     if name == "black76_real_vocal_snapshot_gate_v2":

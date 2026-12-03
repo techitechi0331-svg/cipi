@@ -452,3 +452,38 @@ adapters:
     max_timeout_minutes: 2
     network_required: false
     purpose: "Compare independent versus compressor-aware level control in a deterministic synthetic envelope simulation. No source DSP, audio, host, CPU or product claim."
+
+  vocal_one_eq_order_v1:
+    tracks:
+      - VOCAL_ONE_FORMAL
+    max_timeout_minutes: 3
+    network_required: false
+    purpose: "Does source-informed corrective EQ before compression reduce injected rumble and compressor disturbance versus compression-first?"
+
+  vocal_one_automix_v1:
+    tracks:
+      - VOCAL_ONE_FORMAL
+    max_timeout_minutes: 3
+    network_required: false
+    purpose: "Can bounded feature-driven gain and compression improve synthetic vocal level stability compared with a fixed manual baseline without clipping?"
+
+  vocal_one_graph_v1:
+    tracks:
+      - VOCAL_ONE_FORMAL
+    max_timeout_minutes: 3
+    network_required: false
+    purpose: "Does explicit delay compensation recover sample alignment of a parallel path, including variable callback sizes and reset?"
+
+  vocal_one_cpu_v1:
+    tracks:
+      - VOCAL_ONE_FORMAL
+    max_timeout_minutes: 3
+    network_required: false
+    purpose: "What is the measured reference implementation cost and callback timing across sample-rate/block-size configurations?"
+
+  vocal_one_real_vocal_v1:
+    tracks:
+      - VOCAL_ONE_FORMAL
+    max_timeout_minutes: 8
+    network_required: true
+    purpose: "Does the frozen reference auto gain improve objective sustained-vowel level error on a small licensed real-vocal cohort without peak regression?"

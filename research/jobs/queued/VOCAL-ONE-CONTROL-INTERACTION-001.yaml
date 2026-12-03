@@ -50,7 +50,15 @@
     "gain_limit_db": 12,
     "network_required": false,
     "raw_audio_required": false,
-    "execution_mode": "synthetic_db_envelope_only"
+    "execution_mode": "synthetic_db_envelope_only",
+    "product_adoption_gates": [
+      "REAL_VOCAL_LEVEL_MATCHED_AB",
+      "CUBASE_PRO_14",
+      "PLUGINVAL",
+      "STEINBERG_VALIDATOR",
+      "PRODUCT_ADOPTION",
+      "FINAL_RELEASE"
+    ]
   },
   "experiment_adapter": "vocal_one_control_interaction_v1",
   "allowed_operations": [
@@ -87,12 +95,6 @@
       "Materially different control architecture or independently justified test matrix."
     ],
     "scope": "This synthetic formulation only."
-  },
-  "review_policy": {
-    "required_human_gates": [
-      "Real-vocal level-matched listening before product adoption.",
-      "Cubase Pro 14, pluginval and release validation remain mandatory."
-    ]
   },
   "lineage": {
     "supersedes": [],

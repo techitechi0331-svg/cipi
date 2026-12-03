@@ -445,3 +445,10 @@ adapters:
     max_timeout_minutes: 10
     network_required: true
     purpose: "Audit whether exact injected-target Top-K understates practical frequency-placement utility using analytical fixed peaking-cut responses; no suppressor implementation or audio rendering."
+  
+  vocal_one_control_interaction_v1:
+    tracks:
+      - VOCAL_ONE_FORMAL
+    max_timeout_minutes: 2
+    network_required: false
+    purpose: "Compare independent versus compressor-aware level control in a deterministic synthetic envelope simulation. No source DSP, audio, host, CPU or product claim."

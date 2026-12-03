@@ -2,8 +2,8 @@
 
 - Authority: **CONTEXT_RECONSTRUCTION_ONLY**
 - Freshness: **FRESH**
-- CIPI source commit: e4f5a837c67e41aebf01041171393e71852d0850
-- Source-state digest: 2a543051d9154460ba1f281fc3f4170b7216732bf2bb9c19f3d306d0b27c104c
+- CIPI source commit: 7c6cdcdaa564fb3cf6784128b8e9ba8d132ba0da
+- Source-state digest: a5d08c734c8b8a505858a9dcecc887d04b0ca99b9fc1181363ee76687ba44157
 - Product: techitechi0331-svg/VocalPrepComp@main
 - Product commit: b894c74304145196c4f553545ea75360e166fdd9
 

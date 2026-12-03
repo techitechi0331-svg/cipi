@@ -2,8 +2,8 @@
 
 - Authority: **CONTEXT_RECONSTRUCTION_ONLY**
 - Freshness: **FRESH**
-- CIPI source commit: e4f5a837c67e41aebf01041171393e71852d0850
-- Source-state digest: d3003dcc4706e0b3f9ed9712fc91b5505ed69469e8570a4a32d3c3f9f295373f
+- CIPI source commit: 7c6cdcdaa564fb3cf6784128b8e9ba8d132ba0da
+- Source-state digest: 2b5e021dcfc6a7b7aa82339ce7b9e7c39dc995e477a10d042230e8d44d795479
 - Product: techitechi0331-svg/Vocal-One-Knob-Doubler@main
 - Product commit: af01f303d7a212035ec5ced10e8f6988dc1de7c0
 

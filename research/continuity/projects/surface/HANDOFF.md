@@ -2,8 +2,8 @@
 
 - Authority: **CONTEXT_RECONSTRUCTION_ONLY**
 - Freshness: **FRESH**
-- CIPI source commit: e4f5a837c67e41aebf01041171393e71852d0850
-- Source-state digest: 5b88d26b9dd6a76406274f7cd7321d954a08e02b25fae0426860801c15c247cb
+- CIPI source commit: 7c6cdcdaa564fb3cf6784128b8e9ba8d132ba0da
+- Source-state digest: 1e27a0e36bc0cc106a0ce2995f148b60504d7d5f86d004aae8e623b4552422ef
 - Product: techitechi0331-svg/VocalSurfaceProcessor@main
 - Product commit: b89a1de4cd856b02ca9e0716b6775c576421d99d
 

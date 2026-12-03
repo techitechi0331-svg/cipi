@@ -3,13 +3,13 @@
   "blocked": [],
   "cipi_ref": {
     "branch": "main",
-    "commit_sha": "e4f5a837c67e41aebf01041171393e71852d0850",
+    "commit_sha": "7c6cdcdaa564fb3cf6784128b8e9ba8d132ba0da",
     "freshness_basis": "source_state_digest"
   },
   "conflicts": [],
   "freshness": "FRESH",
-  "generated_at": "2026-12-03T22:45:19+09:00",
-  "generation_id": "ba3989b0665a47a84f0ffa14",
+  "generated_at": "2026-12-03T23:53:30+09:00",
+  "generation_id": "05912f00acb4ebe0a1c8239c",
   "human_gates": [],
   "latest_decision_refs": [],
   "phase": "IDLE",
@@ -67,13 +67,13 @@
     {
       "path": "research/health/automation-status.json",
       "repository": "techitechi0331-svg/cipi",
-      "sha256": "b1ad09ee625edd08fa080c395bbf3352521edfcf18deed9d37fd866bf7376263",
+      "sha256": "0584e0f34970c8f7115fb82af33a531fae10aa7acfae802eb385b264a96fe601",
       "source_type": "AUTOMATION_HEALTH"
     },
     {
       "path": "research/health/autonomous-bridge.json",
       "repository": "techitechi0331-svg/cipi",
-      "sha256": "2147ec15463306530d0ed8d8a1032cec3dc1a95ab4401fc8c0f51377e3167a52",
+      "sha256": "331e59d5084a6e34aa83be26abcb1c24e54c459c2ce2c9fb5017fb2ad4617774",
       "source_type": "AUTONOMOUS_BRIDGE_HEALTH"
     },
     {
@@ -87,7 +87,7 @@
       "kind": "directory_index",
       "path": "research/jobs/queued",
       "repository": "techitechi0331-svg/cipi",
-      "sha256": "b54b309c433057f67870fe95920acfaeb0724511b6d1cbb92a97a57acaf7c14a",
+      "sha256": "70a6f32e42c5c2341ba57c940b7e7a47f10379990d49cbb92fd3264ea1196983",
       "source_type": "CIPI_DIRECTORY_INDEX"
     },
     {
@@ -98,7 +98,7 @@
       "source_type": "CIPI_DIRECTORY_INDEX"
     }
   ],
-  "source_state_digest": "5b88d26b9dd6a76406274f7cd7321d954a08e02b25fae0426860801c15c247cb",
+  "source_state_digest": "1e27a0e36bc0cc106a0ce2995f148b60504d7d5f86d004aae8e623b4552422ef",
   "unresolved_questions": [],
   "work": {
     "blocked_count": 0,

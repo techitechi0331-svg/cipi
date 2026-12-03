@@ -494,3 +494,10 @@ adapters:
     max_timeout_minutes: 3
     network_required: false
     purpose: "Evaluate periodic nonlinear alias error using a fixed ideal bandlimit reference and 1/2/4/8x proxy sampling; no product, circuit, CPU or perceptual claim."
+
+  vocal_resonance_error_attribution_v1:
+    tracks:
+      - VOCAL_RESONANCE_FORMAL
+    max_timeout_minutes: 10
+    network_required: true
+    purpose: "Bounded fresh-seed generator-vs-ranker frequency-placement failure attribution; streamed VocalSet in memory, analytic attenuation and derived case-level metrics only; no product suppression or audio rendering."

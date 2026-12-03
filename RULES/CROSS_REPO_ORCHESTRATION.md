@@ -49,6 +49,24 @@ Every action records bounded dispatch/retry state. Only failures classified as `
 
 Cross-Repo actions may declare `depends_on_jobs` and `depends_on_actions`. A queued action is READY only when those dependencies are completed.
 
+## Bounded GitHub-hosted Vocal ONE research lane
+
+For the reviewed `VOCAL-ONE-P0-BYPASS-001` synthetic math-only track, CIPI
+may dispatch `melon/vocal_one_hosted` to the GitHub-hosted Linux workflow
+`vocal-one-hosted-research.yml`. This is a dedicated low-cost queue distinct
+from the self-hosted Windows `melon/research` workflow. It is limited to a
+6-minute job with one concurrent run, bounded experiment inputs, read-only
+checkout, and a 1-day tiny `macro_result.json` artifact. It has no user-audio,
+VST3, Cubase, product write, or release authorization.
+
+CIPI remains the only autonomous continuation authority. The original
+Windows-run artifact-quota failure is retained in the FAILED ledger; a
+new explicit recovery action must carry its own action and job IDs. A workflow
+success is not a scientifically accepted result until the artifact is ingested,
+verified and classified by CIPI's Research Bridge. Storage quota can still
+block evidence upload. GitHub-hosted private-repo usage also consumes the
+account's included minutes and could be billable after exhaustion.
+
 ## External evidence
 
 Observed runs are stored under `research/cross_repo/events/<repo-key>/<run-id>-attempt-<n>.yaml`. Legacy single-attempt records remain valid.

@@ -1,0 +1,6 @@
+claim: What is the measured reference implementation cost and callback timing across
+  sample-rate/block-size configurations?
+evidence_type: HYPOTHESIS
+scope: Bounded reference pilot; no actual product or perceptual validation.
+source_run: research/runs/VOCAL-ONE-CPU-001/gha-47136231025-1
+promotion_requested: HYPOTHESIS

@@ -1,0 +1,288 @@
+{
+  "lane": "cpu",
+  "checks": {
+    "complete_matrix": true,
+    "finite_timing": true,
+    "finite_audio": true,
+    "sample_count": true
+  },
+  "rows": [
+    {
+      "rate": 44100,
+      "block": 16,
+      "samples": 16,
+      "baseline": {
+        "p50_ns": 260,
+        "p95_ns": 711,
+        "max_ns": 1563
+      },
+      "candidate": {
+        "p50_ns": 13665,
+        "p95_ns": 14898,
+        "max_ns": 16050
+      },
+      "callback_budget_ns": 362811.79138321994,
+      "reference_p95_fraction": 0.0410626125
+    },
+    {
+      "rate": 44100,
+      "block": 64,
+      "samples": 64,
+      "baseline": {
+        "p50_ns": 361,
+        "p95_ns": 1062,
+        "max_ns": 22031
+      },
+      "candidate": {
+        "p50_ns": 52127,
+        "p95_ns": 53150,
+        "max_ns": 63218
+      },
+      "callback_budget_ns": 1451247.1655328798,
+      "reference_p95_fraction": 0.036623671875
+    },
+    {
+      "rate": 44100,
+      "block": 257,
+      "samples": 257,
+      "baseline": {
+        "p50_ns": 801,
+        "p95_ns": 922,
+        "max_ns": 942
+      },
+      "candidate": {
+        "p50_ns": 207538,
+        "p95_ns": 230331,
+        "max_ns": 233427
+      },
+      "callback_budget_ns": 5827664.39909297,
+      "reference_p95_fraction": 0.03952372412451362
+    },
+    {
+      "rate": 44100,
+      "block": 1024,
+      "samples": 1024,
+      "baseline": {
+        "p50_ns": 2284,
+        "p95_ns": 2674,
+        "max_ns": 2755
+      },
+      "candidate": {
+        "p50_ns": 822679,
+        "p95_ns": 857965,
+        "max_ns": 858426
+      },
+      "callback_budget_ns": 23219954.648526076,
+      "reference_p95_fraction": 0.036949469238281255
+    },
+    {
+      "rate": 48000,
+      "block": 16,
+      "samples": 16,
+      "baseline": {
+        "p50_ns": 230,
+        "p95_ns": 320,
+        "max_ns": 561
+      },
+      "candidate": {
+        "p50_ns": 13536,
+        "p95_ns": 13785,
+        "max_ns": 14147
+      },
+      "callback_budget_ns": 333333.3333333333,
+      "reference_p95_fraction": 0.041355
+    },
+    {
+      "rate": 48000,
+      "block": 64,
+      "samples": 64,
+      "baseline": {
+        "p50_ns": 351,
+        "p95_ns": 421,
+        "max_ns": 631
+      },
+      "candidate": {
+        "p50_ns": 52438,
+        "p95_ns": 61084,
+        "max_ns": 66524
+      },
+      "callback_budget_ns": 1333333.3333333333,
+      "reference_p95_fraction": 0.045813
+    },
+    {
+      "rate": 48000,
+      "block": 257,
+      "samples": 257,
+      "baseline": {
+        "p50_ns": 792,
+        "p95_ns": 941,
+        "max_ns": 942
+      },
+      "candidate": {
+        "p50_ns": 207218,
+        "p95_ns": 245459,
+        "max_ns": 258815
+      },
+      "callback_budget_ns": 5354166.666666667,
+      "reference_p95_fraction": 0.04584448249027237
+    },
+    {
+      "rate": 48000,
+      "block": 1024,
+      "samples": 1024,
+      "baseline": {
+        "p50_ns": 2395,
+        "p95_ns": 2545,
+        "max_ns": 2665
+      },
+      "candidate": {
+        "p50_ns": 821938,
+        "p95_ns": 831756,
+        "max_ns": 834040
+      },
+      "callback_budget_ns": 21333333.333333332,
+      "reference_p95_fraction": 0.038988562500000004
+    },
+    {
+      "rate": 96000,
+      "block": 16,
+      "samples": 16,
+      "baseline": {
+        "p50_ns": 250,
+        "p95_ns": 471,
+        "max_ns": 521
+      },
+      "candidate": {
+        "p50_ns": 13465,
+        "p95_ns": 13886,
+        "max_ns": 29125
+      },
+      "callback_budget_ns": 166666.66666666666,
+      "reference_p95_fraction": 0.083316
+    },
+    {
+      "rate": 96000,
+      "block": 64,
+      "samples": 64,
+      "baseline": {
+        "p50_ns": 370,
+        "p95_ns": 440,
+        "max_ns": 441
+      },
+      "candidate": {
+        "p50_ns": 51576,
+        "p95_ns": 52919,
+        "max_ns": 59862
+      },
+      "callback_budget_ns": 666666.6666666666,
+      "reference_p95_fraction": 0.0793785
+    },
+    {
+      "rate": 96000,
+      "block": 257,
+      "samples": 257,
+      "baseline": {
+        "p50_ns": 781,
+        "p95_ns": 862,
+        "max_ns": 871
+      },
+      "candidate": {
+        "p50_ns": 206326,
+        "p95_ns": 218409,
+        "max_ns": 223779
+      },
+      "callback_budget_ns": 2677083.3333333335,
+      "reference_p95_fraction": 0.08158468482490272
+    },
+    {
+      "rate": 96000,
+      "block": 1024,
+      "samples": 1024,
+      "baseline": {
+        "p50_ns": 2364,
+        "p95_ns": 2644,
+        "max_ns": 2765
+      },
+      "candidate": {
+        "p50_ns": 819322,
+        "p95_ns": 853877,
+        "max_ns": 1350867
+      },
+      "callback_budget_ns": 10666666.666666666,
+      "reference_p95_fraction": 0.08005096875
+    },
+    {
+      "rate": 192000,
+      "block": 16,
+      "samples": 16,
+      "baseline": {
+        "p50_ns": 250,
+        "p95_ns": 601,
+        "max_ns": 951
+      },
+      "candidate": {
+        "p50_ns": 13425,
+        "p95_ns": 13786,
+        "max_ns": 23064
+      },
+      "callback_budget_ns": 83333.33333333333,
+      "reference_p95_fraction": 0.16543200000000002
+    },
+    {
+      "rate": 192000,
+      "block": 64,
+      "samples": 64,
+      "baseline": {
+        "p50_ns": 341,
+        "p95_ns": 421,
+        "max_ns": 520
+      },
+      "candidate": {
+        "p50_ns": 51506,
+        "p95_ns": 59140,
+        "max_ns": 59201
+      },
+      "callback_budget_ns": 333333.3333333333,
+      "reference_p95_fraction": 0.17742000000000002
+    },
+    {
+      "rate": 192000,
+      "block": 257,
+      "samples": 257,
+      "baseline": {
+        "p50_ns": 802,
+        "p95_ns": 901,
+        "max_ns": 952
+      },
+      "candidate": {
+        "p50_ns": 207338,
+        "p95_ns": 455271,
+        "max_ns": 463036
+      },
+      "callback_budget_ns": 1338541.6666666667,
+      "reference_p95_fraction": 0.3401246381322957
+    },
+    {
+      "rate": 192000,
+      "block": 1024,
+      "samples": 1024,
+      "baseline": {
+        "p50_ns": 2325,
+        "p95_ns": 2675,
+        "max_ns": 2976
+      },
+      "candidate": {
+        "p50_ns": 826536,
+        "p95_ns": 864598,
+        "max_ns": 909862
+      },
+      "callback_budget_ns": 5333333.333333333,
+      "reference_p95_fraction": 0.162112125
+    }
+  ],
+  "actual_product_dsp_executed": false,
+  "actual_vst3_tested": false,
+  "subjective_quality_validated": false,
+  "raw_audio_persisted": false,
+  "evidence_boundary": "REFERENCE_PYTHON_TIMING_ONLY"
+}

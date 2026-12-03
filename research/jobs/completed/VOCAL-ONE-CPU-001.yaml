@@ -1,0 +1,77 @@
+schema_version: '1.0'
+job_id: VOCAL-ONE-CPU-001
+state: COMPLETED
+priority: 15
+track:
+  id: VOCAL_ONE_FORMAL
+  path: research/plugins/vocal-one
+research_question: What is the measured reference implementation cost and callback
+  timing across sample-rate/block-size configurations?
+hypothesis: The reference candidate will satisfy all predeclared checks within this
+  bounded pilot.
+counter_hypotheses:
+- Candidate fails at least one fixed quantitative criterion.
+- The pilot has insufficient coverage to justify wider testing.
+baseline:
+- identity_reference
+variants:
+- portable_reference_chain
+metrics:
+- complete_matrix
+- finite_timing
+- finite_audio
+- sample_count
+acceptance:
+- All named executable checks pass; reference experiment only.
+rejection:
+- Any named executable check fails; preserve negative evidence.
+max_runs: 1
+timeout_minutes: 3
+random_seed: 403
+reproduction_conditions:
+  execution_mode: bounded_reference_only
+  network_required: false
+  raw_audio_required: false
+  raw_audio_persisted: false
+  product_adoption_gates:
+  - REAL_VOCAL_LEVEL_MATCHED_AB
+  - CUBASE_PRO_14
+  - PLUGINVAL
+  - STEINBERG_VALIDATOR
+  - PRODUCT_ADOPTION
+  - FINAL_RELEASE
+experiment_adapter: vocal_one_cpu_v1
+allowed_operations:
+- deterministic_reference_processing
+- derived_json_output
+prohibited_operations:
+- arbitrary_shell
+- network_read
+- network_write
+- raw_audio_persist
+- product_repo_write
+- main_push
+- confidence_change
+- current_stage_change
+- product_release
+knowledge_candidate:
+  claim: What is the measured reference implementation cost and callback timing across
+    sample-rate/block-size configurations?
+  evidence_type: HYPOTHESIS
+  scope: Bounded reference pilot; no actual product or perceptual validation.
+  promotion_requested: HYPOTHESIS
+rejection_record:
+  reason: Preserve all failed fixed criteria.
+  retained_findings:
+  - All per-case metrics and failed gates.
+  reusable_findings:
+  - Baseline and candidate share declared test conditions.
+  revisit_if:
+  - Materially different experiment or candidate justified by negative evidence.
+  scope: Reference pilot only.
+lineage:
+  supersedes: []
+  related_jobs:
+  - VOCAL-ONE-CONTROL-INTERACTION-001
+  related_decisions: []
+latest_run: gha-47136231025-1

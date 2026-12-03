@@ -1,0 +1,17 @@
+{
+  "baseline": [
+    "compress_then_eq"
+  ],
+  "experiment_adapter": "vocal_one_eq_order_v1",
+  "job_file": "research/jobs/queued/VOCAL-ONE-EQ-ORDER-001.yaml",
+  "metrics": [
+    "complete_matrix",
+    "finite",
+    "rumble_attenuation",
+    "body_preservation",
+    "no_peak_regression"
+  ],
+  "variants": [
+    "eq_then_compress"
+  ]
+}

@@ -1,0 +1,7 @@
+claim: Periodic ideal passband projection can diagnose alias sensitivity of an explicitly
+  defined nonlinear proxy.
+evidence_type: HYPOTHESIS
+scope: Memoryless mathematical proxy only; not a deployable filter, hardware fidelity,
+  real vocal, CPU or product DSP result.
+source_run: research/runs/UA610-CLOUD-PERIODIC-ALIAS-001/gha-47136004932-1
+promotion_requested: HYPOTHESIS

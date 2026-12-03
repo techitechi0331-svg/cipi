@@ -1,0 +1,147 @@
+schema_version: '1.0'
+brief_version: '1.0'
+brief_id: UA610-CLOUD-PERIODIC-ALIAS-001:gha-47136004932-1:review-brief-v1
+job_id: UA610-CLOUD-PERIODIC-ALIAS-001
+run_id: gha-47136004932-1
+source_run: research/runs/UA610-CLOUD-PERIODIC-ALIAS-001/gha-47136004932-1
+route: CONTINUE_RESEARCH
+candidate_class: RESEARCH_MORE
+triage_path: research/reviews/UA610-CLOUD-PERIODIC-ALIAS-001/gha-47136004932-1-triage.yaml
+triage_id: UA610-CLOUD-PERIODIC-ALIAS-001:gha-47136004932-1:triage-v1
+job_path: research/jobs/completed/UA610-CLOUD-PERIODIC-ALIAS-001.yaml
+research_question: Does bounded oversampling of a memoryless asymmetric nonlinear
+  proxy reduce periodic in-band alias error compared with direct sampling?
+hypothesis: Ideal periodic bandlimited projection of the 8x proxy yields lower alias
+  error against the fixed 64x reference.
+counter_hypotheses:
+- At least one shape/level/frequency combination regresses.
+- The identity negative control fails.
+acceptance_criteria:
+- Complete 27-case matrix and all errors finite/nonnegative.
+- Identity control error below 1e-22.
+- 8x does not regress relative to direct sampling beyond 1e-14.
+- For native error above 1e-8, 8x error is at most 10% of native plus 1e-14.
+- All zero-input transfer values below 1e-15.
+rejection_criteria:
+- Any declared gate fails; preserve all negative evidence.
+manifest_summary:
+  result: COMPLETED
+  acceptance_met: true
+  rejection_triggered: false
+  triggered_criteria: []
+  source_commit: e28ea7f5125eb951fc09ddca27b5366adb9eb6a6
+  worker_version: cipi-research-worker/0.2
+metric_snapshot:
+- path: actual_product_dsp_executed
+  value: false
+- path: checks.complete_matrix
+  value: true
+- path: checks.eightfold_not_worse_than_native
+  value: true
+- path: checks.finite_nonnegative_errors
+  value: true
+- path: checks.identity_negative_control
+  value: true
+- path: checks.stress_improvement
+  value: true
+- path: checks.zero_transfer
+  value: true
+- path: cpu_or_latency_measured
+  value: false
+- path: evidence_boundary
+  value: PERIODIC_IDEAL_PASSBAND_PROXY_ONLY
+- path: hardware_reference_measured
+  value: false
+- path: identity_error
+  value: 4.308206694357807e-30
+- path: note
+  value: Fourier projection is an ideal periodic bandlimit oracle. It is not a deployable
+    resampler. Nyquist bin excluded for all arms.
+- path: real_audio_measured
+  value: false
+- path: reference_factor
+  value: 64
+- path: rows[0].amplitude
+  value: 0.1
+- path: rows[0].bias
+  value: 0.0
+- path: rows[0].dc
+  value: 1.655978843965831e-19
+- path: rows[0].drive
+  value: 1.0
+- path: rows[0].fundamental_fraction_of_rate
+  value: 0.046875
+- path: rows[0].h1
+  value: 0.049875415196334254
+- path: rows[0].h2_over_h1
+  value: 5.365034538604742e-18
+- path: rows[0].relative_alias_error_power.1
+  value: 9.012594025650457e-30
+- path: rows[0].relative_alias_error_power.2
+  value: 3.0025219635159525e-30
+- path: rows[0].relative_alias_error_power.4
+  value: 1.3478766103884176e-30
+- path: rows[0].relative_alias_error_power.8
+  value: 3.5951988397745506e-31
+- path: rows[1].amplitude
+  value: 0.1
+- path: rows[1].bias
+  value: 0.0
+- path: rows[1].dc
+  value: 4.643755407464569e-20
+- path: rows[1].drive
+  value: 2.0
+- path: rows[1].fundamental_fraction_of_rate
+  value: 0.046875
+- path: rows[1].h1
+  value: 0.04950657357982952
+- path: rows[1].h2_over_h1
+  value: 2.8760901479656912e-18
+knowledge_candidate:
+  claim: Periodic ideal passband projection can diagnose alias sensitivity of an explicitly
+    defined nonlinear proxy.
+  evidence_type: HYPOTHESIS
+  scope: Memoryless mathematical proxy only; not a deployable filter, hardware fidelity,
+    real vocal, CPU or product DSP result.
+  promotion_requested: HYPOTHESIS
+source_proposal:
+  decision_id: UA610-CLOUD-PERIODIC-ALIAS-001:gha-47136004932-1:auto
+  decision: ITERATE
+  rationale: The declared acceptance gate passed. Automation records evidence but
+    does not promote knowledge or finalize product decisions.
+  review_gaps: []
+  retained_findings:
+  - The complete accepted run evidence is retained; passing an experiment gate does
+    not itself promote shared knowledge.
+  reusable_findings: []
+  revisit_if: []
+confirmed_review: null
+required_human_gates: []
+downstream_gate_signals:
+- Full-phrase level-matched real-vocal AB is pending. Pinned CC BY 4.0 VocalSet female/male
+  sustained-vowel sources and both technical renders completed in run 44716882636,
+  but blind-listening copy failed due PowerShell here-string parsing; fix commit daef2ecfac0f19fe7359d8edbe904ac6bca9de97
+  is under Windows retest in run 44722555725. Blind artifacts and full-phrase listening
+  remain unconfirmed.
+- Windows VST3/Cubase Pro 14 RC validation is pending.
+- Final shortlist profile is not locked; refreshed solver-corrected measurements now
+  require level-matched vocal comparison.
+- Final perceptual audio_ab closure requires licensed full-phrase real vocals and
+  human listening; the earlier Wikimedia HTTP 429 source has been replaced for a limited
+  technical vowel-screen with pinned CC BY 4.0 VocalSet inputs. The vowel-screen alone
+  cannot close the full-phrase human listening gate.
+- Cubase Pro 14 validation ultimately requires the user-side Windows host run and
+  must remain unconfirmed until performed.
+allowed_review_actions:
+- ITERATE
+- ARCHIVE
+required_precision_checks:
+- Evidence integrity and source-run provenance are intact.
+- Acceptance/rejection criteria were declared before interpreting the result.
+- Negative or contradictory evidence has not been omitted.
+- The proposed decision stays inside the measured scope.
+- Reusable findings are separated from product-specific calibration.
+- Human-only listening/Cubase/host gates remain open unless explicitly completed.
+- No product release claim is inferred from a research knowledge decision.
+automatic_final_decision: false
+immutable: true

@@ -5,12 +5,12 @@
 - Next scheduler action: **IDLE**
 - Local READY job: **-**
 - Claimed evidence branches: **0**
-- Local blocked / dependency-blocked / human-gate-blocked: **0 / 1 / 1**
+- Local blocked / dependency-blocked / human-gate-blocked: **0 / 1 / 2**
 - Cross-Repo enabled: **YES**
 - Cross-Repo blocked reason: **-**
 - Cross-Repo queued / dispatched / failed / quarantined: **2 / 0 / 29 / 0**
 - Runner/dispatch alerts: **0**
-- Declared human-gate jobs: **2**
+- Declared human-gate jobs: **3**
 
 ## Autonomous Research Bridge
 
@@ -35,3 +35,4 @@
 
 - `VIRTUAL-GUITAR-MIC-INTEGRATION-001` — REAL_AUDIO_AB; FINAL_MIC_INTEGRATION_ADOPTION
 - `VIRTUAL-GUITAR-PICKUP-ELECTRONICS-INTEGRATION-STRAT-001` — FINAL_SUBJECTIVE_PICKUP_TONE; REAL_DI_AB; PRODUCT_ADOPTION_DECISION
+- `VOCAL-ONE-CONTROL-INTERACTION-001` — Real-vocal level-matched listening before product adoption.; Cubase Pro 14, pluginval and release validation remain mandatory.

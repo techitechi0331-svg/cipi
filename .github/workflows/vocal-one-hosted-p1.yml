@@ -23,7 +23,7 @@ jobs:
         uses: actions/checkout@v4
         with:
           repository: techitechi0331-svg/Vocal-ONE
-          ref: fdabae383d359a8c945772e626b9bd444a643a6a
+          ref: 8bf289d5214898612281699fd0353d7531c124bc
           token: ${{ secrets.CIPI_CROSS_REPO_TOKEN }}
           path: vocal-one
           persist-credentials: false
@@ -31,7 +31,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          test "$(git -C vocal-one rev-parse HEAD)" = "fdabae383d359a8c945772e626b9bd444a643a6a"
+          test "$(git -C vocal-one rev-parse HEAD)" = "8bf289d5214898612281699fd0353d7531c124bc"
           d="$RUNNER_TEMP/vocal-one-p1"
           mkdir -p "$d"
           trap 'rm -rf -- "$d"' EXIT
@@ -41,7 +41,7 @@ jobs:
           if ! cmake --build "$d/build" --parallel 2 >"$d/build.log" 2>&1; then
             echo "Portable compilation failed (private diagnostics withheld)"; exit 1
           fi
-          for test in vocal_one_core_tests vocal_one_mix_foundation_tests; do
+          for test in vocal_one_core_tests vocal_one_mix_foundation_tests vocal_one_mix_control_tests; do
             if ! ctest --test-dir "$d/build" -R "^$test$" --no-tests=error >"$d/test.log" 2>&1; then
               echo "$test: FAIL (private diagnostics withheld)"; exit 1
             fi

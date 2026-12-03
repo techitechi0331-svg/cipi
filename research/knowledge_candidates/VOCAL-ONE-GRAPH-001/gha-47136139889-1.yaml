@@ -1,0 +1,6 @@
+claim: Does explicit delay compensation recover sample alignment of a parallel path,
+  including variable callback sizes and reset?
+evidence_type: HYPOTHESIS
+scope: Bounded reference pilot; no actual product or perceptual validation.
+source_run: research/runs/VOCAL-ONE-GRAPH-001/gha-47136139889-1
+promotion_requested: HYPOTHESIS

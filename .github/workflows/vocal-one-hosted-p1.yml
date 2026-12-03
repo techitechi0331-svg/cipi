@@ -23,7 +23,7 @@ jobs:
         uses: actions/checkout@v4
         with:
           repository: techitechi0331-svg/Vocal-ONE
-          ref: 8bf289d5214898612281699fd0353d7531c124bc
+          ref: b1cb74ed2cc7352ba30ea0ebe9d64b2657a591bb
           token: ${{ secrets.CIPI_CROSS_REPO_TOKEN }}
           path: vocal-one
           persist-credentials: false
@@ -31,7 +31,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          test "$(git -C vocal-one rev-parse HEAD)" = "8bf289d5214898612281699fd0353d7531c124bc"
+          test "$(git -C vocal-one rev-parse HEAD)" = "b1cb74ed2cc7352ba30ea0ebe9d64b2657a591bb"
           d="$RUNNER_TEMP/vocal-one-p1"
           mkdir -p "$d"
           trap 'rm -rf -- "$d"' EXIT

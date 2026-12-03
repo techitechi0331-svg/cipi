@@ -325,6 +325,43 @@ repositories:
     runner_class: self-hosted
     runner_wait_minutes: 20
     workflows:
+      # Dedicated math-only Linux lane; never dispatch the Windows research job here.
+      vocal_one_hosted:
+        file: vocal-one-hosted-research.yml
+        dispatch: true
+        monitor: true
+        runner_class: github-hosted
+        artifact_ingest: metadata_and_text
+        auto_retry_transient: false
+        max_retries: 0
+        allowed_inputs:
+          - seed
+          - cipi_context_json
+          - population
+          - generations
+          - max_candidates
+          - max_runtime_seconds
+          - stage2_limit
+          - stage2_archive_limit
+          - stage2_epsilon_range_fraction
+          - stage2_epsilon_spread_multiplier
+          - stage3_limit
+          - workers
+          - preflight_mode
+        required_inputs:
+          - seed
+          - cipi_context_json
+          - population
+          - generations
+          - max_candidates
+          - max_runtime_seconds
+          - stage2_limit
+          - stage2_archive_limit
+          - stage2_epsilon_range_fraction
+          - stage2_epsilon_spread_multiplier
+          - stage3_limit
+          - workers
+          - preflight_mode
       research:
         file: melon-research.yml
         dispatch: true

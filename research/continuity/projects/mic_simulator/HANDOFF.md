@@ -2,8 +2,8 @@
 
 - Authority: **CONTEXT_RECONSTRUCTION_ONLY**
 - Freshness: **FRESH**
-- CIPI source commit: 39899d23a871abf53e8780bd1bc4f99032d1dfc1
-- Source-state digest: 59cf1e947766e024b2fb0398ed39cba2c1e0497530ebd9affe6f0d8344166f35
+- CIPI source commit: e28ea7f5125eb951fc09ddca27b5366adb9eb6a6
+- Source-state digest: 7854fe3fb2117a278b3ce4120cab7ab0361b0c1381c8c1c13c4468710324a1f4
 - Product: techitechi0331-svg/mic_simulator@main
 - Product commit: e6fb153ce49f012da9d7373bec154120450970d6
 

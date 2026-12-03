@@ -2,10 +2,10 @@
 
 - Authority: **CONTEXT_RECONSTRUCTION_ONLY**
 - Freshness: **FRESH**
-- CIPI source commit: 39899d23a871abf53e8780bd1bc4f99032d1dfc1
-- Source-state digest: 319fd6a82825a219b7c8234bc3348d3e53dccaa23aff5dd62add5db1d31e5bb8
+- CIPI source commit: e28ea7f5125eb951fc09ddca27b5366adb9eb6a6
+- Source-state digest: cd1c066de8ee1f0cea388f8233ccca4c1d9c33b3ebfaad90552f787d4ff6c2b0
 - Product: techitechi0331-svg/cipi@main
-- Product commit: 1940a9b78e1457de44d3e065984b457db0fb530c
+- Product commit: 68a57f77e80427b9d309711677cb2a31839d5f98
 
 ## Current position
 - Phase: **BLOCKED**

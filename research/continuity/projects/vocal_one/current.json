@@ -3,23 +3,14 @@
   "blocked": [],
   "cipi_ref": {
     "branch": "main",
-    "commit_sha": "39899d23a871abf53e8780bd1bc4f99032d1dfc1",
+    "commit_sha": "e28ea7f5125eb951fc09ddca27b5366adb9eb6a6",
     "freshness_basis": "source_state_digest"
   },
   "conflicts": [],
   "freshness": "STALE",
-  "generated_at": "2026-12-04T00:08:02+09:00",
-  "generation_id": "3f19b840f536a25761123019",
+  "generated_at": "2026-12-04T00:13:43+09:00",
+  "generation_id": "3beebf1fcae3a6e4fa1cd01b",
   "human_gates": [
-    {
-      "blocking": true,
-      "gates": [
-        "Cubase Pro 14, pluginval and release validation remain mandatory.",
-        "Real-vocal level-matched listening before product adoption."
-      ],
-      "job_id": "VOCAL-ONE-CONTROL-INTERACTION-001",
-      "source": "RESEARCH_JOB"
-    },
     {
       "blocking": true,
       "gates": [
@@ -50,6 +41,20 @@
   },
   "project_id": "vocal_one",
   "ready": [
+    {
+      "classification": "READY",
+      "current_human_gates": [],
+      "declared_human_gates": [],
+      "depends_on_jobs": [],
+      "job_id": "VOCAL-ONE-CONTROL-INTERACTION-001",
+      "path": "research/jobs/queued/VOCAL-ONE-CONTROL-INTERACTION-001.yaml",
+      "priority": 20,
+      "research_question": "Can a compressor-aware rider target improve body-level tracking without extra safety regressions versus an independent rider in a synthetic cascade?",
+      "resolved_human_gates": [],
+      "state": "QUEUED",
+      "unresolved_dependencies": [],
+      "unresolved_human_gates": []
+    },
     {
       "classification": "READY",
       "current_human_gates": [],
@@ -138,8 +143,7 @@
     "can_autonomously_resume": false,
     "can_resume": false,
     "human_gates": [
-      "VOCAL-ONE-P0-BYPASS-001",
-      "VOCAL-ONE-CONTROL-INTERACTION-001"
+      "VOCAL-ONE-P0-BYPASS-001"
     ],
     "must_not_repeat": [],
     "recommended_action": "REFRESH_PRODUCT_REF",
@@ -173,7 +177,7 @@
     {
       "path": "research/health/automation-status.json",
       "repository": "techitechi0331-svg/cipi",
-      "sha256": "c60ee54014b355baa7f8db8a3362e954c22029b41c4a79645704e21f33681cfd",
+      "sha256": "c5ac3dc72e894688a54f377e6b3b32aef17feafc0d2869f1827926539b8325cf",
       "source_type": "AUTOMATION_HEALTH"
     },
     {
@@ -193,7 +197,7 @@
       "kind": "directory_index",
       "path": "research/jobs/queued",
       "repository": "techitechi0331-svg/cipi",
-      "sha256": "1faaa61b908cb0c603cbaa6fcf2b2e9effabff97bd4d99f3eedb6098a7287d3b",
+      "sha256": "d2fafb4161cc3c0f5e00d4835608377135a7289a9de84c87a13b027f1bf5ba76",
       "source_type": "CIPI_DIRECTORY_INDEX"
     },
     {
@@ -240,7 +244,7 @@
       "source_type": "CIPI_DIRECTORY_INDEX"
     }
   ],
-  "source_state_digest": "031fb08896d9c57afec4dcdeec0933e2ba7a3e13330503d056dd9fbc6d6248ce",
+  "source_state_digest": "e62c710d791ee6b97cc86896c23dc3f6848bb806d0b65f243d29d9b1b0060013",
   "unresolved_questions": [
     "Can a compressor-aware rider target improve body-level tracking without extra safety regressions versus an independent rider in a synthetic cascade?",
     "Does source-informed corrective EQ before compression reduce injected rumble and compressor disturbance versus compression-first?",
@@ -251,8 +255,8 @@
   ],
   "work": {
     "blocked_count": 0,
-    "human_gate_count": 2,
+    "human_gate_count": 1,
     "queued_job_count": 6,
-    "ready_count": 5
+    "ready_count": 6
   }
 }

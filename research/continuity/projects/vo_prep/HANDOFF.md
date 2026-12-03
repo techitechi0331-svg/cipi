@@ -2,8 +2,8 @@
 
 - Authority: **CONTEXT_RECONSTRUCTION_ONLY**
 - Freshness: **FRESH**
-- CIPI source commit: 39899d23a871abf53e8780bd1bc4f99032d1dfc1
-- Source-state digest: b815f5bb43411cd50f50116193ab43887eb61a232c650d3111caa43b79c5eedf
+- CIPI source commit: e28ea7f5125eb951fc09ddca27b5366adb9eb6a6
+- Source-state digest: 0a5e2cd66199df054349b44f13c612c62e95bbd68598ea13de5b1ca876eb298a
 - Product: techitechi0331-svg/Vo.Prep@main
 - Product commit: ef9e577b6c355e34ae68a5cfb5fecf4fd8cfadf6
 

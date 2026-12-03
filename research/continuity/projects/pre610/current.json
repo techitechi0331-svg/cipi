@@ -3,13 +3,13 @@
   "blocked": [],
   "cipi_ref": {
     "branch": "main",
-    "commit_sha": "39899d23a871abf53e8780bd1bc4f99032d1dfc1",
+    "commit_sha": "e28ea7f5125eb951fc09ddca27b5366adb9eb6a6",
     "freshness_basis": "source_state_digest"
   },
   "conflicts": [],
   "freshness": "FRESH",
-  "generated_at": "2026-12-04T00:08:02+09:00",
-  "generation_id": "0070a0211374688823e3a271",
+  "generated_at": "2026-12-04T00:13:43+09:00",
+  "generation_id": "f31e077d829a5225c36bc632",
   "human_gates": [],
   "latest_decision_refs": [
     {
@@ -23,7 +23,7 @@
       "review_status": "CONFIRMED"
     }
   ],
-  "phase": "IDLE",
+  "phase": "AUTO_READY",
   "product_ref": {
     "commit_sha": "ff7ff61a3eca92a60074cf562498372a26956dc6",
     "ref": "main",
@@ -31,7 +31,22 @@
     "verification": "VERIFIED"
   },
   "project_id": "pre610",
-  "ready": [],
+  "ready": [
+    {
+      "classification": "READY",
+      "current_human_gates": [],
+      "declared_human_gates": [],
+      "depends_on_jobs": [],
+      "job_id": "UA610-CLOUD-PERIODIC-ALIAS-001",
+      "path": "research/jobs/queued/UA610-CLOUD-PERIODIC-ALIAS-001.yaml",
+      "priority": 19,
+      "research_question": "Does bounded oversampling of a memoryless asymmetric nonlinear proxy reduce periodic in-band alias error compared with direct sampling?",
+      "resolved_human_gates": [],
+      "state": "QUEUED",
+      "unresolved_dependencies": [],
+      "unresolved_human_gates": []
+    }
+  ],
   "rejected_refs": [
     {
       "authority": "ASSISTANT_REVIEW",
@@ -58,17 +73,17 @@
   },
   "resume_contract": {
     "blocked_dependencies": [],
-    "can_autonomously_resume": false,
+    "can_autonomously_resume": true,
     "can_resume": true,
     "human_gates": [],
     "must_not_repeat": [
       "VOCAL-RESONANCE-R12-RAW-PATCH-001"
     ],
-    "recommended_action": "NO_READY_WORK",
+    "recommended_action": "UA610-CLOUD-PERIODIC-ALIAS-001",
     "required_context": [
       "research/decisions/VOCAL-RESONANCE-R12-RAW-PATCH-001/gha-36200636072-1-review.yaml"
     ],
-    "resume_mode": "IDLE"
+    "resume_mode": "AUTO_READY"
   },
   "review_refs": [],
   "schema_version": "1.0",
@@ -95,7 +110,7 @@
     {
       "path": "research/health/automation-status.json",
       "repository": "techitechi0331-svg/cipi",
-      "sha256": "c60ee54014b355baa7f8db8a3362e954c22029b41c4a79645704e21f33681cfd",
+      "sha256": "c5ac3dc72e894688a54f377e6b3b32aef17feafc0d2869f1827926539b8325cf",
       "source_type": "AUTOMATION_HEALTH"
     },
     {
@@ -115,8 +130,14 @@
       "kind": "directory_index",
       "path": "research/jobs/queued",
       "repository": "techitechi0331-svg/cipi",
-      "sha256": "1faaa61b908cb0c603cbaa6fcf2b2e9effabff97bd4d99f3eedb6098a7287d3b",
+      "sha256": "d2fafb4161cc3c0f5e00d4835608377135a7289a9de84c87a13b027f1bf5ba76",
       "source_type": "CIPI_DIRECTORY_INDEX"
+    },
+    {
+      "path": "research/jobs/queued/UA610-CLOUD-PERIODIC-ALIAS-001.yaml",
+      "repository": "techitechi0331-svg/cipi",
+      "sha256": "cd80fbc960e45bc43c3e7b93ce9ef06d1e2f2ae20fa420b89c2401c09d972230",
+      "source_type": "RESEARCH_JOB"
     },
     {
       "kind": "directory_index",
@@ -126,12 +147,14 @@
       "source_type": "CIPI_DIRECTORY_INDEX"
     }
   ],
-  "source_state_digest": "59b11616745bd1b12da4ea9b81761c91199e67820f70d74498ad1000e13e0157",
-  "unresolved_questions": [],
+  "source_state_digest": "a4b4aa8ce4ac2df963e1d604ec4ad6c3df810632a2b19f0aabb247c9d76c986b",
+  "unresolved_questions": [
+    "Does bounded oversampling of a memoryless asymmetric nonlinear proxy reduce periodic in-band alias error compared with direct sampling?"
+  ],
   "work": {
     "blocked_count": 0,
     "human_gate_count": 0,
-    "queued_job_count": 0,
-    "ready_count": 0
+    "queued_job_count": 1,
+    "ready_count": 1
   }
 }

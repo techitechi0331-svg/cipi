@@ -2,8 +2,8 @@
 
 - Authority: **CONTEXT_RECONSTRUCTION_ONLY**
 - Freshness: **STALE**
-- CIPI source commit: 39899d23a871abf53e8780bd1bc4f99032d1dfc1
-- Source-state digest: 031fb08896d9c57afec4dcdeec0933e2ba7a3e13330503d056dd9fbc6d6248ce
+- CIPI source commit: e28ea7f5125eb951fc09ddca27b5366adb9eb6a6
+- Source-state digest: e62c710d791ee6b97cc86896c23dc3f6848bb806d0b65f243d29d9b1b0060013
 - Product: techitechi0331-svg/Vocal-ONE@main
 - Product commit: UNVERIFIED
 
@@ -14,6 +14,7 @@
 - Recommended action: REFRESH_PRODUCT_REF
 
 ## READY
+- VOCAL-ONE-CONTROL-INTERACTION-001 — READY
 - VOCAL-ONE-EQ-ORDER-001 — READY
 - VOCAL-ONE-AUTOMIX-001 — READY
 - VOCAL-ONE-GRAPH-001 — READY
@@ -24,7 +25,6 @@
 - none
 
 ## Human gates
-- VOCAL-ONE-CONTROL-INTERACTION-001: Cubase Pro 14, pluginval and release validation remain mandatory., Real-vocal level-matched listening before product adoption.
 - VOCAL-ONE-P0-BYPASS-001: HUMAN_GATE
 
 ## Must not repeat

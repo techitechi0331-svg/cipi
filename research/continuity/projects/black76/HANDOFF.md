@@ -2,8 +2,8 @@
 
 - Authority: **CONTEXT_RECONSTRUCTION_ONLY**
 - Freshness: **FRESH**
-- CIPI source commit: 39899d23a871abf53e8780bd1bc4f99032d1dfc1
-- Source-state digest: 370f690a54442f151ed34071520c2c868021b9519b71a3782a437428de062386
+- CIPI source commit: e28ea7f5125eb951fc09ddca27b5366adb9eb6a6
+- Source-state digest: 3136ed7a9e30e7870863740927d9709908f94802cf09858bc6c2f52473c6b4f8
 - Product: techitechi0331-svg/76blackCompressor@main
 - Product commit: d06c8f0c226261ea131f7a99f3244f8cc49ca0d2
 

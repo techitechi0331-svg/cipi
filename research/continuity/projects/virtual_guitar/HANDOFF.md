@@ -2,8 +2,8 @@
 
 - Authority: **CONTEXT_RECONSTRUCTION_ONLY**
 - Freshness: **FRESH**
-- CIPI source commit: 39899d23a871abf53e8780bd1bc4f99032d1dfc1
-- Source-state digest: 908e1eac9d1c7c168bf6e87d1b4183a12a47d308397b13fe5aaa5e48c122d77a
+- CIPI source commit: e28ea7f5125eb951fc09ddca27b5366adb9eb6a6
+- Source-state digest: b1874b8275e6711102f3dc791f4e1b8b68ad6a1fa51bc95cf001a9267ae0bddb
 - Product: techitechi0331-svg/virtual-guitar@main
 - Product commit: bd26a0556fb501228b4551f61f6a8e760a14455b
 

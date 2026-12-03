@@ -6,7 +6,7 @@
     "INVALID": 0,
     "STALE": 1
   },
-  "generated_at": "2026-12-04T00:08:02+09:00",
+  "generated_at": "2026-12-04T00:13:43+09:00",
   "project_count": 19,
   "projects": [
     {
@@ -59,9 +59,9 @@
     },
     {
       "freshness": "FRESH",
-      "phase": "IDLE",
+      "phase": "AUTO_READY",
       "project_id": "pre610",
-      "recommended_action": "NO_READY_WORK"
+      "recommended_action": "UA610-CLOUD-PERIODIC-ALIAS-001"
     },
     {
       "freshness": "FRESH",

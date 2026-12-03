@@ -2,8 +2,8 @@
 
 - Authority: **CONTEXT_RECONSTRUCTION_ONLY**
 - Freshness: **FRESH**
-- CIPI source commit: 39899d23a871abf53e8780bd1bc4f99032d1dfc1
-- Source-state digest: d5efe09b1759c90b7754e31f5cb9e6533630a820db66fe2555b9093c444fdff7
+- CIPI source commit: e28ea7f5125eb951fc09ddca27b5366adb9eb6a6
+- Source-state digest: 5907c403f716a85b8b21522b4f99dd064397f4d86804299fb549bd38827eeab5
 - Product: techitechi0331-svg/vocal_rider@main
 - Product commit: 48ac902a5b03374fc6a921d7844a6402d87f2313
 

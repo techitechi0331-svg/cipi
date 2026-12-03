@@ -37,13 +37,13 @@
   ],
   "cipi_ref": {
     "branch": "main",
-    "commit_sha": "7c6cdcdaa564fb3cf6784128b8e9ba8d132ba0da",
+    "commit_sha": "39899d23a871abf53e8780bd1bc4f99032d1dfc1",
     "freshness_basis": "source_state_digest"
   },
   "conflicts": [],
   "freshness": "FRESH",
-  "generated_at": "2026-12-03T23:53:30+09:00",
-  "generation_id": "37c8e122250d19c8a12bb64f",
+  "generated_at": "2026-12-04T00:08:02+09:00",
+  "generation_id": "63bcdc15dab22eaf7f2f497d",
   "human_gates": [
     {
       "blocking": false,
@@ -69,7 +69,7 @@
   ],
   "phase": "BLOCKED",
   "product_ref": {
-    "commit_sha": "66a2292eeb3af8066f20702e8d40f624df154ea8",
+    "commit_sha": "1940a9b78e1457de44d3e065984b457db0fb530c",
     "ref": "main",
     "repository": "techitechi0331-svg/cipi",
     "verification": "VERIFIED"
@@ -139,7 +139,7 @@
     {
       "path": "research/health/automation-status.json",
       "repository": "techitechi0331-svg/cipi",
-      "sha256": "0584e0f34970c8f7115fb82af33a531fae10aa7acfae802eb385b264a96fe601",
+      "sha256": "c60ee54014b355baa7f8db8a3362e954c22029b41c4a79645704e21f33681cfd",
       "source_type": "AUTOMATION_HEALTH"
     },
     {
@@ -159,7 +159,7 @@
       "kind": "directory_index",
       "path": "research/jobs/queued",
       "repository": "techitechi0331-svg/cipi",
-      "sha256": "70a6f32e42c5c2341ba57c940b7e7a47f10379990d49cbb92fd3264ea1196983",
+      "sha256": "1faaa61b908cb0c603cbaa6fcf2b2e9effabff97bd4d99f3eedb6098a7287d3b",
       "source_type": "CIPI_DIRECTORY_INDEX"
     },
     {
@@ -176,7 +176,7 @@
       "source_type": "CIPI_DIRECTORY_INDEX"
     }
   ],
-  "source_state_digest": "57e28c990af57bea422fa074d13956ea23f119e2acd874622b93e22bfb46c356",
+  "source_state_digest": "319fd6a82825a219b7c8234bc3348d3e53dccaa23aff5dd62add5db1d31e5bb8",
   "unresolved_questions": [
     "After the Cabinet/Speaker output boundary and the independent Mic Simulator contract, validation, and CIPI Integration Candidate have converged, can Virtual Guitar integrate the external Mic Engine through a versioned optional boundary without coupling to its internals or regressing existing guitar behavior?"
   ],

@@ -2,8 +2,8 @@
 
 - Authority: **CONTEXT_RECONSTRUCTION_ONLY**
 - Freshness: **STALE**
-- CIPI source commit: 7c6cdcdaa564fb3cf6784128b8e9ba8d132ba0da
-- Source-state digest: 7e59bde6ed5cf6eb5a4323f1ccbacded9f87ab117daf59316cbc7a80d9ad5704
+- CIPI source commit: 39899d23a871abf53e8780bd1bc4f99032d1dfc1
+- Source-state digest: 031fb08896d9c57afec4dcdeec0933e2ba7a3e13330503d056dd9fbc6d6248ce
 - Product: techitechi0331-svg/Vocal-ONE@main
 - Product commit: UNVERIFIED
 
@@ -14,7 +14,11 @@
 - Recommended action: REFRESH_PRODUCT_REF
 
 ## READY
-- none
+- VOCAL-ONE-EQ-ORDER-001 — READY
+- VOCAL-ONE-AUTOMIX-001 — READY
+- VOCAL-ONE-GRAPH-001 — READY
+- VOCAL-ONE-CPU-001 — READY
+- VOCAL-ONE-REAL-VOCAL-001 — READY
 
 ## BLOCKED
 - none
@@ -31,6 +35,11 @@
 
 ## Unresolved questions
 - Can a compressor-aware rider target improve body-level tracking without extra safety regressions versus an independent rider in a synthetic cascade?
+- Does source-informed corrective EQ before compression reduce injected rumble and compressor disturbance versus compression-first?
+- Can bounded feature-driven gain and compression improve synthetic vocal level stability compared with a fixed manual baseline without clipping?
+- Does explicit delay compensation recover sample alignment of a parallel path, including variable callback sizes and reset?
+- What is the measured reference implementation cost and callback timing across sample-rate/block-size configurations?
+- Does the frozen reference auto gain improve objective sustained-vowel level error on a small licensed real-vocal cohort without peak regression?
 
 ## Re-entry rule
 Validate schema, source-state digest, product ref, Human Gates, and READY/BLOCKED state before acting.

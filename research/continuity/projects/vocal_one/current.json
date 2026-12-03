@@ -3,13 +3,13 @@
   "blocked": [],
   "cipi_ref": {
     "branch": "main",
-    "commit_sha": "7c6cdcdaa564fb3cf6784128b8e9ba8d132ba0da",
+    "commit_sha": "39899d23a871abf53e8780bd1bc4f99032d1dfc1",
     "freshness_basis": "source_state_digest"
   },
   "conflicts": [],
   "freshness": "STALE",
-  "generated_at": "2026-12-03T23:53:30+09:00",
-  "generation_id": "66bee42846d66c5bad2ef8fc",
+  "generated_at": "2026-12-04T00:08:02+09:00",
+  "generation_id": "3f19b840f536a25761123019",
   "human_gates": [
     {
       "blocking": true,
@@ -49,7 +49,78 @@
     "verification": "UNVERIFIED"
   },
   "project_id": "vocal_one",
-  "ready": [],
+  "ready": [
+    {
+      "classification": "READY",
+      "current_human_gates": [],
+      "declared_human_gates": [],
+      "depends_on_jobs": [],
+      "job_id": "VOCAL-ONE-EQ-ORDER-001",
+      "path": "research/jobs/queued/VOCAL-ONE-EQ-ORDER-001.yaml",
+      "priority": 18,
+      "research_question": "Does source-informed corrective EQ before compression reduce injected rumble and compressor disturbance versus compression-first?",
+      "resolved_human_gates": [],
+      "state": "QUEUED",
+      "unresolved_dependencies": [],
+      "unresolved_human_gates": []
+    },
+    {
+      "classification": "READY",
+      "current_human_gates": [],
+      "declared_human_gates": [],
+      "depends_on_jobs": [],
+      "job_id": "VOCAL-ONE-AUTOMIX-001",
+      "path": "research/jobs/queued/VOCAL-ONE-AUTOMIX-001.yaml",
+      "priority": 17,
+      "research_question": "Can bounded feature-driven gain and compression improve synthetic vocal level stability compared with a fixed manual baseline without clipping?",
+      "resolved_human_gates": [],
+      "state": "QUEUED",
+      "unresolved_dependencies": [],
+      "unresolved_human_gates": []
+    },
+    {
+      "classification": "READY",
+      "current_human_gates": [],
+      "declared_human_gates": [],
+      "depends_on_jobs": [],
+      "job_id": "VOCAL-ONE-GRAPH-001",
+      "path": "research/jobs/queued/VOCAL-ONE-GRAPH-001.yaml",
+      "priority": 16,
+      "research_question": "Does explicit delay compensation recover sample alignment of a parallel path, including variable callback sizes and reset?",
+      "resolved_human_gates": [],
+      "state": "QUEUED",
+      "unresolved_dependencies": [],
+      "unresolved_human_gates": []
+    },
+    {
+      "classification": "READY",
+      "current_human_gates": [],
+      "declared_human_gates": [],
+      "depends_on_jobs": [],
+      "job_id": "VOCAL-ONE-CPU-001",
+      "path": "research/jobs/queued/VOCAL-ONE-CPU-001.yaml",
+      "priority": 15,
+      "research_question": "What is the measured reference implementation cost and callback timing across sample-rate/block-size configurations?",
+      "resolved_human_gates": [],
+      "state": "QUEUED",
+      "unresolved_dependencies": [],
+      "unresolved_human_gates": []
+    },
+    {
+      "classification": "READY",
+      "current_human_gates": [],
+      "declared_human_gates": [],
+      "depends_on_jobs": [],
+      "job_id": "VOCAL-ONE-REAL-VOCAL-001",
+      "path": "research/jobs/queued/VOCAL-ONE-REAL-VOCAL-001.yaml",
+      "priority": 14,
+      "research_question": "Does the frozen reference auto gain improve objective sustained-vowel level error on a small licensed real-vocal cohort without peak regression?",
+      "resolved_human_gates": [],
+      "state": "QUEUED",
+      "unresolved_dependencies": [],
+      "unresolved_human_gates": []
+    }
+  ],
   "rejected_refs": [],
   "research": {
     "decision_ref_count": 1,
@@ -102,7 +173,7 @@
     {
       "path": "research/health/automation-status.json",
       "repository": "techitechi0331-svg/cipi",
-      "sha256": "0584e0f34970c8f7115fb82af33a531fae10aa7acfae802eb385b264a96fe601",
+      "sha256": "c60ee54014b355baa7f8db8a3362e954c22029b41c4a79645704e21f33681cfd",
       "source_type": "AUTOMATION_HEALTH"
     },
     {
@@ -122,13 +193,43 @@
       "kind": "directory_index",
       "path": "research/jobs/queued",
       "repository": "techitechi0331-svg/cipi",
-      "sha256": "70a6f32e42c5c2341ba57c940b7e7a47f10379990d49cbb92fd3264ea1196983",
+      "sha256": "1faaa61b908cb0c603cbaa6fcf2b2e9effabff97bd4d99f3eedb6098a7287d3b",
       "source_type": "CIPI_DIRECTORY_INDEX"
+    },
+    {
+      "path": "research/jobs/queued/VOCAL-ONE-AUTOMIX-001.yaml",
+      "repository": "techitechi0331-svg/cipi",
+      "sha256": "ce7492685650a756b2fbcbe0e9560453b3dd0ba6f9b5ba6f416eb7deb61b5f4e",
+      "source_type": "RESEARCH_JOB"
     },
     {
       "path": "research/jobs/queued/VOCAL-ONE-CONTROL-INTERACTION-001.yaml",
       "repository": "techitechi0331-svg/cipi",
-      "sha256": "1d219972f56391fe39ffa750a6f8fe69052ea48a27eca7979f10c4cb92583615",
+      "sha256": "d3bc84d50bbd39e97e0bd90bd47b948970b3922c71f5c6d78666732696f08493",
+      "source_type": "RESEARCH_JOB"
+    },
+    {
+      "path": "research/jobs/queued/VOCAL-ONE-CPU-001.yaml",
+      "repository": "techitechi0331-svg/cipi",
+      "sha256": "afbd1bdd608de7c46c725d0f2f7357a74c3cfb99693b443b5bcfefc38d2656fe",
+      "source_type": "RESEARCH_JOB"
+    },
+    {
+      "path": "research/jobs/queued/VOCAL-ONE-EQ-ORDER-001.yaml",
+      "repository": "techitechi0331-svg/cipi",
+      "sha256": "97786a10e8108d6c042c3c565e0ff0177f98bbaf38bd1a578e38e9bde1c71f3a",
+      "source_type": "RESEARCH_JOB"
+    },
+    {
+      "path": "research/jobs/queued/VOCAL-ONE-GRAPH-001.yaml",
+      "repository": "techitechi0331-svg/cipi",
+      "sha256": "413bb8e021ed598ee6e8e572826f003a4702b72683184663226b75f1256ba3f3",
+      "source_type": "RESEARCH_JOB"
+    },
+    {
+      "path": "research/jobs/queued/VOCAL-ONE-REAL-VOCAL-001.yaml",
+      "repository": "techitechi0331-svg/cipi",
+      "sha256": "6c435dc6c54d97770ebd423f93362a5f2494825243ab70bf5b754362b62b9252",
       "source_type": "RESEARCH_JOB"
     },
     {
@@ -139,14 +240,19 @@
       "source_type": "CIPI_DIRECTORY_INDEX"
     }
   ],
-  "source_state_digest": "7e59bde6ed5cf6eb5a4323f1ccbacded9f87ab117daf59316cbc7a80d9ad5704",
+  "source_state_digest": "031fb08896d9c57afec4dcdeec0933e2ba7a3e13330503d056dd9fbc6d6248ce",
   "unresolved_questions": [
-    "Can a compressor-aware rider target improve body-level tracking without extra safety regressions versus an independent rider in a synthetic cascade?"
+    "Can a compressor-aware rider target improve body-level tracking without extra safety regressions versus an independent rider in a synthetic cascade?",
+    "Does source-informed corrective EQ before compression reduce injected rumble and compressor disturbance versus compression-first?",
+    "Can bounded feature-driven gain and compression improve synthetic vocal level stability compared with a fixed manual baseline without clipping?",
+    "Does explicit delay compensation recover sample alignment of a parallel path, including variable callback sizes and reset?",
+    "What is the measured reference implementation cost and callback timing across sample-rate/block-size configurations?",
+    "Does the frozen reference auto gain improve objective sustained-vowel level error on a small licensed real-vocal cohort without peak regression?"
   ],
   "work": {
     "blocked_count": 0,
     "human_gate_count": 2,
-    "queued_job_count": 1,
-    "ready_count": 0
+    "queued_job_count": 6,
+    "ready_count": 5
   }
 }

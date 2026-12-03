@@ -3,13 +3,13 @@
   "blocked": [],
   "cipi_ref": {
     "branch": "main",
-    "commit_sha": "1850e4185c5ad769f6c520b38387cb3b24f277f5",
+    "commit_sha": "e4f5a837c67e41aebf01041171393e71852d0850",
     "freshness_basis": "source_state_digest"
   },
   "conflicts": [],
   "freshness": "FRESH",
-  "generated_at": "2026-11-30T09:38:47+09:00",
-  "generation_id": "8c0f827063a6fc0c30be020e",
+  "generated_at": "2026-12-03T22:45:19+09:00",
+  "generation_id": "e02d22eee18f8844e16f990a",
   "human_gates": [],
   "latest_decision_refs": [
     {
@@ -534,7 +534,7 @@
     {
       "path": "automation/cross_repo/registry.yaml",
       "repository": "techitechi0331-svg/cipi",
-      "sha256": "52d05466e7e9a520539854bcd324acd35a87e171879b5514a89a7e9625ce95b0",
+      "sha256": "4c34377462c4136100050a72c1bcae66de282322233d7008ad14238934d396c8",
       "source_type": "CROSS_REPO_REGISTRY"
     },
     {
@@ -763,7 +763,7 @@
     {
       "path": "research/health/automation-status.json",
       "repository": "techitechi0331-svg/cipi",
-      "sha256": "9d9848a4205bbcfca3c9f854d918f7f312ad8bb56234f4e1c85d86d69b2fc68e",
+      "sha256": "b1ad09ee625edd08fa080c395bbf3352521edfcf18deed9d37fd866bf7376263",
       "source_type": "AUTOMATION_HEALTH"
     },
     {
@@ -1064,7 +1064,7 @@
       "source_type": "REVIEW"
     }
   ],
-  "source_state_digest": "bfd71d1c488cd34911c39dacb18ee545b2ca0696e04502d9abdb08e8d8fb83cd",
+  "source_state_digest": "42ce962ec380bd0b37ae8652ebb3568660cdcede8c8945b004eb48439040c424",
   "unresolved_questions": [],
   "work": {
     "blocked_count": 0,

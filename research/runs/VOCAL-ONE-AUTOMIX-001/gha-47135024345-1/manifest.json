@@ -1,0 +1,24 @@
+{
+  "acceptance_met": true,
+  "checksums_file": "checksums.sha256",
+  "commands": [
+    "allowlisted vocal_one_automix_v1"
+  ],
+  "completed_at": "2026-12-03T15:09:16.756027Z",
+  "environment": {
+    "experiment_adapter": "vocal_one_automix_v1",
+    "mode": "allowlisted_adapter",
+    "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.43",
+    "python": "3.12.16"
+  },
+  "job_id": "VOCAL-ONE-AUTOMIX-001",
+  "random_seed": 403,
+  "rejection_triggered": false,
+  "result": "COMPLETED",
+  "run_id": "gha-47135024345-1",
+  "schema_version": "2.0",
+  "source_commit": "1940a9b78e1457de44d3e065984b457db0fb530c",
+  "started_at": "2026-12-03T15:09:15.635572Z",
+  "triggered_criteria": [],
+  "worker_version": "cipi-research-worker/0.2"
+}

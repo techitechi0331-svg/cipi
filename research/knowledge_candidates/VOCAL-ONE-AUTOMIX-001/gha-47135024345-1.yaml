@@ -1,0 +1,6 @@
+claim: Can bounded feature-driven gain and compression improve synthetic vocal level
+  stability compared with a fixed manual baseline without clipping?
+evidence_type: HYPOTHESIS
+scope: Bounded reference pilot; no actual product or perceptual validation.
+source_run: research/runs/VOCAL-ONE-AUTOMIX-001/gha-47135024345-1
+promotion_requested: HYPOTHESIS

@@ -704,13 +704,6 @@
         "PRODUCT_ADOPTION_DECISION"
       ],
       "job_id": "VIRTUAL-GUITAR-PICKUP-ELECTRONICS-INTEGRATION-STRAT-001"
-    },
-    {
-      "gates": [
-        "Real-vocal level-matched listening before product adoption.",
-        "Cubase Pro 14, pluginval and release validation remain mandatory."
-      ],
-      "job_id": "VOCAL-ONE-CONTROL-INTERACTION-001"
     }
   ],
   "local": {
@@ -719,16 +712,22 @@
     "claimed_count": 0,
     "claimed_jobs": [],
     "dependency_blocked_count": 1,
-    "human_gate_blocked_count": 2,
+    "human_gate_blocked_count": 1,
     "human_gate_jobs": [
-      "VIRTUAL-GUITAR-PICKUP-ELECTRONICS-INTEGRATION-STRAT-001<-FINAL_SUBJECTIVE_PICKUP_TONE,REAL_DI_AB,PRODUCT_ADOPTION_DECISION",
-      "VOCAL-ONE-CONTROL-INTERACTION-001<-Real-vocal level-matched listening before product adoption.,Cubase Pro 14, pluginval and release validation remain mandatory."
+      "VIRTUAL-GUITAR-PICKUP-ELECTRONICS-INTEGRATION-STRAT-001<-FINAL_SUBJECTIVE_PICKUP_TONE,REAL_DI_AB,PRODUCT_ADOPTION_DECISION"
     ],
-    "ready_job": null
+    "ready_job": {
+      "branch": "research-bot/VOCAL-ONE-CONTROL-INTERACTION-001/auto-d3bc84d50bbd",
+      "job_id": "VOCAL-ONE-CONTROL-INTERACTION-001",
+      "kind": "LOCAL_RESEARCH",
+      "priority": 20
+    }
   },
   "schema_version": "1.0",
   "selected": {
-    "kind": "IDLE",
-    "priority": -999
+    "branch": "research-bot/VOCAL-ONE-CONTROL-INTERACTION-001/auto-d3bc84d50bbd",
+    "job_id": "VOCAL-ONE-CONTROL-INTERACTION-001",
+    "kind": "LOCAL_RESEARCH",
+    "priority": 20
   }
 }

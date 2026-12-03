@@ -1,0 +1,42 @@
+schema_version: '1.0'
+triage_id: UA610-CLOUD-PERIODIC-ALIAS-001:gha-47136004932-1:triage-v1
+job_id: UA610-CLOUD-PERIODIC-ALIAS-001
+run_id: gha-47136004932-1
+source_run: research/runs/UA610-CLOUD-PERIODIC-ALIAS-001/gha-47136004932-1
+source_decision_id: UA610-CLOUD-PERIODIC-ALIAS-001:gha-47136004932-1:auto
+source_decision_path: research/decisions/UA610-CLOUD-PERIODIC-ALIAS-001/gha-47136004932-1-auto.yaml
+job_path: research/jobs/completed/UA610-CLOUD-PERIODIC-ALIAS-001.yaml
+knowledge_candidate_path: research/knowledge_candidates/UA610-CLOUD-PERIODIC-ALIAS-001/gha-47136004932-1.yaml
+candidate_class: RESEARCH_MORE
+route: CONTINUE_RESEARCH
+final_decision_made: false
+existing_review_decision_id: null
+existing_review_source_run_match: false
+acceptance_met: true
+rejection_triggered: false
+promotion_requested: HYPOTHESIS
+review_gaps: []
+required_human_gates: []
+downstream_gate_signals:
+- Full-phrase level-matched real-vocal AB is pending. Pinned CC BY 4.0 VocalSet female/male
+  sustained-vowel sources and both technical renders completed in run 44716882636,
+  but blind-listening copy failed due PowerShell here-string parsing; fix commit daef2ecfac0f19fe7359d8edbe904ac6bca9de97
+  is under Windows retest in run 44722555725. Blind artifacts and full-phrase listening
+  remain unconfirmed.
+- Windows VST3/Cubase Pro 14 RC validation is pending.
+- Final shortlist profile is not locked; refreshed solver-corrected measurements now
+  require level-matched vocal comparison.
+- Final perceptual audio_ab closure requires licensed full-phrase real vocals and
+  human listening; the earlier Wikimedia HTTP 429 source has been replaced for a limited
+  technical vowel-screen with pinned CC BY 4.0 VocalSet inputs. The vowel-screen alone
+  cannot close the full-phrase human listening gate.
+- Cubase Pro 14 validation ultimately requires the user-side Windows host run and
+  must remain unconfirmed until performed.
+reasons:
+- The run passed as evidence, but it does not yet request a bounded LIKELY/PROVISIONAL
+  promotion review.
+recommended_action: Continue the declared research path or use a predeclared continuation;
+  no promotion decision is warranted yet.
+created_at: '2026-12-03T15:14:00.259438Z'
+triage_version: '1.0'
+immutable: true

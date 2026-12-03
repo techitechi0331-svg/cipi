@@ -1,0 +1,19 @@
+{
+  "baseline": [
+    "direct_native_rate_proxy"
+  ],
+  "experiment_adapter": "ua610_periodic_alias_screen_v1",
+  "job_file": "research/jobs/queued/UA610-CLOUD-PERIODIC-ALIAS-001.yaml",
+  "metrics": [
+    "relative_alias_error_power",
+    "dc",
+    "h1",
+    "h2_over_h1",
+    "identity_error"
+  ],
+  "variants": [
+    "2x_periodic_projection",
+    "4x_periodic_projection",
+    "8x_periodic_projection"
+  ]
+}

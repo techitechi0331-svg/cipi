@@ -1,0 +1,61 @@
+name: Mic hosted synthetic IR validation
+on:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/mic-hosted-ir.yml"
+      - "research/plugins/mic-simulator/hosted-ir/**"
+  pull_request:
+    paths:
+      - ".github/workflows/mic-hosted-ir.yml"
+      - "research/plugins/mic-simulator/hosted-ir/**"
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: mic-hosted-ir-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  static:
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: python3 -m py_compile research/plugins/mic-simulator/hosted-ir/measure.py
+  synthetic:
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    needs: static
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Checkout exact Mic Simulator research source
+        uses: actions/checkout@v4
+        with:
+          repository: techitechi0331-svg/mic_simulator
+          ref: e6fb153ce49f012da9d7373bec154120450970d6
+          token: ${{ secrets.CIPI_CROSS_REPO_TOKEN }}
+          path: mic
+          persist-credentials: false
+      - name: Verify source and existing offline tests
+        working-directory: mic
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "e6fb153ce49f012da9d7373bec154120450970d6"
+          python3 -m unittest discover -s Tests -v
+      - name: Verify analytical impulse and delay fixtures
+        run: PYTHONPATH="$GITHUB_WORKSPACE/mic" python3 research/plugins/mic-simulator/hosted-ir/measure.py "$RUNNER_TEMP/mic-ir.json"
+      - name: Report synthetic derived evidence
+        if: always()
+        run: |
+          echo 'Pinned source e6fb153ce49f012da9d7373bec154120450970d6; synthetic only' >> "$GITHUB_STEP_SUMMARY"
+          if [ -f "$RUNNER_TEMP/mic-ir.json" ]; then
+            sha256sum "$RUNNER_TEMP/mic-ir.json" | tee -a "$GITHUB_STEP_SUMMARY"
+            cat "$RUNNER_TEMP/mic-ir.json" | tee -a "$GITHUB_STEP_SUMMARY"
+          else
+            echo 'No fixture evidence: inspect failed stage.' | tee -a "$GITHUB_STEP_SUMMARY"
+          fi

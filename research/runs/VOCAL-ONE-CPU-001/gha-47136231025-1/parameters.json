@@ -1,0 +1,16 @@
+{
+  "baseline": [
+    "identity_reference"
+  ],
+  "experiment_adapter": "vocal_one_cpu_v1",
+  "job_file": "research/jobs/queued/VOCAL-ONE-CPU-001.yaml",
+  "metrics": [
+    "complete_matrix",
+    "finite_timing",
+    "finite_audio",
+    "sample_count"
+  ],
+  "variants": [
+    "portable_reference_chain"
+  ]
+}

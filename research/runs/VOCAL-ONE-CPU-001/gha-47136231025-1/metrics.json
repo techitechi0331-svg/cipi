@@ -1,0 +1,288 @@
+{
+  "actual_product_dsp_executed": false,
+  "actual_vst3_tested": false,
+  "checks": {
+    "complete_matrix": true,
+    "finite_audio": true,
+    "finite_timing": true,
+    "sample_count": true
+  },
+  "evidence_boundary": "REFERENCE_PYTHON_TIMING_ONLY",
+  "lane": "cpu",
+  "raw_audio_persisted": false,
+  "rows": [
+    {
+      "baseline": {
+        "max_ns": 1563,
+        "p50_ns": 260,
+        "p95_ns": 711
+      },
+      "block": 16,
+      "callback_budget_ns": 362811.79138321994,
+      "candidate": {
+        "max_ns": 16050,
+        "p50_ns": 13665,
+        "p95_ns": 14898
+      },
+      "rate": 44100,
+      "reference_p95_fraction": 0.0410626125,
+      "samples": 16
+    },
+    {
+      "baseline": {
+        "max_ns": 22031,
+        "p50_ns": 361,
+        "p95_ns": 1062
+      },
+      "block": 64,
+      "callback_budget_ns": 1451247.1655328798,
+      "candidate": {
+        "max_ns": 63218,
+        "p50_ns": 52127,
+        "p95_ns": 53150
+      },
+      "rate": 44100,
+      "reference_p95_fraction": 0.036623671875,
+      "samples": 64
+    },
+    {
+      "baseline": {
+        "max_ns": 942,
+        "p50_ns": 801,
+        "p95_ns": 922
+      },
+      "block": 257,
+      "callback_budget_ns": 5827664.39909297,
+      "candidate": {
+        "max_ns": 233427,
+        "p50_ns": 207538,
+        "p95_ns": 230331
+      },
+      "rate": 44100,
+      "reference_p95_fraction": 0.03952372412451362,
+      "samples": 257
+    },
+    {
+      "baseline": {
+        "max_ns": 2755,
+        "p50_ns": 2284,
+        "p95_ns": 2674
+      },
+      "block": 1024,
+      "callback_budget_ns": 23219954.648526076,
+      "candidate": {
+        "max_ns": 858426,
+        "p50_ns": 822679,
+        "p95_ns": 857965
+      },
+      "rate": 44100,
+      "reference_p95_fraction": 0.036949469238281255,
+      "samples": 1024
+    },
+    {
+      "baseline": {
+        "max_ns": 561,
+        "p50_ns": 230,
+        "p95_ns": 320
+      },
+      "block": 16,
+      "callback_budget_ns": 333333.3333333333,
+      "candidate": {
+        "max_ns": 14147,
+        "p50_ns": 13536,
+        "p95_ns": 13785
+      },
+      "rate": 48000,
+      "reference_p95_fraction": 0.041355,
+      "samples": 16
+    },
+    {
+      "baseline": {
+        "max_ns": 631,
+        "p50_ns": 351,
+        "p95_ns": 421
+      },
+      "block": 64,
+      "callback_budget_ns": 1333333.3333333333,
+      "candidate": {
+        "max_ns": 66524,
+        "p50_ns": 52438,
+        "p95_ns": 61084
+      },
+      "rate": 48000,
+      "reference_p95_fraction": 0.045813,
+      "samples": 64
+    },
+    {
+      "baseline": {
+        "max_ns": 942,
+        "p50_ns": 792,
+        "p95_ns": 941
+      },
+      "block": 257,
+      "callback_budget_ns": 5354166.666666667,
+      "candidate": {
+        "max_ns": 258815,
+        "p50_ns": 207218,
+        "p95_ns": 245459
+      },
+      "rate": 48000,
+      "reference_p95_fraction": 0.04584448249027237,
+      "samples": 257
+    },
+    {
+      "baseline": {
+        "max_ns": 2665,
+        "p50_ns": 2395,
+        "p95_ns": 2545
+      },
+      "block": 1024,
+      "callback_budget_ns": 21333333.333333332,
+      "candidate": {
+        "max_ns": 834040,
+        "p50_ns": 821938,
+        "p95_ns": 831756
+      },
+      "rate": 48000,
+      "reference_p95_fraction": 0.038988562500000004,
+      "samples": 1024
+    },
+    {
+      "baseline": {
+        "max_ns": 521,
+        "p50_ns": 250,
+        "p95_ns": 471
+      },
+      "block": 16,
+      "callback_budget_ns": 166666.66666666666,
+      "candidate": {
+        "max_ns": 29125,
+        "p50_ns": 13465,
+        "p95_ns": 13886
+      },
+      "rate": 96000,
+      "reference_p95_fraction": 0.083316,
+      "samples": 16
+    },
+    {
+      "baseline": {
+        "max_ns": 441,
+        "p50_ns": 370,
+        "p95_ns": 440
+      },
+      "block": 64,
+      "callback_budget_ns": 666666.6666666666,
+      "candidate": {
+        "max_ns": 59862,
+        "p50_ns": 51576,
+        "p95_ns": 52919
+      },
+      "rate": 96000,
+      "reference_p95_fraction": 0.0793785,
+      "samples": 64
+    },
+    {
+      "baseline": {
+        "max_ns": 871,
+        "p50_ns": 781,
+        "p95_ns": 862
+      },
+      "block": 257,
+      "callback_budget_ns": 2677083.3333333335,
+      "candidate": {
+        "max_ns": 223779,
+        "p50_ns": 206326,
+        "p95_ns": 218409
+      },
+      "rate": 96000,
+      "reference_p95_fraction": 0.08158468482490272,
+      "samples": 257
+    },
+    {
+      "baseline": {
+        "max_ns": 2765,
+        "p50_ns": 2364,
+        "p95_ns": 2644
+      },
+      "block": 1024,
+      "callback_budget_ns": 10666666.666666666,
+      "candidate": {
+        "max_ns": 1350867,
+        "p50_ns": 819322,
+        "p95_ns": 853877
+      },
+      "rate": 96000,
+      "reference_p95_fraction": 0.08005096875,
+      "samples": 1024
+    },
+    {
+      "baseline": {
+        "max_ns": 951,
+        "p50_ns": 250,
+        "p95_ns": 601
+      },
+      "block": 16,
+      "callback_budget_ns": 83333.33333333333,
+      "candidate": {
+        "max_ns": 23064,
+        "p50_ns": 13425,
+        "p95_ns": 13786
+      },
+      "rate": 192000,
+      "reference_p95_fraction": 0.16543200000000002,
+      "samples": 16
+    },
+    {
+      "baseline": {
+        "max_ns": 520,
+        "p50_ns": 341,
+        "p95_ns": 421
+      },
+      "block": 64,
+      "callback_budget_ns": 333333.3333333333,
+      "candidate": {
+        "max_ns": 59201,
+        "p50_ns": 51506,
+        "p95_ns": 59140
+      },
+      "rate": 192000,
+      "reference_p95_fraction": 0.17742000000000002,
+      "samples": 64
+    },
+    {
+      "baseline": {
+        "max_ns": 952,
+        "p50_ns": 802,
+        "p95_ns": 901
+      },
+      "block": 257,
+      "callback_budget_ns": 1338541.6666666667,
+      "candidate": {
+        "max_ns": 463036,
+        "p50_ns": 207338,
+        "p95_ns": 455271
+      },
+      "rate": 192000,
+      "reference_p95_fraction": 0.3401246381322957,
+      "samples": 257
+    },
+    {
+      "baseline": {
+        "max_ns": 2976,
+        "p50_ns": 2325,
+        "p95_ns": 2675
+      },
+      "block": 1024,
+      "callback_budget_ns": 5333333.333333333,
+      "candidate": {
+        "max_ns": 909862,
+        "p50_ns": 826536,
+        "p95_ns": 864598
+      },
+      "rate": 192000,
+      "reference_p95_fraction": 0.162112125,
+      "samples": 1024
+    }
+  ],
+  "subjective_quality_validated": false
+}

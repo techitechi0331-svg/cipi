@@ -487,3 +487,10 @@ adapters:
     max_timeout_minutes: 8
     network_required: true
     purpose: "Does the frozen reference auto gain improve objective sustained-vowel level error on a small licensed real-vocal cohort without peak regression?"
+
+  ua610_periodic_alias_screen_v1:
+    tracks:
+      - UA610_ORIGINAL_VOCAL_PRE
+    max_timeout_minutes: 3
+    network_required: false
+    purpose: "Evaluate periodic nonlinear alias error using a fixed ideal bandlimit reference and 1/2/4/8x proxy sampling; no product, circuit, CPU or perceptual claim."

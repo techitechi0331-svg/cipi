@@ -1,0 +1,61 @@
+name: Doubler hosted actual core recovery
+on:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/doubler-hosted-core.yml"
+      - "research/experiments/MicroDouble/hosted-core/**"
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: doubler-hosted-core
+  cancel-in-progress: false
+jobs:
+  compare:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-22.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Checkout pinned product baseline
+        uses: actions/checkout@v4
+        with:
+          repository: techitechi0331-svg/Vocal-One-Knob-Doubler
+          ref: af01f303d7a212035ec5ced10e8f6988dc1de7c0
+          path: doubler-main
+          token: ${{ secrets.CIPI_CROSS_REPO_TOKEN }}
+          persist-credentials: false
+      - name: Checkout pinned unadopted v0.5
+        uses: actions/checkout@v4
+        with:
+          repository: techitechi0331-svg/Vocal-One-Knob-Doubler
+          ref: 90db4eaaf564d89d7ceed95d6122d8f019fb8529
+          path: doubler-v05
+          token: ${{ secrets.CIPI_CROSS_REPO_TOKEN }}
+          persist-credentials: false
+      - name: Build and run actual existing C++ regressions with assertions enabled
+        run: |
+          set -euo pipefail
+          test "$(git -C doubler-main rev-parse HEAD)" = "af01f303d7a212035ec5ced10e8f6988dc1de7c0"
+          test "$(git -C doubler-v05 rev-parse HEAD)" = "90db4eaaf564d89d7ceed95d6122d8f019fb8529"
+          g++ --version
+          for src in doubler-main doubler-v05; do
+            g++ -std=c++17 -O2 -UNDEBUG "$src/Tests/CoreTests.cpp" "$src/Source/Core/DspCore.cpp" -o "$RUNNER_TEMP/$src-tests"
+            "$RUNNER_TEMP/$src-tests"
+            g++ -std=c++17 -O2 -I "$src/Source/Core" research/experiments/MicroDouble/hosted-core/render.cpp "$src/Source/Core/DspCore.cpp" -o "$RUNNER_TEMP/$src-render"
+          done
+      - name: Run licensed real-vocal mono-width comparative screen
+        run: python3 research/experiments/MicroDouble/hosted-core/measure.py "$RUNNER_TEMP/doubler-main-render" "$RUNNER_TEMP/doubler-v05-render" "$RUNNER_TEMP/doubler-evidence.json"
+      - name: Report compact evidence without artifact upload
+        if: always()
+        run: |
+          echo 'Baseline af01f303d7a212035ec5ced10e8f6988dc1de7c0; candidate 90db4eaaf564d89d7ceed95d6122d8f019fb8529' >> "$GITHUB_STEP_SUMMARY"
+          if [ -f "$RUNNER_TEMP/doubler-evidence.json" ]; then
+            sha256sum "$RUNNER_TEMP/doubler-evidence.json" | tee -a "$GITHUB_STEP_SUMMARY"
+            cat "$RUNNER_TEMP/doubler-evidence.json" | tee -a "$GITHUB_STEP_SUMMARY"
+          else
+            echo 'No comparative evidence; inspect failed earlier step.' | tee -a "$GITHUB_STEP_SUMMARY"
+          fi

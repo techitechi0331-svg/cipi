@@ -1,0 +1,12 @@
+schema_version: '1.0'
+action_id: MELON-VOCAL-ONE-P0-BYPASS-001-R1-623430BE-ZH001
+repo_key: melon
+workflow_key: vocal_one_hosted
+runner_class: github-hosted
+state: COMPLETED
+run_id: 47119192777
+run_status: completed
+run_conclusion: success
+since: '2026-12-03T13:46:12Z'
+wait_threshold_minutes: 20
+blocks_only_dependent_work: true

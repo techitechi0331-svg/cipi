@@ -1,0 +1,24 @@
+schema_version: '1.0'
+repository: techitechi0331-svg/melon
+repo_key: melon
+run_id: 47119192777
+run_attempt: 1
+artifact_id: 15727571144
+artifact_name: PRIVATE_ARTIFACT_REDACTED
+artifact_name_sha256: 1b1d280163e252d7ea5298ea85e664f953a59b401fc78e0f91fbd7275a98a4b6
+privacy_boundary: PRIVATE_SOURCE_METADATA_ONLY
+expired: false
+size_in_bytes: 2610
+created_at: '2026-12-03T13:46:22Z'
+expires_at: '2026-12-04T13:46:21Z'
+authority: EXTERNAL_ARTIFACT_EVIDENCE_ONLY
+automatic_knowledge_promotion: false
+automatic_product_decision: false
+files:
+- path: melon-funnel-vocal-one-6c8c57c99fc7/macro_result.json
+  status: sanitized_public_projection
+  sha256: 2d8666b0bbb7606b1d40afddc7f1d263aba0996d2ec3fd4dd748d23cd0414237
+  source_sha256: 5c2e7ff40196a7a734f098b9dc7a8040a1b037dedd3f21cf52c167aee83069a5
+  size: 1682
+archive_sha256: 305282e8a87948bbf6a8dc579f87f75aa801e4798311a654e076a52252a14885
+ingest_status: private_redacted_public_metrics_only

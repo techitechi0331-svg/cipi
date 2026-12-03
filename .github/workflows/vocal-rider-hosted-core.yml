@@ -1,0 +1,51 @@
+name: Vocal Rider hosted actual core recovery
+on:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/vocal-rider-hosted-core.yml"
+      - "research/experiments/VocalRider/hosted-core/**"
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: vocal-rider-hosted-core
+  cancel-in-progress: false
+jobs:
+  core:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-22.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Checkout pinned Rider main
+        uses: actions/checkout@v4
+        with:
+          repository: techitechi0331-svg/vocal_rider
+          ref: 48ac902a5b03374fc6a921d7844a6402d87f2313
+          token: ${{ secrets.CIPI_CROSS_REPO_TOKEN }}
+          path: rider
+          persist-credentials: false
+      - name: Compile existing product tests and core harness
+        run: |
+          set -euo pipefail
+          test "$(git -C rider rev-parse HEAD)" = "48ac902a5b03374fc6a921d7844a6402d87f2313"
+          g++ --version
+          g++ -std=c++20 -O2 rider/tests/VocalRiderTests.cpp -o "$RUNNER_TEMP/rider-tests"
+          g++ -std=c++20 -O2 -I rider/src/dsp research/experiments/VocalRider/hosted-core/render.cpp -o "$RUNNER_TEMP/rider-render"
+      - name: Run existing deterministic core gate
+        run: '"$RUNNER_TEMP/rider-tests"'
+      - name: Run pinned licensed real-vocal core smoke
+        run: python3 research/experiments/VocalRider/hosted-core/measure.py "$RUNNER_TEMP/rider-render" "$RUNNER_TEMP/rider-evidence.json"
+      - name: Publish bounded derived evidence in logs and summary
+        if: always()
+        run: |
+          echo 'Pinned product: 48ac902a5b03374fc6a921d7844a6402d87f2313' >> "$GITHUB_STEP_SUMMARY"
+          if [ -f "$RUNNER_TEMP/rider-evidence.json" ]; then
+            sha256sum "$RUNNER_TEMP/rider-evidence.json" | tee -a "$GITHUB_STEP_SUMMARY"
+            cat "$RUNNER_TEMP/rider-evidence.json" | tee -a "$GITHUB_STEP_SUMMARY"
+          else
+            echo 'No real-vocal evidence; inspect earlier failed or skipped steps.' | tee -a "$GITHUB_STEP_SUMMARY"
+          fi

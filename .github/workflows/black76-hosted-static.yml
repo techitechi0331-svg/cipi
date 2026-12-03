@@ -1,0 +1,75 @@
+name: Black76 hosted production-rate static gate
+on:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/black76-hosted-static.yml"
+      - "research/plugins/black76/hosted-static/**"
+  pull_request:
+    paths:
+      - ".github/workflows/black76-hosted-static.yml"
+      - "research/plugins/black76/hosted-static/**"
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: black76-hosted-static-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  static:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 2
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: python3 -m py_compile research/plugins/black76/hosted-static/measure.py
+  actual-core:
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    needs: static
+    runs-on: ubuntu-22.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Checkout pinned Black76
+        uses: actions/checkout@v4
+        with:
+          repository: techitechi0331-svg/76blackCompressor
+          ref: d06c8f0c226261ea131f7a99f3244f8cc49ca0d2
+          token: ${{ secrets.CIPI_CROSS_REPO_TOKEN }}
+          path: black76
+          persist-credentials: false
+      - name: Compile exact static measurement functions and original gates
+        run: |
+          set -euo pipefail
+          test "$(git -C black76 rev-parse HEAD)" = "d06c8f0c226261ea131f7a99f3244f8cc49ca0d2"
+          g++ --version
+          mkdir -p "$RUNNER_TEMP/black76-bin"
+          python3 research/plugins/black76/hosted-static/measure.py prepare black76/tests/reve_characterization_test.cpp black76/tests/hosted_static_only.cpp
+          for rate in 176400 192000; do
+            g++ -std=c++20 -O2 -DBLACK76_DIAGNOSTIC=1 -DBLACK76_CHARACTERIZATION_FS="$rate" black76/tests/hosted_static_only.cpp -o "$RUNNER_TEMP/black76-bin/$rate"
+          done
+          g++ -std=c++20 -O2 black76/tests/priority2_static_gate.cpp -o "$RUNNER_TEMP/black76-bin/gate"
+          g++ -std=c++20 -O2 black76/tests/priority1_allbuttons_state_gate.cpp -o "$RUNNER_TEMP/black76-bin/allbuttons"
+      - name: Execute original ratio gates at both internal rates
+        run: python3 research/plugins/black76/hosted-static/measure.py run "$RUNNER_TEMP/black76-bin" "$RUNNER_TEMP/black76-bin/gate" "$RUNNER_TEMP/black76-evidence"
+      - name: Report positive or negative evidence without artifact storage
+        if: always()
+        run: |
+          echo 'Pinned product d06c8f0c226261ea131f7a99f3244f8cc49ca0d2' >> "$GITHUB_STEP_SUMMARY"
+          d="$RUNNER_TEMP/black76-evidence"
+          if [ -f "$d/report.json" ]; then
+            sha256sum "$d/report.json" | tee -a "$GITHUB_STEP_SUMMARY"
+            cat "$d/report.json" | tee -a "$GITHUB_STEP_SUMMARY"
+            for rate in 176400 192000; do
+              for f in "$d/$rate"/*.csv; do
+                [ -f "$f" ] || continue
+                sha256sum "$f"
+                cat "$f"
+              done
+            done
+          else
+            echo 'No actual-core evidence: inspect earlier failed steps.' | tee -a "$GITHUB_STEP_SUMMARY"
+          fi

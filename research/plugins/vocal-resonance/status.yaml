@@ -44,6 +44,8 @@ milestones:
   - R11 same-observation self-counterfactual spectral-inpainting proxy failed its predeclared two-seed retention gate and is rejected.
   - R12 raw 2D patch linear/combined/tiny-MLP sufficiency audit failed its predeclared two-seed gate and is rejected for the tested scope.
 
+  - R13 action-equivalence diagnostic failed all 12 predeclared two-seed criteria; scoped REJECT review recorded and R14 queued.
+
 unresolved:
   - Semantic ranking has not yet separated unwanted resonance from legitimate harmonics/formants/consonants.
   - Merge-20 superiority over Local-20 is unconfirmed; strict confirmation measured both at 85 percent recall.
@@ -78,7 +80,7 @@ unresolved:
   - Suppression topology, maximum cut, and frequency-dependent ballistics are not numerically specified.
 
 next_stage: research
-why_next: "R8 through R12 exhausted increasingly rich single-view target-selection representations without recovering the R7 causal-oracle gap. Before adding more model complexity, the next bounded question is whether exact causal-target Top-K is stricter than the action actually required by a narrow resonance suppressor."
-next_confirmation: "Whether Top-K candidates that are not the exact injected target are often close enough in frequency to deliver nearly equivalent shallow narrow-band attenuation at the true target, and whether this action-equivalence result is stable across both seeds and Q sensitivity settings."
+why_next: "The R13 review rejected the claim that near-frequency Top-K selections are often action-equivalent under a fixed shallow narrow cut. R14 should test on fresh injection seeds whether losses arise mainly from an unhelpful generator frequency candidate or from the static ranker missing a potentially actionable near-frequency candidate."
+next_confirmation: "Independent injection seeds 20261103 and 20261113: singer-disjoint split integrity; represented injection generator-hit fraction; static/prominence Top-1/3/5 action coverage at Q=8/12/20; nearest-candidate action reachability and ranked actionable misses including strong-effect and singer-cluster confidence intervals. Preserve NO-GO for DSP/VST3 pending independent clean/high-F0/CPU/audio gates."
 blockers:
   - No production suppressor or VST3 until MODULE 1 semantic ranking passes.

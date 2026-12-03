@@ -1,0 +1,149 @@
+{
+  "actual_product_dsp_executed": false,
+  "actual_vst3_tested": false,
+  "checks": {
+    "body_preservation": true,
+    "complete_matrix": true,
+    "finite": true,
+    "no_peak_regression": true,
+    "rumble_attenuation": true
+  },
+  "evidence_boundary": "SYNTHETIC_REFERENCE_ONLY",
+  "lane": "eq_order",
+  "raw_audio_persisted": false,
+  "rows": [
+    {
+      "baseline_body_error_db": 0.0,
+      "baseline_peak": 0.09898276118280198,
+      "candidate_body_error_db": 0.0,
+      "candidate_peak": 0.09898276118280198,
+      "candidate_rumble_db": -240.0,
+      "finite": true,
+      "input_rumble_db": -240.0,
+      "rate": 44100,
+      "rumble_input": 0.0
+    },
+    {
+      "baseline_body_error_db": 1.4028833533266152,
+      "baseline_peak": 0.11786191551469534,
+      "candidate_body_error_db": 3.552713678800501e-15,
+      "candidate_peak": 0.11916506518815521,
+      "candidate_rumble_db": -31.54665694818874,
+      "finite": true,
+      "input_rumble_db": -21.938200260161125,
+      "rate": 44100,
+      "rumble_input": 0.08
+    },
+    {
+      "baseline_body_error_db": 5.489272533787588,
+      "baseline_peak": 0.15088540077499774,
+      "candidate_body_error_db": 1.235855199399154,
+      "candidate_peak": 0.17134680523265058,
+      "candidate_rumble_db": -22.889764681554723,
+      "finite": true,
+      "input_rumble_db": -12.041199826559247,
+      "rate": 44100,
+      "rumble_input": 0.25
+    },
+    {
+      "baseline_body_error_db": 0.0,
+      "baseline_peak": 0.099034444575561,
+      "candidate_body_error_db": 0.0,
+      "candidate_peak": 0.099034444575561,
+      "candidate_rumble_db": -240.0,
+      "finite": true,
+      "input_rumble_db": -240.0,
+      "rate": 48000,
+      "rumble_input": 0.0
+    },
+    {
+      "baseline_body_error_db": 1.4027857532066719,
+      "baseline_peak": 0.11792341609962483,
+      "candidate_body_error_db": 0.0,
+      "candidate_peak": 0.11922474793232404,
+      "candidate_rumble_db": -31.542375328940597,
+      "finite": true,
+      "input_rumble_db": -21.938200260161125,
+      "rate": 48000,
+      "rumble_input": 0.08
+    },
+    {
+      "baseline_body_error_db": 5.48912919783481,
+      "baseline_peak": 0.15096046244367167,
+      "candidate_body_error_db": 1.2386549660314117,
+      "candidate_peak": 0.17142812807678387,
+      "candidate_rumble_db": -22.888271049924978,
+      "finite": true,
+      "input_rumble_db": -12.041199826559247,
+      "rate": 48000,
+      "rumble_input": 0.25
+    },
+    {
+      "baseline_body_error_db": 0.0,
+      "baseline_peak": 0.099311060525845,
+      "candidate_body_error_db": 0.0,
+      "candidate_peak": 0.099311060525845,
+      "candidate_rumble_db": -240.0,
+      "finite": true,
+      "input_rumble_db": -240.0,
+      "rate": 96000,
+      "rumble_input": 0.0
+    },
+    {
+      "baseline_body_error_db": 1.4023903179812116,
+      "baseline_peak": 0.1182523376438958,
+      "candidate_body_error_db": 0.0,
+      "candidate_peak": 0.11955731803945845,
+      "candidate_rumble_db": -31.51818089457812,
+      "finite": true,
+      "input_rumble_db": -21.938200260161125,
+      "rate": 96000,
+      "rumble_input": 0.08
+    },
+    {
+      "baseline_body_error_db": 5.4884136148061025,
+      "baseline_peak": 0.1513814061734821,
+      "candidate_body_error_db": 1.2543512625342679,
+      "candidate_peak": 0.17190909482152245,
+      "candidate_rumble_db": -22.879707713797725,
+      "finite": true,
+      "input_rumble_db": -12.041199826559247,
+      "rate": 96000,
+      "rumble_input": 0.25
+    },
+    {
+      "baseline_body_error_db": 0.0,
+      "baseline_peak": 0.09944946872029237,
+      "candidate_body_error_db": 0.0,
+      "candidate_peak": 0.09944946872029237,
+      "candidate_rumble_db": -240.0,
+      "finite": true,
+      "input_rumble_db": -240.0,
+      "rate": 192000,
+      "rumble_input": 0.0
+    },
+    {
+      "baseline_body_error_db": 1.4021866870037982,
+      "baseline_peak": 0.11841851217962174,
+      "candidate_body_error_db": 0.0,
+      "candidate_peak": 0.11972431972682791,
+      "candidate_rumble_db": -31.506092078168844,
+      "finite": true,
+      "input_rumble_db": -21.938200260161125,
+      "rate": 192000,
+      "rumble_input": 0.08
+    },
+    {
+      "baseline_body_error_db": 5.488047689278584,
+      "baseline_peak": 0.1515936263195118,
+      "candidate_body_error_db": 1.2621869094379505,
+      "candidate_peak": 0.17214956414979227,
+      "candidate_rumble_db": -22.87542143214614,
+      "finite": true,
+      "input_rumble_db": -12.041199826559247,
+      "rate": 192000,
+      "rumble_input": 0.25
+    }
+  ],
+  "subjective_quality_validated": false
+}

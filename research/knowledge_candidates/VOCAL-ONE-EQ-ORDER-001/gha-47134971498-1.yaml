@@ -1,0 +1,6 @@
+claim: Does source-informed corrective EQ before compression reduce injected rumble
+  and compressor disturbance versus compression-first?
+evidence_type: HYPOTHESIS
+scope: Bounded reference pilot; no actual product or perceptual validation.
+source_run: research/runs/VOCAL-ONE-EQ-ORDER-001/gha-47134971498-1
+promotion_requested: HYPOTHESIS

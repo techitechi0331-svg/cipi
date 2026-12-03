@@ -1,0 +1,102 @@
+{
+  "schema_version": "1.0",
+  "job_id": "VOCAL-ONE-CONTROL-INTERACTION-001",
+  "state": "QUEUED",
+  "priority": 20,
+  "track": {
+    "id": "VOCAL_ONE_FORMAL",
+    "path": "research/plugins/vocal-one"
+  },
+  "research_question": "Can a compressor-aware rider target improve body-level tracking without extra safety regressions versus an independent rider in a synthetic cascade?",
+  "hypothesis": "Compensating the static compressor curve improves active body tracking under matched gain and slew constraints.",
+  "counter_hypotheses": [
+    "The aware target increases errors on at least one envelope.",
+    "The aware target breaches peak or slew guards."
+  ],
+  "baseline": [
+    "independent_rider_then_static_compressor"
+  ],
+  "variants": [
+    "compressor_aware_rider_then_same_static_compressor"
+  ],
+  "metrics": [
+    "body_mae_db",
+    "peak_output_db",
+    "max_gain_slew_db_per_second",
+    "silence_gain_motion_db"
+  ],
+  "acceptance": [
+    "Complete 15-case/tick matrix.",
+    "Mean body MAE improves by at least 0.25 dB.",
+    "No case body MAE regression greater than 0.5 dB.",
+    "Every candidate output peak at or below -6 dB.",
+    "Slew at most 24 dB/s and zero gain motion in silence."
+  ],
+  "rejection": [
+    "Any acceptance check fails or numerical safety fails."
+  ],
+  "max_runs": 1,
+  "timeout_minutes": 2,
+  "random_seed": 0,
+  "reproduction_conditions": {
+    "controller_tick_ms": [
+      5,
+      10,
+      20
+    ],
+    "target_db": -18,
+    "threshold_db": -20,
+    "ratio": 3,
+    "gain_limit_db": 12,
+    "network_required": false,
+    "raw_audio_required": false,
+    "execution_mode": "synthetic_db_envelope_only"
+  },
+  "experiment_adapter": "vocal_one_control_interaction_v1",
+  "allowed_operations": [
+    "deterministic_synthetic_generation",
+    "control_envelope_simulation",
+    "json_output"
+  ],
+  "prohibited_operations": [
+    "arbitrary_shell",
+    "network_read",
+    "network_write",
+    "raw_audio_persist",
+    "product_repo_write",
+    "main_push",
+    "confidence_change",
+    "current_stage_change",
+    "product_release"
+  ],
+  "knowledge_candidate": {
+    "claim": "Compressor-aware rider target may qualify for deeper evaluation if all predeclared synthetic control gates pass.",
+    "evidence_type": "HYPOTHESIS",
+    "scope": "Synthetic dB envelope only; no actual audio, product DSP, sample-rate, latency, CPU or sound-quality conclusion.",
+    "promotion_requested": "HYPOTHESIS"
+  },
+  "rejection_record": {
+    "reason": "Retain all cases and reject the formulation for further adoption if any predeclared gate fails.",
+    "retained_findings": [
+      "Per-case/tick errors, peak, slew and silence motion."
+    ],
+    "reusable_findings": [
+      "Matched constraints isolate target-rule effects."
+    ],
+    "revisit_if": [
+      "Materially different control architecture or independently justified test matrix."
+    ],
+    "scope": "This synthetic formulation only."
+  },
+  "review_policy": {
+    "required_human_gates": [
+      "Real-vocal level-matched listening before product adoption.",
+      "Cubase Pro 14, pluginval and release validation remain mandatory."
+    ]
+  },
+  "lineage": {
+    "supersedes": [],
+    "related_jobs": [],
+    "related_decisions": []
+  }
+}

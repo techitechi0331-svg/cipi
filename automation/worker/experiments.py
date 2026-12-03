@@ -14,6 +14,7 @@ import tempfile
 from typing import Any
 
 ADAPTERS = {
+    "vocal_one_control_interaction_v1",
     "virtual_guitar_pickup_electrical_foundation_v1",
     "virtual_guitar_string_fret_identity_target_v1",
     "virtual_guitar_physical_convergence_gate_v1",
@@ -4707,6 +4708,9 @@ def run_adapter(name: str, repo_root: Path, timeout_seconds: int) -> dict[str, A
         raise ValueError(f"experiment adapter is not allowlisted: {name}")
     if timeout_seconds < 1:
         raise ValueError("timeout_seconds must be positive")
+    if name == "vocal_one_control_interaction_v1":
+        from vocal_one_control import measure
+        return measure(timeout_seconds)
     if name == "black76_real_vocal_snapshot_gate_v1":
         return _black76_real_vocal_snapshot_gate(repo_root, timeout_seconds)
     if name == "black76_real_vocal_snapshot_gate_v2":

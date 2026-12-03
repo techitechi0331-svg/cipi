@@ -3,6 +3,7 @@ track_id: VOCAL-ONE-P0-BYPASS-001
 enabled: true
 activation_state: ACTIVE_BOUNDED_SYNTHETIC_P0
 root_research_id: VOCAL_ONE_FORMAL
+melon_workflow_key: vocal_one_hosted  # bounded Linux-only synthetic research
 
 research_question: >-
   Does a bounded, deterministic study of Vocal ONE's documented

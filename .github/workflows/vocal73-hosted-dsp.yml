@@ -1,0 +1,83 @@
+name: Vocal73 actual DSP hosted recovery
+on:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/vocal73-hosted-dsp.yml"
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: vocal73-hosted-dsp
+  cancel-in-progress: false
+jobs:
+  actual-dsp:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-22.04
+    timeout-minutes: 20
+    steps:
+      - name: Checkout trusted CIPI
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Checkout pinned product source
+        uses: actions/checkout@v4
+        with:
+          repository: techitechi0331-svg/VocalPrepComp
+          ref: b894c74304145196c4f553545ea75360e166fdd9
+          path: product-vocal73
+          token: ${{ secrets.CIPI_CROSS_REPO_TOKEN }}
+          persist-credentials: false
+          sparse-checkout: Vocal73Pre
+      - name: Checkout pinned JUCE tag
+        uses: actions/checkout@v4
+        with:
+          repository: juce-framework/JUCE
+          ref: '9.0.2'
+          path: JUCE
+          persist-credentials: false
+      - name: Verify pinned source provenance
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git -C product-vocal73 rev-parse HEAD)" = "b894c74304145196c4f553545ea75360e166fdd9"
+          test "$(git -C JUCE rev-parse HEAD)" = "72782788ce18c2d4d760b28e0921d6ffc6431102"
+          test "$(git -C JUCE rev-list -n 1 9.0.2)" = "72782788ce18c2d4d760b28e0921d6ffc6431102"
+      - name: Install JUCE Linux build dependencies
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends libasound2-dev libjack-jackd2-dev libfreetype6-dev libfontconfig1-dev libx11-dev libxrandr-dev libxinerama-dev libxcursor-dev libxext-dev libgl1-mesa-dev libglu1-mesa-dev pkg-config
+      - name: Run existing 192-condition actual source harness
+        run: |
+          cmake --version
+          c++ --version
+          python3 research/plugins/vocal73pre/juce-headless-r42/run_headless.py --source product-vocal73/Vocal73Pre --juce JUCE --build "${RUNNER_TEMP}/vocal73-build" --out "${RUNNER_TEMP}/vocal73-evidence"
+      - name: Report compact derived evidence without artifact quota
+        if: always()
+        shell: bash
+        run: |
+          set -euo pipefail
+          d="${RUNNER_TEMP}/vocal73-evidence"
+          {
+            echo '## Vocal73 actual DSP execution (not VST3 or hardware)'
+            echo 'Product: b894c74304145196c4f553545ea75360e166fdd9'
+            echo 'JUCE: 72782788ce18c2d4d760b28e0921d6ffc6431102'
+            if [ -f "$d/run_summary.json" ]; then
+              echo 'Run summary:'
+              cat "$d/run_summary.json"
+            else
+              echo 'BLOCKED: no run summary; inspect failing checkout/setup step.'
+            fi
+            if [ -f "$d/measured.csv" ]; then
+              echo 'Measured CSV (not accepted unless harness gate passes):'
+              sha256sum "$d/measured.csv"
+              cat "$d/measured.csv"
+            fi
+            for log in "$d"/configure.log "$d"/build.log "$d"/measure.log "$d"/check.log; do
+              if [ -f "$log" ]; then
+                echo "Diagnostic: $(basename "$log")"
+                tail -n 35 "$log"
+              fi
+            done
+          } | tee "$RUNNER_TEMP/vocal73-derived-report.txt"
+          cat "$RUNNER_TEMP/vocal73-derived-report.txt" >> "$GITHUB_STEP_SUMMARY"

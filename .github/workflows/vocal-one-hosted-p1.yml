@@ -77,9 +77,14 @@ jobs:
           if ! cmake -S vocal-one -B "$d/build" -DCMAKE_BUILD_TYPE=Release -DVOCAL_ONE_BUILD_PLUGIN=ON -DVOCAL_ONE_BUILD_PROCESSOR_TESTS=ON >"$d/config.log" 2>&1; then
             echo "JUCE configuration failed (private diagnostics withheld)"; exit 1
           fi
-          if ! cmake --build "$d/build" --target VocalONE_VST3 vocal_one_processor_tests --parallel 2 >"$d/build.log" 2>&1; then
-            echo "JUCE compilation failed (private diagnostics withheld)"; exit 1
-          fi
+          for target in VocalONE_VST3 vocal_one_processor_tests; do
+            if ! cmake --build "$d/build" --target "$target" --parallel 2 >"$d/build.log" 2>&1; then
+              echo "JUCE target failed: $target"
+              python3 scripts/vocal_one_juce_diagnostic.py "$d/build.log"
+              exit 1
+            fi
+            echo "JUCE target compiled: $target"
+          done
           if ! find "$d/build/VocalONE_artefacts/Release/VST3" -type f -name '*.so' -size +0c -print -quit | grep -q .; then
             echo "Linux VST3 shared library missing"; exit 1
           fi

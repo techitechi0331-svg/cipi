@@ -4,9 +4,13 @@ on:
     branches: [main]
     paths:
       - ".github/workflows/vocal-one-hosted-p1.yml"
+      - "scripts/vocal_one_juce_diagnostic.py"
+      - "scripts/test_vocal_one_juce_diagnostic.py"
   pull_request:
     paths:
       - ".github/workflows/vocal-one-hosted-p1.yml"
+      - "scripts/vocal_one_juce_diagnostic.py"
+      - "scripts/test_vocal_one_juce_diagnostic.py"
   workflow_dispatch:
 permissions:
   contents: read

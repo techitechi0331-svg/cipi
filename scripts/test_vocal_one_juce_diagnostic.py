@@ -17,4 +17,10 @@ for _, pattern in diag.PATTERNS:
 assert diag.summarize("cc1: error: all warnings being treated as errors [-Werror]") == [("warnings_as_errors", "external_or_unknown", "none")]
 assert diag.summarize(r"C:\private\ProcessorTests.cpp:9: error: PRIVATE_SENTINEL") == [("other_error", "ProcessorTests.cpp:9", "none")]
 assert "PRIVATE_SENTINEL" not in repr(diag.summarize(raw))
+for header in diag.PUBLIC_HEADERS:
+    row = diag.summarize("/secret/vendor.cpp:12: fatal error: " + header + ": No such file or directory")
+    assert len(row) == 1 and header in row[0][2].split(","), header
+assert diag.summarize("/secret/vendor.cpp:12: fatal error: PRIVATE_SENTINEL.h: No such file or directory") == [("missing_header", "external_or_unknown", "none")]
+assert diag.summarize("/secret/vendor.cpp:12: fatal error: 'gtk/gtk.h' file not found") == [("missing_header", "external_or_unknown", "gtk/gtk.h")]
+assert diag.summarize("/secret/vendor.cpp:12: fatal error: PRIVATE_SENTINEL/gtk/gtk.h: No such file or directory") == [("missing_header", "external_or_unknown", "none")]
 print("Diagnostic preflight: PASS")

@@ -12,4 +12,9 @@ expected = [("other_error", "external_or_unknown", "none"),
             ("override_mismatch", "PluginProcessor.h:14", "getBypassParameter")]
 assert diag.summarize(raw) == expected, "diagnostic classification or redaction failed"
 assert diag.summarize("no errors here") == []
+for _, pattern in diag.PATTERNS:
+    diag.re.compile(pattern)
+assert diag.summarize("cc1: error: all warnings being treated as errors [-Werror]") == [("warnings_as_errors", "external_or_unknown", "none")]
+assert diag.summarize(r"C:\private\ProcessorTests.cpp:9: error: PRIVATE_SENTINEL") == [("other_error", "ProcessorTests.cpp:9", "none")]
+assert "PRIVATE_SENTINEL" not in repr(diag.summarize(raw))
 print("Diagnostic preflight: PASS")

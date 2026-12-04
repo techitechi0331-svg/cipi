@@ -26,6 +26,29 @@ SYMBOLS = ("getBypassParameter","getRawParameterValue","getParameterID","getPara
            "ScopedJuceInitialiser_GUI","processBlockBypassed","createPluginFilter",
            "AudioParameterFloat","NormalisableRange","getLatencySamples",
            "convertTo0to1","setValueNotifyingHost","AudioProcessor","main")
+# Public dependency names only. Never echo an arbitrary missing include.
+PUBLIC_HEADERS = (
+    "alsa/asoundlib.h", "jack/jack.h", "jack/transport.h", "ladspa.h", "dssi.h",
+    "X11/Xlib.h", "X11/Xatom.h", "X11/Xutil.h", "X11/keysym.h", "X11/XKBlib.h",
+    "X11/extensions/Xrandr.h", "X11/extensions/Xinerama.h", "X11/extensions/Xrender.h",
+    "X11/extensions/XShm.h", "X11/extensions/XInput2.h", "X11/extensions/Xfixes.h",
+    "X11/extensions/Xcomposite.h", "X11/extensions/XTest.h", "X11/Xcursor/Xcursor.h",
+    "xcb/xcb.h", "xcb/xcb_keysyms.h", "xkbcommon/xkbcommon.h", "xkbcommon/xkbcommon-x11.h",
+    "GL/gl.h", "GL/glx.h", "GL/glext.h", "EGL/egl.h", "GLES2/gl2.h",
+    "ft2build.h", "freetype/freetype.h", "fontconfig/fontconfig.h", "hb.h", "hb-ft.h",
+    "harfbuzz/hb.h", "harfbuzz/hb-ft.h", "cairo.h", "pango/pango.h", "gtk/gtk.h",
+    "glib.h", "gio/gio.h", "webkit2/webkit2.h", "libsoup/soup.h", "curl/curl.h",
+    "libudev.h", "dbus/dbus.h", "uuid/uuid.h", "zlib.h", "png.h", "jpeglib.h",
+    "FLAC/all.h", "FLAC/stream_decoder.h", "vorbis/vorbisfile.h", "ogg/ogg.h",
+    "lame/lame.h", "opus/opus.h", "sndfile.h", "samplerate.h",
+    "lv2/core/lv2.h", "lilv/lilv.h", "suil/suil.h", "serd/serd.h", "sord/sord.h",
+    "pipewire/pipewire.h", "spa/param/audio/format-utils.h", "clap/clap.h",
+    "pluginterfaces/base/funknown.h", "pluginterfaces/vst/ivstaudioprocessor.h",
+    "pluginterfaces/vst/ivsteditcontroller.h", "public.sdk/source/vst/vstguieditor.h",
+    "JuceHeader.h", "juce_audio_processors/juce_audio_processors.h",
+    "juce_audio_utils/juce_audio_utils.h", "juce_gui_extra/juce_gui_extra.h",
+    "juce_graphics/juce_graphics.h", "juce_core/juce_core.h",
+)
 def summarize(raw):
     seen = set()
     for line in raw.splitlines():
@@ -40,6 +63,11 @@ def summarize(raw):
                 break
         # No arbitrary identifiers, code fragments, or diagnostic strings.
         symbols = ",".join(s for s in SYMBOLS if re.search(r"(?<![A-Za-z0-9_])"+re.escape(s)+r"(?![A-Za-z0-9_])",line)) or "none"
+        if category == "missing_header":
+            names = tuple(h for h in PUBLIC_HEADERS if re.search(
+                r"(?:fatal )?error:\s*[\"<']?" + re.escape(h) + r"[\">']?:?\s+(?:No such file or directory|file not found)", line, re.I))
+            if names:
+                symbols = ",".join(dict.fromkeys(([symbols] if symbols != "none" else []) + list(names)))
         seen.add((category,loc,symbols))
     return sorted(seen)[:30]
 

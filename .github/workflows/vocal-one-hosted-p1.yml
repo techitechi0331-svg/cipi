@@ -87,7 +87,13 @@ jobs:
       - name: Install Linux JUCE build prerequisites
         run: |
           sudo apt-get update -qq
-          sudo apt-get install -y --no-install-recommends libasound2-dev libjack-jackd2-dev libfreetype6-dev libfontconfig1-dev libx11-dev libxext-dev libxinerama-dev libxrandr-dev libxcursor-dev libxcomposite-dev libxrender-dev libgl1-mesa-dev libglu1-mesa-dev xvfb xauth
+          sudo apt-get install -y --no-install-recommends libasound2-dev libjack-jackd2-dev libfreetype6-dev libfontconfig1-dev libx11-dev libxext-dev libxinerama-dev libxrandr-dev libxcursor-dev libxcomposite-dev libxrender-dev libxi-dev libgl1-mesa-dev libglu1-mesa-dev xvfb xauth
+      - name: Verify XInput2 development header before build
+        shell: bash
+        run: |
+          set -euo pipefail
+          dpkg-query -W libxi-dev
+          printf '#include <X11/extensions/XInput2.h>\nint main() { return 0; }\n' | c++ -x c++ -fsyntax-only -
       - name: Verify actual JUCE processor and Linux VST3 without private disclosure
         shell: bash
         run: |

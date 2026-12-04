@@ -19,7 +19,7 @@ PATTERNS = (
     ("link_undefined", r"undefined reference|unresolved external"),
     ("link_duplicate", r"multiple definition|duplicate symbol"),
     ("resource_exhaustion", r"Killed signal|out of memory|Cannot allocate memory"),
-    ("warnings_as_errors", r"all warnings being treated as errors|\\[-Werror"),
+    ("warnings_as_errors", r"all warnings being treated as errors|-Werror"),
 )
 SYMBOLS = ("getBypassParameter","getRawParameterValue","getParameterID","getParameter",
            "setBusesLayout","JucePlugin_Name","JuceHeader.h","juce_audio_utils",

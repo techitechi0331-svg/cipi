@@ -14,6 +14,15 @@ concurrency:
   group: vocal-one-hosted-p1-${{ github.ref }}
   cancel-in-progress: false
 jobs:
+  diagnostic-preflight:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Check diagnostic script and redaction
+        run: python3 scripts/test_vocal_one_juce_diagnostic.py
   portable:
     if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
     runs-on: ubuntu-22.04
@@ -50,10 +59,19 @@ jobs:
           echo "P1 portable candidate only; no VST3 or product adoption." >> "$GITHUB_STEP_SUMMARY"
 
   juce-integration:
+    needs: diagnostic-preflight
     if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
     runs-on: ubuntu-22.04
     timeout-minutes: 35
     steps:
+      - name: Checkout CIPI diagnostic tools at workflow commit
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          path: cipi-tools
+          persist-credentials: false
+      - name: Verify diagnostic availability before expensive build
+        run: python3 cipi-tools/scripts/test_vocal_one_juce_diagnostic.py
       - name: Checkout pinned private integration candidate
         uses: actions/checkout@v4
         with:
@@ -80,7 +98,7 @@ jobs:
           for target in VocalONE_VST3 vocal_one_processor_tests; do
             if ! cmake --build "$d/build" --target "$target" --parallel 2 >"$d/build.log" 2>&1; then
               echo "JUCE target failed: $target"
-              python3 scripts/vocal_one_juce_diagnostic.py "$d/build.log"
+              python3 cipi-tools/scripts/vocal_one_juce_diagnostic.py "$d/build.log"
               exit 1
             fi
             echo "JUCE target compiled: $target"

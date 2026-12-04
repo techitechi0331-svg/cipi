@@ -708,23 +708,9 @@
   ],
   "local": {
     "blocked_count": 0,
-    "claimed_branches": [
-      "research-bot/VOCAL-ONE-EQ-ORDER-001/auto-97786a10e810",
-      "research-bot/VOCAL-ONE-AUTOMIX-001/auto-ce7492685650",
-      "research-bot/VOCAL-ONE-GRAPH-001/auto-413bb8e021ed",
-      "research-bot/VOCAL-ONE-CPU-001/auto-afbd1bdd608d",
-      "research-bot/VOCAL-ONE-REAL-VOCAL-001/auto-6c435dc6c54d",
-      "research-bot/VOCAL-RESONANCE-R14-ERROR-ATTRIBUTION-001/auto-a680a67d05b9"
-    ],
-    "claimed_count": 6,
-    "claimed_jobs": [
-      "VOCAL-ONE-EQ-ORDER-001",
-      "VOCAL-ONE-AUTOMIX-001",
-      "VOCAL-ONE-GRAPH-001",
-      "VOCAL-ONE-CPU-001",
-      "VOCAL-ONE-REAL-VOCAL-001",
-      "VOCAL-RESONANCE-R14-ERROR-ATTRIBUTION-001"
-    ],
+    "claimed_branches": [],
+    "claimed_count": 0,
+    "claimed_jobs": [],
     "dependency_blocked_count": 1,
     "human_gate_blocked_count": 1,
     "human_gate_jobs": [
@@ -734,9 +720,7 @@
   },
   "schema_version": "1.0",
   "selected": {
-    "branch": "research-bot/VOCAL-ONE-EQ-ORDER-001/auto-97786a10e810",
-    "job_id": "VOCAL-ONE-EQ-ORDER-001",
-    "kind": "EVIDENCE_INTAKE",
-    "priority": 90
+    "kind": "IDLE",
+    "priority": -999
   }
 }

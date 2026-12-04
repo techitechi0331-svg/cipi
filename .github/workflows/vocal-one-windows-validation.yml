@@ -1,0 +1,85 @@
+name: Vocal ONE isolated Windows validation
+on:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/vocal-one-windows-validation.yml"
+  pull_request:
+    paths:
+      - ".github/workflows/vocal-one-windows-validation.yml"
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: vocal-one-windows-validation-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  windows-validation:
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    runs-on: windows-2022
+    timeout-minutes: 45
+    steps:
+      - name: Checkout pinned private integration candidate
+        uses: actions/checkout@v4
+        with:
+          repository: techitechi0331-svg/Vocal-ONE
+          ref: 8153103e72bdb7c7342b940dcf334f26ea7afdab
+          token: ${{ secrets.CIPI_CROSS_REPO_TOKEN }}
+          path: vocal-one
+          persist-credentials: false
+      - name: Build and validate pinned Windows x64 candidate privately
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $ProgressPreference = 'SilentlyContinue'
+          $PSNativeCommandUseErrorActionPreference = $false
+          $d = Join-Path $env:RUNNER_TEMP 'vocal-one-win'
+          New-Item -ItemType Directory -Path $d -Force | Out-Null
+          try {
+            $pin = git -C vocal-one rev-parse HEAD
+            if ($LASTEXITCODE -ne 0 -or $pin -ne '8153103e72bdb7c7342b940dcf334f26ea7afdab') { throw 'Candidate pin mismatch' }
+            $build = Join-Path $d 'build'
+            & cmake -S vocal-one -B $build -G 'Visual Studio 17 2022' -A x64 -DVOCAL_ONE_BUILD_PLUGIN=ON -DVOCAL_ONE_BUILD_PROCESSOR_TESTS=ON *> "$d/config.log"
+            if ($LASTEXITCODE -ne 0) { throw 'Windows JUCE configuration failed; private diagnostics withheld' }
+            foreach ($target in @('VocalONE_VST3','vocal_one_processor_tests','vocal_one_core_tests','vocal_one_mix_foundation_tests','vocal_one_mix_control_tests','vocal_one_analysis_mailbox_tests','vocal_one_neutral_engine_tests')) {
+              & cmake --build $build --config Release --target $target --parallel 2 *> "$d/build.log"
+              if ($LASTEXITCODE -ne 0) { throw "Windows target failed: $target; private diagnostics withheld" }
+              Write-Host "Windows target compiled: $target"
+            }
+            foreach ($test in @('vocal_one_processor_tests','vocal_one_core_tests','vocal_one_mix_foundation_tests','vocal_one_mix_control_tests','vocal_one_analysis_mailbox_tests','vocal_one_neutral_engine_tests')) {
+              & ctest --test-dir $build -C Release -R "^$test$" --no-tests=error *> "$d/test.log"
+              if ($LASTEXITCODE -ne 0) { throw "Windows test failed: $test; private diagnostics withheld" }
+              "$test : PASS" | Tee-Object -FilePath $env:GITHUB_STEP_SUMMARY -Append
+            }
+            $bundles = @(Get-ChildItem -LiteralPath "$build/VocalONE_artefacts/Release/VST3" -Directory -Filter '*.vst3')
+            if ($bundles.Count -ne 1) { throw 'Windows VST3 bundle count mismatch' }
+            $binary = @(Get-ChildItem -LiteralPath $bundles[0].FullName -Recurse -File -Filter '*.vst3' | Where-Object { $_.Length -gt 0 })
+            if ($binary.Count -ne 1) { throw 'Windows VST3 binary count mismatch' }
+            'Windows x64 VST3 build: PASS' | Tee-Object -FilePath $env:GITHUB_STEP_SUMMARY -Append
+            $archive = Join-Path $d 'pluginval.zip'
+            Invoke-WebRequest -Uri 'https://github.com/Tracktion/pluginval/releases/download/v2.0.0-beta3/pluginval_Windows.zip' -OutFile $archive
+            Expand-Archive -LiteralPath $archive -DestinationPath "$d/pluginval"
+            $exe = @(Get-ChildItem -LiteralPath "$d/pluginval" -File -Recurse -Filter 'pluginval.exe')
+            if ($exe.Count -ne 1) { throw 'Pinned pluginval executable count mismatch' }
+            $report = Join-Path $d 'pluginval.xml'
+            $args = 'validate --strictness-level 5 --skip-gui-tests --timeout-ms 30000 --junit-xml "' + $report + '" "' + $bundles[0].FullName + '"'
+            $p = Start-Process -FilePath $exe[0].FullName -ArgumentList $args -Wait -PassThru -RedirectStandardOutput "$d/validator.stdout" -RedirectStandardError "$d/validator.stderr"
+            if ($null -eq $p.ExitCode -or $p.ExitCode -ne 0) { throw 'pluginval process failed or did not return a valid exit code' }
+            if (-not (Test-Path -LiteralPath $report -PathType Leaf)) { throw 'pluginval result XML missing' }
+            try {
+              [xml]$xml = Get-Content -LiteralPath $report -Raw
+              $cases = @($xml.SelectNodes('//testcase'))
+              $failures = @($xml.SelectNodes('//failure|//error'))
+              $executed = @($xml.SelectNodes('//testcase[not(skipped)]'))
+              if ($cases.Count -lt 1 -or $executed.Count -lt 1 -or $failures.Count -ne 0) { throw 'invalid result' }
+              foreach ($suite in $xml.SelectNodes('//testsuite|//testsuites')) {
+                foreach ($attr in @('failures','errors')) {
+                  if ($suite.HasAttribute($attr) -and [int]$suite.GetAttribute($attr) -ne 0) { throw 'nonzero failure count' }
+                }
+              }
+            } catch { throw 'pluginval JUnit result invalid or contains failures; private details withheld' }
+            "Windows pluginval strictness 5 headless: PASS; executed=$($executed.Count)" | Tee-Object -FilePath $env:GITHUB_STEP_SUMMARY -Append
+            'No private source, logs, reports or binaries published. Cubase, GUI and listening gates remain pending.' >> $env:GITHUB_STEP_SUMMARY
+          } finally {
+            Remove-Item -LiteralPath $d -Recurse -Force -ErrorAction SilentlyContinue
+          }

@@ -122,3 +122,73 @@ jobs:
           fi
           echo "Actual JUCE processor regression: PASS" | tee -a "$GITHUB_STEP_SUMMARY"
           echo "Linux candidate only; Windows pluginval, actual VST3 host loading, Cubase and adoption remain separate gates." >> "$GITHUB_STEP_SUMMARY"
+
+  windows-integration:
+    needs: diagnostic-preflight
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    runs-on: windows-2022
+    timeout-minutes: 45
+    steps:
+      - name: Checkout pinned private integration candidate
+        uses: actions/checkout@v4
+        with:
+          repository: techitechi0331-svg/Vocal-ONE
+          ref: 8153103e72bdb7c7342b940dcf334f26ea7afdab
+          token: ${{ secrets.CIPI_CROSS_REPO_TOKEN }}
+          path: vocal-one
+          persist-credentials: false
+      - name: Build Windows x64 VST3 and all regression tests
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $PSNativeCommandUseErrorActionPreference = $false
+          $actual = git -C vocal-one rev-parse HEAD
+          if ($LASTEXITCODE -ne 0 -or $actual -ne '8153103e72bdb7c7342b940dcf334f26ea7afdab') { throw 'Candidate pin mismatch' }
+          $d = Join-Path $env:RUNNER_TEMP 'vocal-one-windows'
+          New-Item -ItemType Directory -Force -Path $d | Out-Null
+          cmake -S vocal-one -B "$d/build" -G 'Visual Studio 17 2022' -A x64 -DVOCAL_ONE_BUILD_PLUGIN=ON -DVOCAL_ONE_BUILD_PROCESSOR_TESTS=ON *> "$d/config.log"
+          if ($LASTEXITCODE -ne 0) { throw 'Windows JUCE configuration failed (private diagnostics withheld)' }
+          cmake --build "$d/build" --config Release --parallel 2 *> "$d/build.log"
+          if ($LASTEXITCODE -ne 0) { throw 'Windows compilation failed (private diagnostics withheld)' }
+          $bundles = @(Get-ChildItem -LiteralPath "$d/build/VocalONE_artefacts/Release/VST3" -Directory -Filter '*.vst3')
+          if ($bundles.Count -ne 1) { throw 'Expected exactly one VST3 bundle' }
+          $binary = @(Get-ChildItem -LiteralPath $bundles[0].FullName -File -Recurse -Filter '*.vst3' | Where-Object { $_.Length -gt 0 -and $_.Directory.Name -eq 'x86_64-win' })
+          if ($binary.Count -ne 1) { throw 'Windows x64 VST3 binary missing' }
+          'Windows x64 VST3 build: PASS' | Tee-Object -FilePath $env:GITHUB_STEP_SUMMARY -Append
+          foreach ($test in @('vocal_one_core_tests','vocal_one_mix_foundation_tests','vocal_one_mix_control_tests','vocal_one_analysis_mailbox_tests','vocal_one_neutral_engine_tests','vocal_one_processor_tests')) {
+            ctest --test-dir "$d/build" -C Release -R "^$test$" --no-tests=error *> "$d/test.log"
+            if ($LASTEXITCODE -ne 0) { throw "Windows regression failed: $test (private diagnostics withheld)" }
+            "Windows regression: $test PASS" | Tee-Object -FilePath $env:GITHUB_STEP_SUMMARY -Append
+          }
+      - name: Validate actual Windows VST3 with pinned pluginval
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $d = Join-Path $env:RUNNER_TEMP 'vocal-one-windows'
+          $archive = Join-Path $d 'pluginval.zip'
+          Invoke-WebRequest -Uri 'https://github.com/Tracktion/pluginval/releases/download/v2.0.0-beta3/pluginval_Windows.zip' -OutFile $archive
+          Expand-Archive -LiteralPath $archive -DestinationPath "$d/pluginval"
+          $exe = @(Get-ChildItem -LiteralPath "$d/pluginval" -Recurse -File -Filter 'pluginval.exe')
+          $bundle = @(Get-ChildItem -LiteralPath "$d/build/VocalONE_artefacts/Release/VST3" -Directory -Filter '*.vst3')
+          if ($exe.Count -ne 1 -or $bundle.Count -ne 1) { throw 'Validator or bundle missing' }
+          $stdout = Join-Path $d 'pluginval.stdout.log'
+          $stderr = Join-Path $d 'pluginval.stderr.log'
+          $argsList = @('validate','--strictness-level','5','--skip-gui-tests','--timeout-ms','30000',('"' + $bundle[0].FullName + '"'))
+          $proc = Start-Process -FilePath $exe[0].FullName -ArgumentList $argsList -Wait -PassThru -RedirectStandardOutput $stdout -RedirectStandardError $stderr
+          $proc.Refresh()
+          $lines = @(Get-Content -LiteralPath $stdout) + @(Get-Content -LiteralPath $stderr)
+          $success = @($lines | Where-Object { $_ -match '^\s*SUCCESS\s*$' }).Count
+          $failure = @($lines | Where-Object { $_ -match '^\s*(FAILURE|FAILED)\s*$' }).Count
+          if ($null -eq $proc.ExitCode -or $proc.ExitCode -ne 0 -or $success -ne 1 -or $failure -ne 0) {
+            throw 'Windows pluginval gate failed: exit/status mismatch (private diagnostics withheld)'
+          }
+          'Windows pluginval strictness 5 headless: PASS' | Tee-Object -FilePath $env:GITHUB_STEP_SUMMARY -Append
+          'Cubase listening, GUI, Steinberg validator and adoption remain separate gates.' >> $env:GITHUB_STEP_SUMMARY
+      - name: Remove private checkout and build data
+        if: always()
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          foreach ($dir in @((Join-Path $env:GITHUB_WORKSPACE 'vocal-one'),(Join-Path $env:RUNNER_TEMP 'vocal-one-windows'))) {
+            if (Test-Path -LiteralPath $dir) { Remove-Item -LiteralPath $dir -Recurse -Force }
+          }
